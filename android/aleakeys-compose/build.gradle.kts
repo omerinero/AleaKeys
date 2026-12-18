@@ -14,12 +14,17 @@ android {
     defaultConfig {
         minSdk = libs.versions.minSdk.get().toInt()
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+        aarMetadata { minCompileSdk = libs.versions.composeMinCompileSdk.get().toInt() }
     }
     buildFeatures {
         compose = true
     }
     publishing {
         singleVariant("release") { withSourcesJar() }
+    }
+    lint {
+        // The lint checks of the libraries that the oldest supported Compose brings are older than lint.
+        disable += "ObsoleteLintCustomCheck"
     }
 }
 
@@ -32,8 +37,8 @@ kotlin {
 
 dependencies {
     api(project(":aleakeys-core"))
-    api(platform(libs.compose.bom))
-    api(libs.compose.foundation)
+    // The oldest supported version, not the BOM: a BOM would raise every Compose library of the app.
+    api(libs.compose.foundation.library)
     testImplementation(libs.junit)
     androidTestImplementation(libs.androidx.test.runner)
     // The version that the Compose test library brings may not support the latest Android.

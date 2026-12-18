@@ -2,6 +2,8 @@
 agp = "9.5.3"
 kotlin = "2.5.0"
 compose-bom = "2026.12.00"
+# Oldest Compose that aleakeys-compose supports. Apps may use newer versions.
+compose-library = "1.9.5"
 activity = "1.13.0"
 junit = "4.13.2"
 json = "20261213"
@@ -11,6 +13,9 @@ compileSdk = "37"
 compileSdkMinor = "2"
 targetSdk = "37"
 minSdk = "26"
+# Oldest SDK that apps using each module must compile with. Compose 1.9 needs 35.
+coreMinCompileSdk = "34"
+composeMinCompileSdk = "35"
 api-validator = "0.18.2"
 asm = "9.11.1"
 
@@ -18,13 +23,14 @@ asm = "9.11.1"
 kotlin-gradle-plugin = { module = "org.jetbrains.kotlin:kotlin-gradle-plugin", version.ref = "kotlin" }
 compose-bom = { module = "androidx.compose:compose-bom", version.ref = "compose-bom" }
 compose-foundation = { module = "androidx.compose.foundation:foundation" }
+compose-foundation-library = { module = "androidx.compose.foundation:foundation", version.ref = "compose-library" }
 activity-compose = { module = "androidx.activity:activity-compose", version.ref = "activity" }
 junit = { module = "junit:junit", version.ref = "junit" }
 json = { module = "org.json:json", version.ref = "json" }
 androidx-test-runner = { module = "androidx.test:runner", version.ref = "androidx-test-runner" }
 androidx-test-espresso = { module = "androidx.test.espresso:espresso-core", version.ref = "androidx-test-espresso" }
-compose-ui-test = { module = "androidx.compose.ui:ui-test-junit4" }
-compose-ui-test-manifest = { module = "androidx.compose.ui:ui-test-manifest" }
+compose-ui-test = { module = "androidx.compose.ui:ui-test-junit4", version.ref = "compose-library" }
+compose-ui-test-manifest = { module = "androidx.compose.ui:ui-test-manifest", version.ref = "compose-library" }
 asm-tree = { module = "org.ow2.asm:asm-tree", version.ref = "asm" }
 kotlin-metadata = { module = "org.jetbrains.kotlin:kotlin-metadata-jvm", version.ref = "kotlin" }
 

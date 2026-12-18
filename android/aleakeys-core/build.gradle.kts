@@ -42,6 +42,7 @@ android {
     defaultConfig {
         minSdk = libs.versions.minSdk.get().toInt()
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+        aarMetadata { minCompileSdk = libs.versions.coreMinCompileSdk.get().toInt() }
     }
     // The tests run the shared test vectors.
     sourceSets["test"].resources.directories.add("../../test-resources")

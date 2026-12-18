@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<lint>
+    <!-- aleakeys-compose depends on the oldest supported Compose on purpose. -->
+    <issue id="GradleDependency">
+        <ignore regexp="androidx\.compose\.(ui|foundation)" />
+    </issue>
+</lint>
