@@ -4,11 +4,12 @@ In-app keyboard for iOS and Android with randomized key positions. It protects P
 entry from video-based keystroke inference: models that recover what was typed from recordings of
 the hands and the device, without seeing the screen. "Alea" is Latin for "dice" or "chance".
 
-<p align="center">
-  <img src=".github/assets/pin.gif" width="260" alt="PIN keypad with new digit positions every time it opens">
-  &nbsp;&nbsp;&nbsp;
-  <img src=".github/assets/password.gif" width="260" alt="Letter keyboard with new key positions every time it opens">
-</p>
+Every time the keyboard opens, the keys move. Delete and confirm stay in place.
+
+|         | PIN | Password |
+|---------|-----|----------|
+| iOS     | <img src="screenshots/ios-pin.gif" width="220" alt="iOS PIN keypad with new digit positions every time it opens"> | <img src="screenshots/ios-password.gif" width="220" alt="iOS letter keyboard with new key positions every time it opens"> |
+| Android | <img src="screenshots/android-pin.gif" width="220" alt="Android PIN keypad with new digit positions every time it opens"> | <img src="screenshots/android-password.gif" width="220" alt="Android letter keyboard with new key positions every time it opens"> |
 
 ## Features
 
