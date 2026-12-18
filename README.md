@@ -25,7 +25,7 @@ the hands and the device, without seeing the screen. "Alea" is Latin for "dice" 
 ## Requirements
 
 - iOS 17 or later. Xcode 27.2 or later.
-- Android 8.0 (API 26) or later. Apps compile with SDK 37.2 or later.
+- Android 8.0 (API 26) or later. Apps compile with SDK 34 or later, or 35 with Compose 1.9 or later.
 
 ## Installation
 
