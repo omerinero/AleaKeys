@@ -5,7 +5,7 @@ import PackageDescription
 let package = Package(
     name: "AleaKeys",
     defaultLocalization: "en",
-    platforms: [.iOS(.v27)],
+    platforms: [.iOS(.v17)],
     products: [
         .library(name: "AleaKeys", targets: ["AleaKeys"]),
         .library(name: "AleaKeysSwiftUI", targets: ["AleaKeysSwiftUI"]),

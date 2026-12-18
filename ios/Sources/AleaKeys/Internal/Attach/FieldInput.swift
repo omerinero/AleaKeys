@@ -16,9 +16,12 @@ extension UITextField: FieldInput {
     var content: String { text ?? "" }
 
     func allowsReplacing(_ range: NSRange, with text: String) -> Bool {
-        delegate?.textField?(self, shouldChangeCharactersInRanges: [NSValue(range: range)], replacementString: text)
-            ?? delegate?.textField?(self, shouldChangeCharactersIn: range, replacementString: text)
-            ?? true
+        // iOS 26 added a method for several ranges, which delegates may implement instead of the old one.
+        if #available(iOS 26.0, *),
+           let allowed = delegate?.textField?(self, shouldChangeCharactersInRanges: [NSValue(range: range)], replacementString: text) {
+            return allowed
+        }
+        return delegate?.textField?(self, shouldChangeCharactersIn: range, replacementString: text) ?? true
     }
 }
 
@@ -27,8 +30,10 @@ extension UITextView: FieldInput {
     var content: String { text ?? "" }
 
     func allowsReplacing(_ range: NSRange, with text: String) -> Bool {
-        delegate?.textView?(self, shouldChangeTextInRanges: [NSValue(range: range)], replacementText: text)
-            ?? delegate?.textView?(self, shouldChangeTextIn: range, replacementText: text)
-            ?? true
+        if #available(iOS 26.0, *),
+           let allowed = delegate?.textView?(self, shouldChangeTextInRanges: [NSValue(range: range)], replacementText: text) {
+            return allowed
+        }
+        return delegate?.textView?(self, shouldChangeTextIn: range, replacementText: text) ?? true
     }
 }
