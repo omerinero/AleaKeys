@@ -1,0 +1,47 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+# A new push to the same branch cancels the run that is still in progress.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  android:
+    name: Android
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: android
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: 21
+      - uses: gradle/actions/setup-gradle@v6
+      # Lint, public API check, unit tests with the shared test vectors, and the sample app.
+      - run: ./gradlew check test assemble
+
+  ios:
+    name: iOS
+    runs-on: xcode-27
+    timeout-minutes: 30
+    env:
+      DEVELOPER_DIR: /Applications/Xcode_27.2.app/Contents/Developer
+      DESTINATION: platform=iOS Simulator,name=iPhone 18 Pro,OS=27.2
+    steps:
+      - uses: actions/checkout@v7
+      # Unit and UI tests, including the shared test vectors.
+      - name: Test
+        run: xcodebuild test -scheme AleaKeys-Package -destination "$DESTINATION"
+      - name: Build example app
+        run: xcodebuild build -project ios/Example/Example.xcodeproj -scheme Example -destination "$DESTINATION"
