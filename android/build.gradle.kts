@@ -21,6 +21,55 @@ subprojects {
     version = "1.0.0"
 }
 
+// Maven Central: `publishAllPublicationsToStagingRepository` writes the artifacts, their checksums, and,
+// when `signingKey` is set, their signatures to `build/staging-deploy`. The release workflow uploads
+// that folder to the Central Portal.
+configure(listOf(project(":aleakeys-core"), project(":aleakeys-compose"))) {
+    apply(plugin = "maven-publish")
+    apply(plugin = "signing")
+    extensions.configure<PublishingExtension> {
+        publications.withType<MavenPublication>().configureEach {
+            pom {
+                name.set(project.name)
+                description.set(provider { project.description })
+                url.set("https://github.com/omerinero/AleaKeys")
+                licenses {
+                    license {
+                        name.set("Apache License 2.0")
+                        url.set("https://www.apache.org/licenses/LICENSE-2.0.txt")
+                    }
+                }
+                developers {
+                    developer {
+                        id.set("omerinero")
+                        name.set("Oriol Merinero")
+                        url.set("https://github.com/omerinero")
+                    }
+                }
+                scm {
+                    url.set("https://github.com/omerinero/AleaKeys")
+                    connection.set("scm:git:https://github.com/omerinero/AleaKeys.git")
+                    developerConnection.set("scm:git:ssh://git@github.com/omerinero/AleaKeys.git")
+                }
+            }
+        }
+        repositories {
+            maven {
+                name = "staging"
+                url = rootProject.layout.buildDirectory.dir("staging-deploy").get().asFile.toURI()
+            }
+        }
+    }
+    extensions.configure<SigningExtension> {
+        val key = providers.gradleProperty("signingKey").orNull
+        isRequired = key != null
+        if (key != null) {
+            useInMemoryPgpKeys(key, providers.gradleProperty("signingPassword").orNull)
+            sign(extensions.getByType<PublishingExtension>().publications)
+        }
+    }
+}
+
 // Public API dumps: `apiDump` writes `api/<module>.api`, and `check` fails if it is outdated. The
 // validator does not recognize the Kotlin support built into the Android Gradle Plugin, so its tasks
 // are connected to the release classes here.

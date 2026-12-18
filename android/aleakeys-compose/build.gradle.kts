@@ -4,6 +4,8 @@ plugins {
     `maven-publish`
 }
 
+description = "In-app Android keyboard with randomized key positions, for Jetpack Compose."
+
 android {
     namespace = "io.github.omerinero.aleakeys.compose"
     compileSdk {
@@ -20,7 +22,10 @@ android {
         compose = true
     }
     publishing {
-        singleVariant("release") { withSourcesJar() }
+        singleVariant("release") {
+            withSourcesJar()
+            withJavadocJar()
+        }
     }
     lint {
         // The lint checks of the libraries that the oldest supported Compose brings are older than lint.

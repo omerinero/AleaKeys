@@ -3,6 +3,8 @@ plugins {
     `maven-publish`
 }
 
+description = "In-app Android keyboard with randomized key positions, for Views."
+
 /** Packages the layouts of the shared specification at the path that `LayoutSpec` reads. */
 abstract class PackageLayouts : DefaultTask() {
     @get:InputDirectory
@@ -47,7 +49,10 @@ android {
     // The tests run the shared test vectors.
     sourceSets["test"].resources.directories.add("../../test-resources")
     publishing {
-        singleVariant("release") { withSourcesJar() }
+        singleVariant("release") {
+            withSourcesJar()
+            withJavadocJar()
+        }
     }
 }
 
