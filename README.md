@@ -112,7 +112,7 @@ The same names on both platforms. `kb` is an `AleaKeyboard`, `pin` an `AleaSecur
 | `kb.attach(to: textView)` | `kb.attachTo(editText)` | The same for multiline text. |
 | `kb.startSecureEntry(in: view, length: 4...6) { pin in … }` | `kb.startSecureEntry(container, 4..6) { pin -> … }` | The keyboard appears inside the view. After Confirm, the closure gets the input as bytes, never as a `String`. A shorter input is ignored. |
 | `kb.reshuffle()` | `kb.reshuffle()` | The keys move. `onEvent` gets `reshuffled`. |
-| `kb.detach()` | `kb.detach()` | The keyboard is removed and its input wiped. |
+| `kb.detach()` | `kb.detach()` | The keyboard is removed. In secure mode its input is wiped. An attached field keeps its text: clear it yourself. |
 | `kb.onEvent = { event in … }` | `kb.onEvent = { event -> … }` | Gets `inputChanged(length: 3)`, `reshuffled`, `confirmed`, or `sendRequested` (`InputChanged(3)`, `Reshuffled`… on Android). Never the characters. |
 
 **Secure input**
@@ -140,8 +140,10 @@ The same names on both platforms. `kb` is an `AleaKeyboard`, `pin` an `AleaSecur
 | `password` | Letters, digits, symbols | 1–128 | Confirm | Yes | No | Yes |
 | `message` | Letters, digits, symbols | 1–4096 | Send | No | Yes | Yes |
 
-For every profile, the keys move each time the keyboard opens (`onShow`), there is no vibration, and screen
-capture is protected. The documentation comments in the code describe every type and parameter.
+For every profile, the keys move each time the keyboard opens (`onShow`) and there is no vibration. Screen
+capture is limited: Android blocks screenshots and recordings of the window while the keyboard is visible. iOS
+hides the key labels while the screen is recorded or mirrored, but cannot block screenshots. The documentation
+comments in the code describe every type and parameter.
 
 ## License
 
