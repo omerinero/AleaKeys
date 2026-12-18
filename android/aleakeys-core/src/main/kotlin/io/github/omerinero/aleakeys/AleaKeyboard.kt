@@ -25,7 +25,8 @@ public class AleaKeyboard(public val config: AleaConfig = AleaConfig()) {
      * Field mode: the keyboard replaces the system keyboard of [editText] and writes into it.
      *
      * It is shown at the bottom of the window while the field is focused, and hidden on back press
-     * or focus loss.
+     * or focus loss. While it is shown, it sets the `OnKeyListener` of [editText] to catch the back
+     * button, and clears it when hidden: do not set your own on that field.
      */
     public fun attachTo(editText: EditText) {
         val session = start(FieldTarget(editText))

@@ -1,9 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
-<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
 
     <application>
         <!-- Hosts the views under test. -->
         <activity android:name="android.app.Activity" />
+        <!-- An app that does not use back callbacks: the back button arrives as a key event. -->
+        <activity
+            android:name="io.github.omerinero.aleakeys.BackKeyActivity"
+            android:enableOnBackInvokedCallback="false"
+            tools:targetApi="33" />
     </application>
 
 </manifest>

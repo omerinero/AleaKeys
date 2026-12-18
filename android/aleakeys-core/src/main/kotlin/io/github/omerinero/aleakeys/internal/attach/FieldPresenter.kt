@@ -27,7 +27,7 @@ internal class FieldPresenter(
     private val focusListener = ViewTreeObserver.OnGlobalFocusChangeListener { _, _ -> update() }
     private val mainHandler = Handler(Looper.getMainLooper())
     private var observer: ViewTreeObserver? = null
-    private var backHandler: BackHandler? = null
+    private var backHandlers: List<BackHandler> = emptyList()
     private var focusHolder: View? = null
     private var content: FrameLayout? = null
     private var showedSoftInputOnFocus = true
@@ -93,8 +93,13 @@ internal class FieldPresenter(
         keyboard.setBottomInset(content.bottomInset())
         content.addView(keyboard, FrameLayout.LayoutParams(MATCH_PARENT, WRAP_CONTENT, Gravity.BOTTOM))
         keyboard.requestApplyInsets()
-        backHandler = if (Build.VERSION.SDK_INT >= 33) BackCallback(::onBack) else BackKey(::onBack)
-        backHandler?.start(editText)
+        // Apps that do not use back callbacks still get the back button as a key event, also on
+        // Android 13 and later. Only one of the two receives it.
+        backHandlers = buildList {
+            add(BackKey(::onBack))
+            if (Build.VERSION.SDK_INT >= 33) add(BackCallback(::onBack))
+        }
+        backHandlers.forEach { it.start(editText) }
     }
 
     private fun onBack() {
@@ -120,8 +125,8 @@ internal class FieldPresenter(
     private fun hide() {
         val content = content ?: return
         this.content = null
-        backHandler?.stop(editText)
-        backHandler = null
+        backHandlers.forEach { it.stop(editText) }
+        backHandlers = emptyList()
         content.removeView(keyboard)
         content.moveAppContent(0f)
     }
@@ -190,8 +195,9 @@ private class BackCallback(onBack: () -> Unit) : BackHandler {
 }
 
 /**
- * Before Android 13 the back button reaches the focused view as a key event. This replaces the key
- * listener of the field while the keyboard is shown, because a view cannot report its own listener.
+ * The back button as a key event, sent to the focused view: before Android 13, and later in apps that do
+ * not use back callbacks. This replaces the key listener of the field while the keyboard is shown,
+ * because a view cannot report its own listener.
  */
 private class BackKey(private val onBack: () -> Unit) : BackHandler {
     override fun start(editText: EditText) {
