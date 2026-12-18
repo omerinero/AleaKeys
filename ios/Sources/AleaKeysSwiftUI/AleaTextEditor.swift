@@ -6,15 +6,20 @@ public struct AleaTextEditor: UIViewRepresentable {
     @Binding private var text: String
     private let keyboard: AleaKeyboard
 
+    /// - Parameters:
+    ///   - text: The text, updated as the user types.
+    ///   - keyboard: Replaces the system keyboard of the view.
     public init(text: Binding<String>, keyboard: AleaKeyboard) {
         _text = text
         self.keyboard = keyboard
     }
 
+    /// Required by `UIViewRepresentable`. SwiftUI calls it; apps do not.
     public func makeCoordinator() -> Coordinator {
         Coordinator(keyboard: keyboard, text: $text)
     }
 
+    /// Required by `UIViewRepresentable`. SwiftUI calls it; apps do not.
     public func makeUIView(context: Context) -> UITextView {
         let textView = UITextView()
         textView.font = .preferredFont(forTextStyle: .body)
@@ -25,16 +30,19 @@ public struct AleaTextEditor: UIViewRepresentable {
         return textView
     }
 
+    /// Required by `UIViewRepresentable`. SwiftUI calls it; apps do not.
     public func updateUIView(_ textView: UITextView, context: Context) {
         context.coordinator.text = $text
         context.coordinator.use(keyboard, in: textView)
         if textView.text != text { textView.text = text }
     }
 
+    /// Required by `UIViewRepresentable`. SwiftUI calls it; apps do not.
     public static func dismantleUIView(_ textView: UITextView, coordinator: Coordinator) {
         coordinator.release(textView)
     }
 
+    /// Keeps the text binding and the keyboard in sync. Required by `UIViewRepresentable`.
     @MainActor
     public final class Coordinator: NSObject, UITextViewDelegate {
         private var keyboard: AleaKeyboard
@@ -58,6 +66,7 @@ public struct AleaTextEditor: UIViewRepresentable {
             if textView.inputView != nil { keyboard.detach() }
         }
 
+        /// Copies the text of the view into the binding.
         public func textViewDidChange(_ textView: UITextView) {
             text.wrappedValue = textView.text
         }

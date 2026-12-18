@@ -6,6 +6,7 @@ import Darwin
 /// It is zeroed by `wipe()`, when the keyboard that created it is destroyed, and on deallocation.
 public final class AleaSecureBuffer {
     private let storage: UnsafeMutableRawBufferPointer
+    /// The number of characters entered.
     public private(set) var count = 0
 
     init(capacity: Int) {

@@ -1,7 +1,10 @@
 /// Keyboard configuration. The defaults come from `profile`.
 public struct AleaConfig: Sendable {
+    /// The kind of input. It sets the defaults of the other properties.
     public let profile: AleaProfile
+    /// The keys shown. Default: `numeric` for `pin`, `alphanumeric` otherwise.
     public var layout: AleaLayout
+    /// When the keys move to new positions. Default: `onShow`.
     public var shuffle: AleaShuffle
     /// Places shift and the page keys randomly among the characters. When `false`, a video reveals
     /// when uppercase letters or symbols are used.
@@ -16,12 +19,15 @@ public struct AleaConfig: Sendable {
     /// Adds a key, in a fixed position, that lets the user reshuffle manually. It is never shown with
     /// `AleaShuffle.never`.
     public var showReshuffleKey: Bool
+    /// The key that finishes the input. Default: `send` for `message`, `confirm` otherwise.
     public var actionKey: AleaActionKey
+    /// Vibration on key presses. Default: `none`.
     public var haptics: AleaHaptics
     /// Hides the key labels while the screen is being recorded or mirrored.
     ///
     /// iOS has no public API to prevent screenshots, so those are not blocked.
     public var blockScreenCapture: Bool
+    /// Colors, font, and sizes.
     public var theme: AleaTheme
 
     /// Arguments left as `nil` take the value of `profile`.
@@ -54,7 +60,9 @@ public struct AleaConfig: Sendable {
     }
 }
 
+/// The set of keys.
 public enum AleaLayout: Sendable {
+    /// Digits 0 to 9.
     case numeric
     /// Latin letters, digits and symbols, in pages.
     case alphanumeric
@@ -85,7 +93,9 @@ public enum AleaActionKey: Sendable {
     case send
 }
 
+/// Vibration on key presses. It is never different between keys, so it reveals nothing.
 public enum AleaHaptics: Sendable {
+    /// No vibration. The default.
     case none
     /// The same vibration for every key.
     case uniform

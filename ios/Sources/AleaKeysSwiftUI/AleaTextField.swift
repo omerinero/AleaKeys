@@ -8,7 +8,11 @@ public struct AleaTextField: UIViewRepresentable {
     private let keyboard: AleaKeyboard
     private let isSecure: Bool
 
-    /// - Parameter isSecure: Hides the entered characters.
+    /// - Parameters:
+    ///   - title: The placeholder shown while the field is empty.
+    ///   - text: The text, updated as the user types.
+    ///   - keyboard: Replaces the system keyboard of the field.
+    ///   - isSecure: Hides the entered characters.
     public init(_ title: String, text: Binding<String>, keyboard: AleaKeyboard, isSecure: Bool = false) {
         self.title = title
         _text = text
@@ -16,10 +20,12 @@ public struct AleaTextField: UIViewRepresentable {
         self.isSecure = isSecure
     }
 
+    /// Required by `UIViewRepresentable`. SwiftUI calls it; apps do not.
     public func makeCoordinator() -> Coordinator {
         Coordinator(keyboard: keyboard, text: $text)
     }
 
+    /// Required by `UIViewRepresentable`. SwiftUI calls it; apps do not.
     public func makeUIView(context: Context) -> UITextField {
         let textField = UITextField()
         textField.setContentHuggingPriority(.required, for: .vertical)
@@ -28,6 +34,7 @@ public struct AleaTextField: UIViewRepresentable {
         return textField
     }
 
+    /// Required by `UIViewRepresentable`. SwiftUI calls it; apps do not.
     public func updateUIView(_ textField: UITextField, context: Context) {
         context.coordinator.text = $text
         context.coordinator.use(keyboard, in: textField)
@@ -36,10 +43,12 @@ public struct AleaTextField: UIViewRepresentable {
         if textField.text != text { textField.text = text }
     }
 
+    /// Required by `UIViewRepresentable`. SwiftUI calls it; apps do not.
     public static func dismantleUIView(_ textField: UITextField, coordinator: Coordinator) {
         coordinator.release(textField)
     }
 
+    /// Keeps the text binding and the keyboard in sync. Required by `UIViewRepresentable`.
     @MainActor
     public final class Coordinator {
         private var keyboard: AleaKeyboard

@@ -1,6 +1,7 @@
 import AleaKeys
 import SwiftUI
 
+/// Secure mode for SwiftUI.
 public extension View {
     /// Secure mode: shows `keyboard` at the bottom of this view while `isPresented` is true.
     ///

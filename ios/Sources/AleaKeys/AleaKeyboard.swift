@@ -6,13 +6,16 @@ import UIKit
 /// An instance drives one input at a time; starting a new one detaches the previous one.
 @MainActor
 public final class AleaKeyboard {
+    /// The configuration given on creation.
     public let config: AleaConfig
+    /// Called on the main thread for every `AleaEvent`. Events never contain the entered characters.
     public var onEvent: ((AleaEvent) -> Void)?
 
     private var session: KeyboardSession?
     private var view: KeyboardView?
     private weak var field: (any FieldInput)?
 
+    /// Nothing is shown until `attach(to:)` or `startSecureEntry(in:length:onSubmit:)` is called.
     public init(config: AleaConfig = AleaConfig()) {
         self.config = config
     }
