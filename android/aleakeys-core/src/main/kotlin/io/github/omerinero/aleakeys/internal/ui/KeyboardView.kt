@@ -153,7 +153,8 @@ internal class KeyboardView(
     }
 
     private fun applyColors() {
-        val colors = if (resources.configuration.isNightModeActive) config.theme.darkColors else config.theme.lightColors
+        val isNight = (resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK) == Configuration.UI_MODE_NIGHT_YES
+        val colors = if (isNight) config.theme.darkColors else config.theme.lightColors
         setBackgroundColor(colors.background)
         keyViews.forEach { view ->
             view.setTextColor(colors.label)

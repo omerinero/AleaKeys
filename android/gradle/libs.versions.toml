@@ -10,7 +10,7 @@ androidx-test-espresso = "3.7.0"
 compileSdk = "37"
 compileSdkMinor = "2"
 targetSdk = "37"
-minSdk = "37"
+minSdk = "26"
 api-validator = "0.18.2"
 asm = "9.11.1"
 
