@@ -1,0 +1,24 @@
+{
+  "AleaConfig": {
+    "profile": "pin",
+    "layout": {"pin": "numeric", "password": "alphanumeric", "message": "alphanumeric"},
+    "shuffle": "onShow",
+    "shuffleModifierKeys": {"pin": false, "password": true, "message": false},
+    "showSpaceKey": {"pin": false, "password": false, "message": true},
+    "shuffleSpace": false,
+    "showNewlineKey": {"pin": false, "password": false, "message": true},
+    "showReshuffleKey": {"pin": false, "password": true, "message": true},
+    "actionKey": {"pin": "confirm", "password": "confirm", "message": "send"},
+    "haptics": "none",
+    "blockScreenCapture": true
+  },
+  "AleaProfile": {
+    "defaultLength": {"pin": "4...6", "password": "1...128", "message": "1...4096"}
+  },
+  "AleaTheme": {
+    "labelSize": 26,
+    "keyHeight": 52,
+    "keySpacing": 6,
+    "cornerRadius": 8
+  }
+}

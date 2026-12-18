@@ -1,0 +1,1624 @@
+{
+  "cases": [
+    {
+      "name": "never in a PIN",
+      "config": {
+        "layout": "numeric",
+        "shuffle": "never",
+        "shuffleModifierKeys": false,
+        "showSpaceKey": false,
+        "shuffleSpace": false,
+        "showNewlineKey": false,
+        "showReshuffleKey": false,
+        "actionKey": "confirm",
+        "profile": "pin"
+      },
+      "randomBytes": "8cc780f6",
+      "initialState": {
+        "page": "digits",
+        "shift": "off",
+        "rows": [["1", "2", "3"], ["4", "5", "6"], ["7", "8", "9"], ["delete", "0", "confirm"]],
+        "fixedRows": [3],
+        "maximumRowCount": 4
+      },
+      "steps": [
+        {
+          "event": {"type": "show"},
+          "effects": [],
+          "state": {
+            "page": "digits",
+            "shift": "off",
+            "rows": [["1", "2", "3"], ["4", "5", "6"], ["7", "8", "9"], ["delete", "0", "confirm"]],
+            "fixedRows": [3],
+            "maximumRowCount": 4
+          }
+        },
+        {
+          "event": {"type": "keyPressed", "key": "1"},
+          "effects": [{"type": "deliverBytes", "bytes": "31"}],
+          "state": {
+            "page": "digits",
+            "shift": "off",
+            "rows": [["1", "2", "3"], ["4", "5", "6"], ["7", "8", "9"], ["delete", "0", "confirm"]],
+            "fixedRows": [3],
+            "maximumRowCount": 4
+          }
+        },
+        {
+          "event": {"type": "keyPressed", "key": "1"},
+          "effects": [{"type": "deliverBytes", "bytes": "31"}],
+          "state": {
+            "page": "digits",
+            "shift": "off",
+            "rows": [["1", "2", "3"], ["4", "5", "6"], ["7", "8", "9"], ["delete", "0", "confirm"]],
+            "fixedRows": [3],
+            "maximumRowCount": 4
+          }
+        },
+        {
+          "event": {"type": "delete"},
+          "effects": [{"type": "deleteLast"}],
+          "state": {
+            "page": "digits",
+            "shift": "off",
+            "rows": [["1", "2", "3"], ["4", "5", "6"], ["7", "8", "9"], ["delete", "0", "confirm"]],
+            "fixedRows": [3],
+            "maximumRowCount": 4
+          }
+        },
+        {
+          "event": {"type": "confirm"},
+          "effects": [{"type": "submit"}],
+          "state": {
+            "page": "digits",
+            "shift": "off",
+            "rows": [["1", "2", "3"], ["4", "5", "6"], ["7", "8", "9"], ["delete", "0", "confirm"]],
+            "fixedRows": [3],
+            "maximumRowCount": 4
+          }
+        },
+        {
+          "event": {"type": "reshuffleRequested"},
+          "effects": [],
+          "state": {
+            "page": "digits",
+            "shift": "off",
+            "rows": [["1", "2", "3"], ["4", "5", "6"], ["7", "8", "9"], ["delete", "0", "confirm"]],
+            "fixedRows": [3],
+            "maximumRowCount": 4
+          }
+        },
+        {
+          "event": {"type": "show"},
+          "effects": [],
+          "state": {
+            "page": "digits",
+            "shift": "off",
+            "rows": [["1", "2", "3"], ["4", "5", "6"], ["7", "8", "9"], ["delete", "0", "confirm"]],
+            "fixedRows": [3],
+            "maximumRowCount": 4
+          }
+        }
+      ],
+      "unusedBytes": 4
+    },
+    {
+      "name": "never in a password",
+      "config": {
+        "layout": "alphanumeric",
+        "shuffle": "never",
+        "shuffleModifierKeys": true,
+        "showSpaceKey": false,
+        "shuffleSpace": false,
+        "showNewlineKey": false,
+        "showReshuffleKey": true,
+        "actionKey": "confirm",
+        "profile": "password"
+      },
+      "randomBytes": "a47a3756",
+      "initialState": {
+        "page": "letters",
+        "shift": "off",
+        "rows": [
+          ["q", "w", "e", "r", "t", "y", "u", "i", "o", "p"],
+          ["a", "s", "d", "f", "g", "h", "j", "k", "l"],
+          ["z", "x", "c", "v", "b", "n", "m"],
+          ["shift", "page:digits", "page:symbols", "delete", "confirm"]
+        ],
+        "fixedRows": [3],
+        "maximumRowCount": 5
+      },
+      "steps": [
+        {
+          "event": {"type": "show"},
+          "effects": [],
+          "state": {
+            "page": "letters",
+            "shift": "off",
+            "rows": [
+              ["q", "w", "e", "r", "t", "y", "u", "i", "o", "p"],
+              ["a", "s", "d", "f", "g", "h", "j", "k", "l"],
+              ["z", "x", "c", "v", "b", "n", "m"],
+              ["shift", "page:digits", "page:symbols", "delete", "confirm"]
+            ],
+            "fixedRows": [3],
+            "maximumRowCount": 5
+          }
+        },
+        {
+          "event": {"type": "keyPressed", "key": "a"},
+          "effects": [{"type": "deliverBytes", "bytes": "61"}],
+          "state": {
+            "page": "letters",
+            "shift": "off",
+            "rows": [
+              ["q", "w", "e", "r", "t", "y", "u", "i", "o", "p"],
+              ["a", "s", "d", "f", "g", "h", "j", "k", "l"],
+              ["z", "x", "c", "v", "b", "n", "m"],
+              ["shift", "page:digits", "page:symbols", "delete", "confirm"]
+            ],
+            "fixedRows": [3],
+            "maximumRowCount": 5
+          }
+        },
+        {
+          "event": {"type": "shift"},
+          "effects": [],
+          "state": {
+            "page": "letters",
+            "shift": "once",
+            "rows": [
+              ["q", "w", "e", "r", "t", "y", "u", "i", "o", "p"],
+              ["a", "s", "d", "f", "g", "h", "j", "k", "l"],
+              ["z", "x", "c", "v", "b", "n", "m"],
+              ["shift", "page:digits", "page:symbols", "delete", "confirm"]
+            ],
+            "fixedRows": [3],
+            "maximumRowCount": 5
+          }
+        },
+        {
+          "event": {"type": "keyPressed", "key": "b"},
+          "effects": [{"type": "deliverBytes", "bytes": "42"}],
+          "state": {
+            "page": "letters",
+            "shift": "off",
+            "rows": [
+              ["q", "w", "e", "r", "t", "y", "u", "i", "o", "p"],
+              ["a", "s", "d", "f", "g", "h", "j", "k", "l"],
+              ["z", "x", "c", "v", "b", "n", "m"],
+              ["shift", "page:digits", "page:symbols", "delete", "confirm"]
+            ],
+            "fixedRows": [3],
+            "maximumRowCount": 5
+          }
+        },
+        {
+          "event": {"type": "pageSwitch", "page": "digits"},
+          "effects": [],
+          "state": {
+            "page": "digits",
+            "shift": "off",
+            "rows": [
+              ["1", "2", "3"],
+              ["4", "5", "6"],
+              ["7", "8", "9"],
+              ["0"],
+              ["page:letters", "page:symbols", "delete", "confirm"]
+            ],
+            "fixedRows": [4],
+            "maximumRowCount": 5
+          }
+        },
+        {
+          "event": {"type": "keyPressed", "key": "7"},
+          "effects": [{"type": "deliverBytes", "bytes": "37"}],
+          "state": {
+            "page": "digits",
+            "shift": "off",
+            "rows": [
+              ["1", "2", "3"],
+              ["4", "5", "6"],
+              ["7", "8", "9"],
+              ["0"],
+              ["page:letters", "page:symbols", "delete", "confirm"]
+            ],
+            "fixedRows": [4],
+            "maximumRowCount": 5
+          }
+        },
+        {
+          "event": {"type": "confirm"},
+          "effects": [{"type": "submit"}],
+          "state": {
+            "page": "digits",
+            "shift": "off",
+            "rows": [
+              ["1", "2", "3"],
+              ["4", "5", "6"],
+              ["7", "8", "9"],
+              ["0"],
+              ["page:letters", "page:symbols", "delete", "confirm"]
+            ],
+            "fixedRows": [4],
+            "maximumRowCount": 5
+          }
+        }
+      ],
+      "unusedBytes": 4
+    },
+    {
+      "name": "never in a message",
+      "config": {
+        "layout": "alphanumeric",
+        "shuffle": "never",
+        "shuffleModifierKeys": false,
+        "showSpaceKey": true,
+        "shuffleSpace": false,
+        "showNewlineKey": true,
+        "showReshuffleKey": true,
+        "actionKey": "send",
+        "profile": "message"
+      },
+      "randomBytes": "52fdbc7b",
+      "initialState": {
+        "page": "letters",
+        "shift": "off",
+        "rows": [
+          ["q", "w", "e", "r", "t", "y", "u", "i", "o", "p"],
+          ["a", "s", "d", "f", "g", "h", "j", "k", "l"],
+          ["z", "x", "c", "v", "b", "n", "m", "newline"],
+          ["shift", "page:digits", "page:symbols", "space", "delete", "send"]
+        ],
+        "fixedRows": [3],
+        "maximumRowCount": 5
+      },
+      "steps": [
+        {
+          "event": {"type": "show"},
+          "effects": [],
+          "state": {
+            "page": "letters",
+            "shift": "off",
+            "rows": [
+              ["q", "w", "e", "r", "t", "y", "u", "i", "o", "p"],
+              ["a", "s", "d", "f", "g", "h", "j", "k", "l"],
+              ["z", "x", "c", "v", "b", "n", "m", "newline"],
+              ["shift", "page:digits", "page:symbols", "space", "delete", "send"]
+            ],
+            "fixedRows": [3],
+            "maximumRowCount": 5
+          }
+        },
+        {
+          "event": {"type": "keyPressed", "key": "h"},
+          "effects": [{"type": "deliverBytes", "bytes": "68"}],
+          "state": {
+            "page": "letters",
+            "shift": "off",
+            "rows": [
+              ["q", "w", "e", "r", "t", "y", "u", "i", "o", "p"],
+              ["a", "s", "d", "f", "g", "h", "j", "k", "l"],
+              ["z", "x", "c", "v", "b", "n", "m", "newline"],
+              ["shift", "page:digits", "page:symbols", "space", "delete", "send"]
+            ],
+            "fixedRows": [3],
+            "maximumRowCount": 5
+          }
+        },
+        {
+          "event": {"type": "keyPressed", "key": "i"},
+          "effects": [{"type": "deliverBytes", "bytes": "69"}],
+          "state": {
+            "page": "letters",
+            "shift": "off",
+            "rows": [
+              ["q", "w", "e", "r", "t", "y", "u", "i", "o", "p"],
+              ["a", "s", "d", "f", "g", "h", "j", "k", "l"],
+              ["z", "x", "c", "v", "b", "n", "m", "newline"],
+              ["shift", "page:digits", "page:symbols", "space", "delete", "send"]
+            ],
+            "fixedRows": [3],
+            "maximumRowCount": 5
+          }
+        },
+        {
+          "event": {"type": "keyPressed", "key": "space"},
+          "effects": [{"type": "deliverBytes", "bytes": "20"}],
+          "state": {
+            "page": "letters",
+            "shift": "off",
+            "rows": [
+              ["q", "w", "e", "r", "t", "y", "u", "i", "o", "p"],
+              ["a", "s", "d", "f", "g", "h", "j", "k", "l"],
+              ["z", "x", "c", "v", "b", "n", "m", "newline"],
+              ["shift", "page:digits", "page:symbols", "space", "delete", "send"]
+            ],
+            "fixedRows": [3],
+            "maximumRowCount": 5
+          }
+        },
+        {
+          "event": {"type": "keyPressed", "key": "y"},
+          "effects": [{"type": "deliverBytes", "bytes": "79"}],
+          "state": {
+            "page": "letters",
+            "shift": "off",
+            "rows": [
+              ["q", "w", "e", "r", "t", "y", "u", "i", "o", "p"],
+              ["a", "s", "d", "f", "g", "h", "j", "k", "l"],
+              ["z", "x", "c", "v", "b", "n", "m", "newline"],
+              ["shift", "page:digits", "page:symbols", "space", "delete", "send"]
+            ],
+            "fixedRows": [3],
+            "maximumRowCount": 5
+          }
+        },
+        {
+          "event": {"type": "keyPressed", "key": "newline"},
+          "effects": [{"type": "deliverBytes", "bytes": "0a"}],
+          "state": {
+            "page": "letters",
+            "shift": "off",
+            "rows": [
+              ["q", "w", "e", "r", "t", "y", "u", "i", "o", "p"],
+              ["a", "s", "d", "f", "g", "h", "j", "k", "l"],
+              ["z", "x", "c", "v", "b", "n", "m", "newline"],
+              ["shift", "page:digits", "page:symbols", "space", "delete", "send"]
+            ],
+            "fixedRows": [3],
+            "maximumRowCount": 5
+          }
+        },
+        {
+          "event": {"type": "delete"},
+          "effects": [{"type": "deleteLast"}],
+          "state": {
+            "page": "letters",
+            "shift": "off",
+            "rows": [
+              ["q", "w", "e", "r", "t", "y", "u", "i", "o", "p"],
+              ["a", "s", "d", "f", "g", "h", "j", "k", "l"],
+              ["z", "x", "c", "v", "b", "n", "m", "newline"],
+              ["shift", "page:digits", "page:symbols", "space", "delete", "send"]
+            ],
+            "fixedRows": [3],
+            "maximumRowCount": 5
+          }
+        },
+        {
+          "event": {"type": "confirm"},
+          "effects": [{"type": "send"}],
+          "state": {
+            "page": "letters",
+            "shift": "off",
+            "rows": [
+              ["q", "w", "e", "r", "t", "y", "u", "i", "o", "p"],
+              ["a", "s", "d", "f", "g", "h", "j", "k", "l"],
+              ["z", "x", "c", "v", "b", "n", "m", "newline"],
+              ["shift", "page:digits", "page:symbols", "space", "delete", "send"]
+            ],
+            "fixedRows": [3],
+            "maximumRowCount": 5
+          }
+        }
+      ],
+      "unusedBytes": 4
+    },
+    {
+      "name": "onShow in a PIN",
+      "config": {
+        "layout": "numeric",
+        "shuffle": "onShow",
+        "shuffleModifierKeys": false,
+        "showSpaceKey": false,
+        "shuffleSpace": false,
+        "showNewlineKey": false,
+        "showReshuffleKey": false,
+        "actionKey": "confirm",
+        "profile": "pin"
+      },
+      "randomBytes": "d8d59977d49f2c0122855a5938a43bb7c72ebd9351ff29515845c7bbf51a339f7eb76136afd50ffbc0",
+      "initialState": {
+        "page": "digits",
+        "shift": "off",
+        "rows": [["6", "4", "8"], ["9", "5", "3"], ["1", "2", "0"], ["delete", "7", "confirm"]],
+        "fixedRows": [3],
+        "maximumRowCount": 4
+      },
+      "steps": [
+        {
+          "event": {"type": "show"},
+          "effects": [{"type": "reshuffle"}],
+          "state": {
+            "page": "digits",
+            "shift": "off",
+            "rows": [["6", "7", "8"], ["0", "5", "3"], ["9", "2", "1"], ["delete", "4", "confirm"]],
+            "fixedRows": [3],
+            "maximumRowCount": 4
+          }
+        },
+        {
+          "event": {"type": "keyPressed", "key": "1"},
+          "effects": [{"type": "deliverBytes", "bytes": "31"}],
+          "state": {
+            "page": "digits",
+            "shift": "off",
+            "rows": [["6", "7", "8"], ["0", "5", "3"], ["9", "2", "1"], ["delete", "4", "confirm"]],
+            "fixedRows": [3],
+            "maximumRowCount": 4
+          }
+        },
+        {
+          "event": {"type": "keyPressed", "key": "1"},
+          "effects": [{"type": "deliverBytes", "bytes": "31"}],
+          "state": {
+            "page": "digits",
+            "shift": "off",
+            "rows": [["6", "7", "8"], ["0", "5", "3"], ["9", "2", "1"], ["delete", "4", "confirm"]],
+            "fixedRows": [3],
+            "maximumRowCount": 4
+          }
+        },
+        {
+          "event": {"type": "delete"},
+          "effects": [{"type": "deleteLast"}],
+          "state": {
+            "page": "digits",
+            "shift": "off",
+            "rows": [["6", "7", "8"], ["0", "5", "3"], ["9", "2", "1"], ["delete", "4", "confirm"]],
+            "fixedRows": [3],
+            "maximumRowCount": 4
+          }
+        },
+        {
+          "event": {"type": "confirm"},
+          "effects": [{"type": "submit"}],
+          "state": {
+            "page": "digits",
+            "shift": "off",
+            "rows": [["6", "7", "8"], ["0", "5", "3"], ["9", "2", "1"], ["delete", "4", "confirm"]],
+            "fixedRows": [3],
+            "maximumRowCount": 4
+          }
+        },
+        {
+          "event": {"type": "reshuffleRequested"},
+          "effects": [{"type": "reshuffle"}],
+          "state": {
+            "page": "digits",
+            "shift": "off",
+            "rows": [["1", "3", "5"], ["8", "6", "9"], ["7", "2", "4"], ["delete", "0", "confirm"]],
+            "fixedRows": [3],
+            "maximumRowCount": 4
+          }
+        },
+        {
+          "event": {"type": "show"},
+          "effects": [{"type": "reshuffle"}],
+          "state": {
+            "page": "digits",
+            "shift": "off",
+            "rows": [["3", "5", "7"], ["2", "8", "1"], ["0", "4", "9"], ["delete", "6", "confirm"]],
+            "fixedRows": [3],
+            "maximumRowCount": 4
+          }
+        }
+      ],
+      "unusedBytes": 4
+    },
+    {
+      "name": "onShow in a password",
+      "config": {
+        "layout": "alphanumeric",
+        "shuffle": "onShow",
+        "shuffleModifierKeys": true,
+        "showSpaceKey": false,
+        "shuffleSpace": false,
+        "showNewlineKey": false,
+        "showReshuffleKey": true,
+        "actionKey": "confirm",
+        "profile": "password"
+      },
+      "randomBytes": "2a5fca4419d85d7acc718e38fd7dfae1d3a6abe540b5b5c352604fd796501bcd8c7260b0a8e7c96fbbebfe80ddd1b112420a0d81ad292247de432b1ef499c85e237eeb391da5db",
+      "initialState": {
+        "page": "letters",
+        "shift": "off",
+        "rows": [
+          ["i", "t", "o", "b", "k", "c", "page:digits", "y", "m", "l"],
+          ["u", "g", "r", "v", "a", "z", "x", "e", "p"],
+          ["shift", "h", "d", "w", "n", "q", "j", "page:symbols", "s", "f"],
+          ["reshuffle", "delete", "confirm"]
+        ],
+        "fixedRows": [3],
+        "maximumRowCount": 5
+      },
+      "steps": [
+        {
+          "event": {"type": "show"},
+          "effects": [{"type": "reshuffle"}],
+          "state": {
+            "page": "letters",
+            "shift": "off",
+            "rows": [
+              ["d", "i", "v", "a", "page:digits", "p", "u", "f", "k", "o"],
+              ["w", "page:symbols", "j", "e", "g", "m", "x", "r", "z"],
+              ["s", "c", "shift", "t", "l", "h", "b", "q", "n", "y"],
+              ["reshuffle", "delete", "confirm"]
+            ],
+            "fixedRows": [3],
+            "maximumRowCount": 5
+          }
+        },
+        {
+          "event": {"type": "keyPressed", "key": "a"},
+          "effects": [{"type": "deliverBytes", "bytes": "61"}],
+          "state": {
+            "page": "letters",
+            "shift": "off",
+            "rows": [
+              ["d", "i", "v", "a", "page:digits", "p", "u", "f", "k", "o"],
+              ["w", "page:symbols", "j", "e", "g", "m", "x", "r", "z"],
+              ["s", "c", "shift", "t", "l", "h", "b", "q", "n", "y"],
+              ["reshuffle", "delete", "confirm"]
+            ],
+            "fixedRows": [3],
+            "maximumRowCount": 5
+          }
+        },
+        {
+          "event": {"type": "shift"},
+          "effects": [],
+          "state": {
+            "page": "letters",
+            "shift": "once",
+            "rows": [
+              ["d", "i", "v", "a", "page:digits", "p", "u", "f", "k", "o"],
+              ["w", "page:symbols", "j", "e", "g", "m", "x", "r", "z"],
+              ["s", "c", "shift", "t", "l", "h", "b", "q", "n", "y"],
+              ["reshuffle", "delete", "confirm"]
+            ],
+            "fixedRows": [3],
+            "maximumRowCount": 5
+          }
+        },
+        {
+          "event": {"type": "keyPressed", "key": "b"},
+          "effects": [{"type": "deliverBytes", "bytes": "42"}],
+          "state": {
+            "page": "letters",
+            "shift": "off",
+            "rows": [
+              ["d", "i", "v", "a", "page:digits", "p", "u", "f", "k", "o"],
+              ["w", "page:symbols", "j", "e", "g", "m", "x", "r", "z"],
+              ["s", "c", "shift", "t", "l", "h", "b", "q", "n", "y"],
+              ["reshuffle", "delete", "confirm"]
+            ],
+            "fixedRows": [3],
+            "maximumRowCount": 5
+          }
+        },
+        {
+          "event": {"type": "pageSwitch", "page": "digits"},
+          "effects": [{"type": "reshuffle"}],
+          "state": {
+            "page": "digits",
+            "shift": "off",
+            "rows": [
+              ["6", "page:letters", "1"],
+              ["9", "8", "3"],
+              ["page:symbols", "5", "0"],
+              ["4", "2", "7"],
+              ["reshuffle", "delete", "confirm"]
+            ],
+            "fixedRows": [4],
+            "maximumRowCount": 5
+          }
+        },
+        {
+          "event": {"type": "keyPressed", "key": "7"},
+          "effects": [{"type": "deliverBytes", "bytes": "37"}],
+          "state": {
+            "page": "digits",
+            "shift": "off",
+            "rows": [
+              ["6", "page:letters", "1"],
+              ["9", "8", "3"],
+              ["page:symbols", "5", "0"],
+              ["4", "2", "7"],
+              ["reshuffle", "delete", "confirm"]
+            ],
+            "fixedRows": [4],
+            "maximumRowCount": 5
+          }
+        },
+        {
+          "event": {"type": "confirm"},
+          "effects": [{"type": "submit"}],
+          "state": {
+            "page": "digits",
+            "shift": "off",
+            "rows": [
+              ["6", "page:letters", "1"],
+              ["9", "8", "3"],
+              ["page:symbols", "5", "0"],
+              ["4", "2", "7"],
+              ["reshuffle", "delete", "confirm"]
+            ],
+            "fixedRows": [4],
+            "maximumRowCount": 5
+          }
+        }
+      ],
+      "unusedBytes": 4
+    },
+    {
+      "name": "onShow in a message",
+      "config": {
+        "layout": "alphanumeric",
+        "shuffle": "onShow",
+        "shuffleModifierKeys": false,
+        "showSpaceKey": true,
+        "shuffleSpace": false,
+        "showNewlineKey": true,
+        "showReshuffleKey": true,
+        "actionKey": "send",
+        "profile": "message"
+      },
+      "randomBytes": "3e104ed78deeab20fe05abbab1d1d72be4462c04d938d911a8136e8e5a7e125d565f4ed205c0703b06e42d81b27ed3d76f84ec394848ef4e04",
+      "initialState": {
+        "page": "letters",
+        "shift": "off",
+        "rows": [
+          ["newline", "x", "f", "u", "e", "i", "s", "h", "k", "a"],
+          ["z", "q", "t", "c", "g", "w", "m", "p", "y"],
+          ["d", "v", "l", "n", "b", "r", "j", "o"],
+          ["shift", "page:digits", "page:symbols", "reshuffle", "space", "delete", "send"]
+        ],
+        "fixedRows": [3],
+        "maximumRowCount": 5
+      },
+      "steps": [
+        {
+          "event": {"type": "show"},
+          "effects": [{"type": "reshuffle"}],
+          "state": {
+            "page": "letters",
+            "shift": "off",
+            "rows": [
+              ["z", "t", "f", "c", "e", "m", "j", "r", "h", "a"],
+              ["o", "p", "newline", "u", "g", "q", "k", "y", "v"],
+              ["b", "s", "x", "n", "l", "w", "d", "i"],
+              ["shift", "page:digits", "page:symbols", "reshuffle", "space", "delete", "send"]
+            ],
+            "fixedRows": [3],
+            "maximumRowCount": 5
+          }
+        },
+        {
+          "event": {"type": "keyPressed", "key": "h"},
+          "effects": [{"type": "deliverBytes", "bytes": "68"}],
+          "state": {
+            "page": "letters",
+            "shift": "off",
+            "rows": [
+              ["z", "t", "f", "c", "e", "m", "j", "r", "h", "a"],
+              ["o", "p", "newline", "u", "g", "q", "k", "y", "v"],
+              ["b", "s", "x", "n", "l", "w", "d", "i"],
+              ["shift", "page:digits", "page:symbols", "reshuffle", "space", "delete", "send"]
+            ],
+            "fixedRows": [3],
+            "maximumRowCount": 5
+          }
+        },
+        {
+          "event": {"type": "keyPressed", "key": "i"},
+          "effects": [{"type": "deliverBytes", "bytes": "69"}],
+          "state": {
+            "page": "letters",
+            "shift": "off",
+            "rows": [
+              ["z", "t", "f", "c", "e", "m", "j", "r", "h", "a"],
+              ["o", "p", "newline", "u", "g", "q", "k", "y", "v"],
+              ["b", "s", "x", "n", "l", "w", "d", "i"],
+              ["shift", "page:digits", "page:symbols", "reshuffle", "space", "delete", "send"]
+            ],
+            "fixedRows": [3],
+            "maximumRowCount": 5
+          }
+        },
+        {
+          "event": {"type": "keyPressed", "key": "space"},
+          "effects": [{"type": "deliverBytes", "bytes": "20"}],
+          "state": {
+            "page": "letters",
+            "shift": "off",
+            "rows": [
+              ["z", "t", "f", "c", "e", "m", "j", "r", "h", "a"],
+              ["o", "p", "newline", "u", "g", "q", "k", "y", "v"],
+              ["b", "s", "x", "n", "l", "w", "d", "i"],
+              ["shift", "page:digits", "page:symbols", "reshuffle", "space", "delete", "send"]
+            ],
+            "fixedRows": [3],
+            "maximumRowCount": 5
+          }
+        },
+        {
+          "event": {"type": "keyPressed", "key": "y"},
+          "effects": [{"type": "deliverBytes", "bytes": "79"}],
+          "state": {
+            "page": "letters",
+            "shift": "off",
+            "rows": [
+              ["z", "t", "f", "c", "e", "m", "j", "r", "h", "a"],
+              ["o", "p", "newline", "u", "g", "q", "k", "y", "v"],
+              ["b", "s", "x", "n", "l", "w", "d", "i"],
+              ["shift", "page:digits", "page:symbols", "reshuffle", "space", "delete", "send"]
+            ],
+            "fixedRows": [3],
+            "maximumRowCount": 5
+          }
+        },
+        {
+          "event": {"type": "keyPressed", "key": "newline"},
+          "effects": [{"type": "deliverBytes", "bytes": "0a"}],
+          "state": {
+            "page": "letters",
+            "shift": "off",
+            "rows": [
+              ["z", "t", "f", "c", "e", "m", "j", "r", "h", "a"],
+              ["o", "p", "newline", "u", "g", "q", "k", "y", "v"],
+              ["b", "s", "x", "n", "l", "w", "d", "i"],
+              ["shift", "page:digits", "page:symbols", "reshuffle", "space", "delete", "send"]
+            ],
+            "fixedRows": [3],
+            "maximumRowCount": 5
+          }
+        },
+        {
+          "event": {"type": "delete"},
+          "effects": [{"type": "deleteLast"}],
+          "state": {
+            "page": "letters",
+            "shift": "off",
+            "rows": [
+              ["z", "t", "f", "c", "e", "m", "j", "r", "h", "a"],
+              ["o", "p", "newline", "u", "g", "q", "k", "y", "v"],
+              ["b", "s", "x", "n", "l", "w", "d", "i"],
+              ["shift", "page:digits", "page:symbols", "reshuffle", "space", "delete", "send"]
+            ],
+            "fixedRows": [3],
+            "maximumRowCount": 5
+          }
+        },
+        {
+          "event": {"type": "confirm"},
+          "effects": [{"type": "send"}],
+          "state": {
+            "page": "letters",
+            "shift": "off",
+            "rows": [
+              ["z", "t", "f", "c", "e", "m", "j", "r", "h", "a"],
+              ["o", "p", "newline", "u", "g", "q", "k", "y", "v"],
+              ["b", "s", "x", "n", "l", "w", "d", "i"],
+              ["shift", "page:digits", "page:symbols", "reshuffle", "space", "delete", "send"]
+            ],
+            "fixedRows": [3],
+            "maximumRowCount": 5
+          }
+        }
+      ],
+      "unusedBytes": 4
+    },
+    {
+      "name": "onEachWord in a PIN",
+      "config": {
+        "layout": "numeric",
+        "shuffle": "onEachWord",
+        "shuffleModifierKeys": false,
+        "showSpaceKey": false,
+        "shuffleSpace": false,
+        "showNewlineKey": false,
+        "showReshuffleKey": false,
+        "actionKey": "confirm",
+        "profile": "pin"
+      },
+      "randomBytes": "82f4e89cd8acace58fb5f6569316cb7ad91364dceaa8b0f6ba5674b27f2822aa66d364229139a614",
+      "initialState": {
+        "page": "digits",
+        "shift": "off",
+        "rows": [["4", "5", "9"], ["6", "7", "8"], ["3", "0", "2"], ["delete", "1", "confirm"]],
+        "fixedRows": [3],
+        "maximumRowCount": 4
+      },
+      "steps": [
+        {
+          "event": {"type": "show"},
+          "effects": [{"type": "reshuffle"}],
+          "state": {
+            "page": "digits",
+            "shift": "off",
+            "rows": [["8", "6", "0"], ["3", "9", "5"], ["1", "7", "4"], ["delete", "2", "confirm"]],
+            "fixedRows": [3],
+            "maximumRowCount": 4
+          }
+        },
+        {
+          "event": {"type": "keyPressed", "key": "1"},
+          "effects": [{"type": "deliverBytes", "bytes": "31"}],
+          "state": {
+            "page": "digits",
+            "shift": "off",
+            "rows": [["8", "6", "0"], ["3", "9", "5"], ["1", "7", "4"], ["delete", "2", "confirm"]],
+            "fixedRows": [3],
+            "maximumRowCount": 4
+          }
+        },
+        {
+          "event": {"type": "keyPressed", "key": "1"},
+          "effects": [{"type": "deliverBytes", "bytes": "31"}],
+          "state": {
+            "page": "digits",
+            "shift": "off",
+            "rows": [["8", "6", "0"], ["3", "9", "5"], ["1", "7", "4"], ["delete", "2", "confirm"]],
+            "fixedRows": [3],
+            "maximumRowCount": 4
+          }
+        },
+        {
+          "event": {"type": "delete"},
+          "effects": [{"type": "deleteLast"}],
+          "state": {
+            "page": "digits",
+            "shift": "off",
+            "rows": [["8", "6", "0"], ["3", "9", "5"], ["1", "7", "4"], ["delete", "2", "confirm"]],
+            "fixedRows": [3],
+            "maximumRowCount": 4
+          }
+        },
+        {
+          "event": {"type": "confirm"},
+          "effects": [{"type": "submit"}],
+          "state": {
+            "page": "digits",
+            "shift": "off",
+            "rows": [["8", "6", "0"], ["3", "9", "5"], ["1", "7", "4"], ["delete", "2", "confirm"]],
+            "fixedRows": [3],
+            "maximumRowCount": 4
+          }
+        },
+        {
+          "event": {"type": "reshuffleRequested"},
+          "effects": [{"type": "reshuffle"}],
+          "state": {
+            "page": "digits",
+            "shift": "off",
+            "rows": [["9", "7", "4"], ["6", "2", "8"], ["0", "3", "5"], ["delete", "1", "confirm"]],
+            "fixedRows": [3],
+            "maximumRowCount": 4
+          }
+        },
+        {
+          "event": {"type": "show"},
+          "effects": [{"type": "reshuffle"}],
+          "state": {
+            "page": "digits",
+            "shift": "off",
+            "rows": [["5", "8", "0"], ["4", "6", "3"], ["7", "1", "2"], ["delete", "9", "confirm"]],
+            "fixedRows": [3],
+            "maximumRowCount": 4
+          }
+        }
+      ],
+      "unusedBytes": 4
+    },
+    {
+      "name": "onEachWord in a password",
+      "config": {
+        "layout": "alphanumeric",
+        "shuffle": "onEachWord",
+        "shuffleModifierKeys": true,
+        "showSpaceKey": false,
+        "shuffleSpace": false,
+        "showNewlineKey": false,
+        "showReshuffleKey": true,
+        "actionKey": "confirm",
+        "profile": "password"
+      },
+      "randomBytes": "8fa764250dbe8cddfc87ed7b276aa578447c3d367df39d3c145d0c813d6034bc5b227ef5aa03375ff60970c22deacfb07f6ddce24eaa85a74a19349cfa954347e48cba76b03b7f87",
+      "initialState": {
+        "page": "letters",
+        "shift": "off",
+        "rows": [
+          ["n", "m", "u", "o", "shift", "b", "j", "l", "g", "h"],
+          ["a", "c", "i", "d", "q", "y", "t", "r", "x"],
+          ["k", "p", "w", "e", "v", "f", "s", "z", "page:symbols", "page:digits"],
+          ["reshuffle", "delete", "confirm"]
+        ],
+        "fixedRows": [3],
+        "maximumRowCount": 5
+      },
+      "steps": [
+        {
+          "event": {"type": "show"},
+          "effects": [{"type": "reshuffle"}],
+          "state": {
+            "page": "letters",
+            "shift": "off",
+            "rows": [
+              ["s", "c", "b", "o", "y", "a", "e", "t", "w", "i"],
+              ["k", "m", "z", "x", "g", "l", "page:digits", "d", "q"],
+              ["v", "r", "j", "h", "u", "page:symbols", "f", "shift", "n", "p"],
+              ["reshuffle", "delete", "confirm"]
+            ],
+            "fixedRows": [3],
+            "maximumRowCount": 5
+          }
+        },
+        {
+          "event": {"type": "keyPressed", "key": "a"},
+          "effects": [{"type": "deliverBytes", "bytes": "61"}],
+          "state": {
+            "page": "letters",
+            "shift": "off",
+            "rows": [
+              ["s", "c", "b", "o", "y", "a", "e", "t", "w", "i"],
+              ["k", "m", "z", "x", "g", "l", "page:digits", "d", "q"],
+              ["v", "r", "j", "h", "u", "page:symbols", "f", "shift", "n", "p"],
+              ["reshuffle", "delete", "confirm"]
+            ],
+            "fixedRows": [3],
+            "maximumRowCount": 5
+          }
+        },
+        {
+          "event": {"type": "shift"},
+          "effects": [],
+          "state": {
+            "page": "letters",
+            "shift": "once",
+            "rows": [
+              ["s", "c", "b", "o", "y", "a", "e", "t", "w", "i"],
+              ["k", "m", "z", "x", "g", "l", "page:digits", "d", "q"],
+              ["v", "r", "j", "h", "u", "page:symbols", "f", "shift", "n", "p"],
+              ["reshuffle", "delete", "confirm"]
+            ],
+            "fixedRows": [3],
+            "maximumRowCount": 5
+          }
+        },
+        {
+          "event": {"type": "keyPressed", "key": "b"},
+          "effects": [{"type": "deliverBytes", "bytes": "42"}],
+          "state": {
+            "page": "letters",
+            "shift": "off",
+            "rows": [
+              ["s", "c", "b", "o", "y", "a", "e", "t", "w", "i"],
+              ["k", "m", "z", "x", "g", "l", "page:digits", "d", "q"],
+              ["v", "r", "j", "h", "u", "page:symbols", "f", "shift", "n", "p"],
+              ["reshuffle", "delete", "confirm"]
+            ],
+            "fixedRows": [3],
+            "maximumRowCount": 5
+          }
+        },
+        {
+          "event": {"type": "pageSwitch", "page": "digits"},
+          "effects": [{"type": "reshuffle"}],
+          "state": {
+            "page": "digits",
+            "shift": "off",
+            "rows": [
+              ["page:symbols", "3", "0"],
+              ["1", "4", "page:letters"],
+              ["5", "6", "8"],
+              ["7", "9", "2"],
+              ["reshuffle", "delete", "confirm"]
+            ],
+            "fixedRows": [4],
+            "maximumRowCount": 5
+          }
+        },
+        {
+          "event": {"type": "keyPressed", "key": "7"},
+          "effects": [{"type": "deliverBytes", "bytes": "37"}],
+          "state": {
+            "page": "digits",
+            "shift": "off",
+            "rows": [
+              ["page:symbols", "3", "0"],
+              ["1", "4", "page:letters"],
+              ["5", "6", "8"],
+              ["7", "9", "2"],
+              ["reshuffle", "delete", "confirm"]
+            ],
+            "fixedRows": [4],
+            "maximumRowCount": 5
+          }
+        },
+        {
+          "event": {"type": "confirm"},
+          "effects": [{"type": "submit"}],
+          "state": {
+            "page": "digits",
+            "shift": "off",
+            "rows": [
+              ["page:symbols", "3", "0"],
+              ["1", "4", "page:letters"],
+              ["5", "6", "8"],
+              ["7", "9", "2"],
+              ["reshuffle", "delete", "confirm"]
+            ],
+            "fixedRows": [4],
+            "maximumRowCount": 5
+          }
+        }
+      ],
+      "unusedBytes": 4
+    },
+    {
+      "name": "onEachWord in a message",
+      "config": {
+        "layout": "alphanumeric",
+        "shuffle": "onEachWord",
+        "shuffleModifierKeys": false,
+        "showSpaceKey": true,
+        "shuffleSpace": false,
+        "showNewlineKey": true,
+        "showReshuffleKey": true,
+        "actionKey": "send",
+        "profile": "message"
+      },
+      "randomBytes": "b0fff5f4df66419c1924998b5157a6d9e80c76986bbab956ad089b51081d80358d84a82684ff026b4e4e349976a540de012efa06d6d6952d453b68081d1c2f817ab864dc4a71b05e0e94d998f43c733cae06bacae41600f7f1820e093ccd63b45fd1daed7e45d53d2b66f0cea89bd0502b",
+      "initialState": {
+        "page": "letters",
+        "shift": "off",
+        "rows": [
+          ["s", "z", "q", "t", "c", "y", "j", "w", "x", "newline"],
+          ["b", "a", "d", "o", "i", "v", "n", "p", "u"],
+          ["f", "m", "r", "l", "k", "e", "h", "g"],
+          ["shift", "page:digits", "page:symbols", "reshuffle", "space", "delete", "send"]
+        ],
+        "fixedRows": [3],
+        "maximumRowCount": 5
+      },
+      "steps": [
+        {
+          "event": {"type": "show"},
+          "effects": [{"type": "reshuffle"}],
+          "state": {
+            "page": "letters",
+            "shift": "off",
+            "rows": [
+              ["h", "o", "m", "j", "t", "q", "y", "u", "z", "l"],
+              ["s", "p", "w", "f", "i", "b", "a", "x", "newline"],
+              ["d", "v", "g", "k", "c", "r", "n", "e"],
+              ["shift", "page:digits", "page:symbols", "reshuffle", "space", "delete", "send"]
+            ],
+            "fixedRows": [3],
+            "maximumRowCount": 5
+          }
+        },
+        {
+          "event": {"type": "keyPressed", "key": "h"},
+          "effects": [{"type": "deliverBytes", "bytes": "68"}],
+          "state": {
+            "page": "letters",
+            "shift": "off",
+            "rows": [
+              ["h", "o", "m", "j", "t", "q", "y", "u", "z", "l"],
+              ["s", "p", "w", "f", "i", "b", "a", "x", "newline"],
+              ["d", "v", "g", "k", "c", "r", "n", "e"],
+              ["shift", "page:digits", "page:symbols", "reshuffle", "space", "delete", "send"]
+            ],
+            "fixedRows": [3],
+            "maximumRowCount": 5
+          }
+        },
+        {
+          "event": {"type": "keyPressed", "key": "i"},
+          "effects": [{"type": "deliverBytes", "bytes": "69"}],
+          "state": {
+            "page": "letters",
+            "shift": "off",
+            "rows": [
+              ["h", "o", "m", "j", "t", "q", "y", "u", "z", "l"],
+              ["s", "p", "w", "f", "i", "b", "a", "x", "newline"],
+              ["d", "v", "g", "k", "c", "r", "n", "e"],
+              ["shift", "page:digits", "page:symbols", "reshuffle", "space", "delete", "send"]
+            ],
+            "fixedRows": [3],
+            "maximumRowCount": 5
+          }
+        },
+        {
+          "event": {"type": "keyPressed", "key": "space"},
+          "effects": [{"type": "deliverBytes", "bytes": "20"}, {"type": "reshuffle"}],
+          "state": {
+            "page": "letters",
+            "shift": "off",
+            "rows": [
+              ["z", "e", "s", "k", "x", "j", "c", "q", "f", "l"],
+              ["r", "a", "m", "w", "g", "d", "newline", "n", "b"],
+              ["p", "y", "v", "u", "o", "t", "i", "h"],
+              ["shift", "page:digits", "page:symbols", "reshuffle", "space", "delete", "send"]
+            ],
+            "fixedRows": [3],
+            "maximumRowCount": 5
+          }
+        },
+        {
+          "event": {"type": "keyPressed", "key": "y"},
+          "effects": [{"type": "deliverBytes", "bytes": "79"}],
+          "state": {
+            "page": "letters",
+            "shift": "off",
+            "rows": [
+              ["z", "e", "s", "k", "x", "j", "c", "q", "f", "l"],
+              ["r", "a", "m", "w", "g", "d", "newline", "n", "b"],
+              ["p", "y", "v", "u", "o", "t", "i", "h"],
+              ["shift", "page:digits", "page:symbols", "reshuffle", "space", "delete", "send"]
+            ],
+            "fixedRows": [3],
+            "maximumRowCount": 5
+          }
+        },
+        {
+          "event": {"type": "keyPressed", "key": "newline"},
+          "effects": [{"type": "deliverBytes", "bytes": "0a"}, {"type": "reshuffle"}],
+          "state": {
+            "page": "letters",
+            "shift": "off",
+            "rows": [
+              ["o", "h", "m", "z", "f", "d", "i", "y", "l", "a"],
+              ["k", "e", "j", "s", "b", "newline", "w", "u", "p"],
+              ["g", "t", "c", "q", "v", "r", "x", "n"],
+              ["shift", "page:digits", "page:symbols", "reshuffle", "space", "delete", "send"]
+            ],
+            "fixedRows": [3],
+            "maximumRowCount": 5
+          }
+        },
+        {
+          "event": {"type": "delete"},
+          "effects": [{"type": "deleteLast"}],
+          "state": {
+            "page": "letters",
+            "shift": "off",
+            "rows": [
+              ["o", "h", "m", "z", "f", "d", "i", "y", "l", "a"],
+              ["k", "e", "j", "s", "b", "newline", "w", "u", "p"],
+              ["g", "t", "c", "q", "v", "r", "x", "n"],
+              ["shift", "page:digits", "page:symbols", "reshuffle", "space", "delete", "send"]
+            ],
+            "fixedRows": [3],
+            "maximumRowCount": 5
+          }
+        },
+        {
+          "event": {"type": "confirm"},
+          "effects": [{"type": "send"}],
+          "state": {
+            "page": "letters",
+            "shift": "off",
+            "rows": [
+              ["o", "h", "m", "z", "f", "d", "i", "y", "l", "a"],
+              ["k", "e", "j", "s", "b", "newline", "w", "u", "p"],
+              ["g", "t", "c", "q", "v", "r", "x", "n"],
+              ["shift", "page:digits", "page:symbols", "reshuffle", "space", "delete", "send"]
+            ],
+            "fixedRows": [3],
+            "maximumRowCount": 5
+          }
+        }
+      ],
+      "unusedBytes": 4
+    },
+    {
+      "name": "onEachKeystroke in a PIN",
+      "config": {
+        "layout": "numeric",
+        "shuffle": "onEachKeystroke",
+        "shuffleModifierKeys": false,
+        "showSpaceKey": false,
+        "shuffleSpace": false,
+        "showNewlineKey": false,
+        "showReshuffleKey": false,
+        "actionKey": "confirm",
+        "profile": "pin"
+      },
+      "randomBytes": "5c84dda2118362c674681f1c6eb8f2686f921cccff01bea13a7c1ac8f90944d0810d06fe228f8d73a6f5a44037ba0b4fda6135cae53d184a967f9e9387542658382b948ef5bb65fcd88df5ab",
+      "initialState": {
+        "page": "digits",
+        "shift": "off",
+        "rows": [["5", "4", "1"], ["0", "9", "8"], ["2", "6", "7"], ["delete", "3", "confirm"]],
+        "fixedRows": [3],
+        "maximumRowCount": 4
+      },
+      "steps": [
+        {
+          "event": {"type": "show"},
+          "effects": [{"type": "reshuffle"}],
+          "state": {
+            "page": "digits",
+            "shift": "off",
+            "rows": [["2", "7", "4"], ["1", "3", "8"], ["6", "9", "0"], ["delete", "5", "confirm"]],
+            "fixedRows": [3],
+            "maximumRowCount": 4
+          }
+        },
+        {
+          "event": {"type": "keyPressed", "key": "1"},
+          "effects": [{"type": "deliverBytes", "bytes": "31"}, {"type": "reshuffle"}],
+          "state": {
+            "page": "digits",
+            "shift": "off",
+            "rows": [["4", "1", "6"], ["3", "0", "5"], ["2", "8", "7"], ["delete", "9", "confirm"]],
+            "fixedRows": [3],
+            "maximumRowCount": 4
+          }
+        },
+        {
+          "event": {"type": "keyPressed", "key": "1"},
+          "effects": [{"type": "deliverBytes", "bytes": "31"}, {"type": "reshuffle"}],
+          "state": {
+            "page": "digits",
+            "shift": "off",
+            "rows": [["4", "3", "0"], ["8", "9", "5"], ["6", "2", "7"], ["delete", "1", "confirm"]],
+            "fixedRows": [3],
+            "maximumRowCount": 4
+          }
+        },
+        {
+          "event": {"type": "delete"},
+          "effects": [{"type": "deleteLast"}, {"type": "reshuffle"}],
+          "state": {
+            "page": "digits",
+            "shift": "off",
+            "rows": [["7", "3", "2"], ["8", "1", "0"], ["4", "6", "9"], ["delete", "5", "confirm"]],
+            "fixedRows": [3],
+            "maximumRowCount": 4
+          }
+        },
+        {
+          "event": {"type": "confirm"},
+          "effects": [{"type": "submit"}, {"type": "reshuffle"}],
+          "state": {
+            "page": "digits",
+            "shift": "off",
+            "rows": [["1", "5", "6"], ["9", "4", "0"], ["2", "8", "3"], ["delete", "7", "confirm"]],
+            "fixedRows": [3],
+            "maximumRowCount": 4
+          }
+        },
+        {
+          "event": {"type": "reshuffleRequested"},
+          "effects": [{"type": "reshuffle"}],
+          "state": {
+            "page": "digits",
+            "shift": "off",
+            "rows": [["8", "0", "1"], ["4", "6", "9"], ["2", "7", "3"], ["delete", "5", "confirm"]],
+            "fixedRows": [3],
+            "maximumRowCount": 4
+          }
+        },
+        {
+          "event": {"type": "show"},
+          "effects": [{"type": "reshuffle"}],
+          "state": {
+            "page": "digits",
+            "shift": "off",
+            "rows": [["7", "6", "0"], ["8", "1", "5"], ["2", "4", "3"], ["delete", "9", "confirm"]],
+            "fixedRows": [3],
+            "maximumRowCount": 4
+          }
+        }
+      ],
+      "unusedBytes": 4
+    },
+    {
+      "name": "onEachKeystroke in a password",
+      "config": {
+        "layout": "alphanumeric",
+        "shuffle": "onEachKeystroke",
+        "shuffleModifierKeys": true,
+        "showSpaceKey": false,
+        "shuffleSpace": false,
+        "showNewlineKey": false,
+        "showReshuffleKey": true,
+        "actionKey": "confirm",
+        "profile": "password"
+      },
+      "randomBytes": "510f6cc201b99c468a883314cbaea19f3c81976b1fb5b357a83e028fddfad00308b961ddab55cad67bd65c4385e602802c0c7b9b2853c51e69731573a1217af865e79189030ea552ec7b54607d1b97d81bd2dc9235aee353f77ea3dcc286fb56be63023f65c619c21bd282f4c6bc162e55bd6689ecb659eec1d22150af925191e98cd0433017e84863f74a957b8410fe0c8b9624376382a1a1f47470e0dd8e3950945865877023f283f159510441d7187758bf74",
+      "initialState": {
+        "page": "letters",
+        "shift": "off",
+        "rows": [
+          ["shift", "n", "u", "page:symbols", "page:digits", "r", "a", "v", "c", "i"],
+          ["x", "p", "o", "y", "s", "g", "z", "e", "f"],
+          ["j", "m", "t", "l", "k", "w", "d", "q", "h", "b"],
+          ["reshuffle", "delete", "confirm"]
+        ],
+        "fixedRows": [3],
+        "maximumRowCount": 5
+      },
+      "steps": [
+        {
+          "event": {"type": "show"},
+          "effects": [{"type": "reshuffle"}],
+          "state": {
+            "page": "letters",
+            "shift": "off",
+            "rows": [
+              ["c", "h", "a", "page:symbols", "q", "page:digits", "i", "b", "p", "n"],
+              ["f", "g", "x", "s", "e", "u", "t", "j", "d"],
+              ["v", "m", "w", "y", "k", "o", "r", "z", "shift", "l"],
+              ["reshuffle", "delete", "confirm"]
+            ],
+            "fixedRows": [3],
+            "maximumRowCount": 5
+          }
+        },
+        {
+          "event": {"type": "keyPressed", "key": "a"},
+          "effects": [{"type": "deliverBytes", "bytes": "61"}, {"type": "reshuffle"}],
+          "state": {
+            "page": "letters",
+            "shift": "off",
+            "rows": [
+              ["b", "w", "e", "page:symbols", "a", "k", "shift", "j", "n", "h"],
+              ["o", "x", "u", "d", "v", "z", "g", "page:digits", "t"],
+              ["y", "q", "f", "i", "p", "m", "s", "c", "r", "l"],
+              ["reshuffle", "delete", "confirm"]
+            ],
+            "fixedRows": [3],
+            "maximumRowCount": 5
+          }
+        },
+        {
+          "event": {"type": "shift"},
+          "effects": [{"type": "reshuffle"}],
+          "state": {
+            "page": "letters",
+            "shift": "once",
+            "rows": [
+              ["k", "page:digits", "w", "i", "m", "z", "g", "o", "b", "l"],
+              ["y", "n", "d", "j", "s", "h", "c", "p", "page:symbols"],
+              ["u", "x", "shift", "a", "t", "f", "v", "e", "r", "q"],
+              ["reshuffle", "delete", "confirm"]
+            ],
+            "fixedRows": [3],
+            "maximumRowCount": 5
+          }
+        },
+        {
+          "event": {"type": "keyPressed", "key": "b"},
+          "effects": [{"type": "deliverBytes", "bytes": "42"}, {"type": "reshuffle"}],
+          "state": {
+            "page": "letters",
+            "shift": "off",
+            "rows": [
+              ["b", "k", "n", "y", "a", "u", "page:symbols", "shift", "s", "r"],
+              ["l", "i", "j", "z", "o", "w", "f", "e", "t"],
+              ["page:digits", "c", "d", "p", "v", "g", "q", "x", "m", "h"],
+              ["reshuffle", "delete", "confirm"]
+            ],
+            "fixedRows": [3],
+            "maximumRowCount": 5
+          }
+        },
+        {
+          "event": {"type": "pageSwitch", "page": "digits"},
+          "effects": [{"type": "reshuffle"}],
+          "state": {
+            "page": "digits",
+            "shift": "off",
+            "rows": [
+              ["6", "8", "3"],
+              ["page:letters", "1", "4"],
+              ["9", "page:symbols", "7"],
+              ["0", "2", "5"],
+              ["reshuffle", "delete", "confirm"]
+            ],
+            "fixedRows": [4],
+            "maximumRowCount": 5
+          }
+        },
+        {
+          "event": {"type": "keyPressed", "key": "7"},
+          "effects": [{"type": "deliverBytes", "bytes": "37"}, {"type": "reshuffle"}],
+          "state": {
+            "page": "digits",
+            "shift": "off",
+            "rows": [
+              ["0", "8", "page:symbols"],
+              ["1", "4", "page:letters"],
+              ["2", "7", "6"],
+              ["5", "3", "9"],
+              ["reshuffle", "delete", "confirm"]
+            ],
+            "fixedRows": [4],
+            "maximumRowCount": 5
+          }
+        },
+        {
+          "event": {"type": "confirm"},
+          "effects": [{"type": "submit"}, {"type": "reshuffle"}],
+          "state": {
+            "page": "digits",
+            "shift": "off",
+            "rows": [
+              ["7", "1", "0"],
+              ["8", "page:symbols", "4"],
+              ["9", "2", "6"],
+              ["page:letters", "3", "5"],
+              ["reshuffle", "delete", "confirm"]
+            ],
+            "fixedRows": [4],
+            "maximumRowCount": 5
+          }
+        }
+      ],
+      "unusedBytes": 4
+    },
+    {
+      "name": "onEachKeystroke in a message",
+      "config": {
+        "layout": "alphanumeric",
+        "shuffle": "onEachKeystroke",
+        "shuffleModifierKeys": false,
+        "showSpaceKey": true,
+        "shuffleSpace": false,
+        "showNewlineKey": true,
+        "showReshuffleKey": true,
+        "actionKey": "send",
+        "profile": "message"
+      },
+      "randomBytes": "9fb0775fca6faf049aff3c54b84536b713a82eba9c62352a11c6ff02c5fa70d7c6f069e9e74904853b50844a5ae19bcb8a659ff367baf212ae3c0cfa397506b3435aa1930dd47d7414581d22cc71d3e84dd6bfe9dbb3b300f8cb883f3db85c86ea56770559c9bb7e56af872a997fde6e179f020b3c58f026f3e878588858371b0405cba622a7aea74a6bfadda12c06dab68870860d37f09d749108c764c80f032473840ba00ca571b2c4e6d78cde8ac94a7dfab8e8e7956217fa0699fb43c539a46225e0f739f8ee9697fad6efa098433a9de9a4cd01ff885d91c70be11b4fb3d49d36a4d8ac882e17a6c5f823a8f40b74b2f116",
+      "initialState": {
+        "page": "letters",
+        "shift": "off",
+        "rows": [
+          ["s", "a", "h", "f", "v", "y", "q", "newline", "g", "k"],
+          ["r", "m", "c", "d", "p", "o", "j", "u", "e"],
+          ["t", "i", "w", "l", "b", "z", "x", "n"],
+          ["shift", "page:digits", "page:symbols", "reshuffle", "space", "delete", "send"]
+        ],
+        "fixedRows": [3],
+        "maximumRowCount": 5
+      },
+      "steps": [
+        {
+          "event": {"type": "show"},
+          "effects": [{"type": "reshuffle"}],
+          "state": {
+            "page": "letters",
+            "shift": "off",
+            "rows": [
+              ["o", "c", "k", "i", "j", "u", "p", "l", "z", "m"],
+              ["s", "n", "newline", "a", "v", "y", "t", "w", "r"],
+              ["f", "q", "x", "g", "b", "d", "h", "e"],
+              ["shift", "page:digits", "page:symbols", "reshuffle", "space", "delete", "send"]
+            ],
+            "fixedRows": [3],
+            "maximumRowCount": 5
+          }
+        },
+        {
+          "event": {"type": "keyPressed", "key": "h"},
+          "effects": [{"type": "deliverBytes", "bytes": "68"}, {"type": "reshuffle"}],
+          "state": {
+            "page": "letters",
+            "shift": "off",
+            "rows": [
+              ["m", "e", "h", "g", "r", "p", "a", "s", "i", "q"],
+              ["z", "j", "t", "k", "x", "w", "y", "c", "o"],
+              ["u", "v", "f", "b", "d", "n", "l", "newline"],
+              ["shift", "page:digits", "page:symbols", "reshuffle", "space", "delete", "send"]
+            ],
+            "fixedRows": [3],
+            "maximumRowCount": 5
+          }
+        },
+        {
+          "event": {"type": "keyPressed", "key": "i"},
+          "effects": [{"type": "deliverBytes", "bytes": "69"}, {"type": "reshuffle"}],
+          "state": {
+            "page": "letters",
+            "shift": "off",
+            "rows": [
+              ["t", "s", "u", "v", "i", "d", "j", "w", "f", "y"],
+              ["k", "g", "x", "h", "e", "n", "a", "newline", "z"],
+              ["c", "q", "b", "l", "r", "o", "p", "m"],
+              ["shift", "page:digits", "page:symbols", "reshuffle", "space", "delete", "send"]
+            ],
+            "fixedRows": [3],
+            "maximumRowCount": 5
+          }
+        },
+        {
+          "event": {"type": "keyPressed", "key": "space"},
+          "effects": [{"type": "deliverBytes", "bytes": "20"}, {"type": "reshuffle"}],
+          "state": {
+            "page": "letters",
+            "shift": "off",
+            "rows": [
+              ["n", "h", "p", "k", "i", "c", "a", "d", "w", "f"],
+              ["z", "t", "m", "o", "newline", "u", "x", "j", "r"],
+              ["s", "e", "y", "q", "g", "v", "b", "l"],
+              ["shift", "page:digits", "page:symbols", "reshuffle", "space", "delete", "send"]
+            ],
+            "fixedRows": [3],
+            "maximumRowCount": 5
+          }
+        },
+        {
+          "event": {"type": "keyPressed", "key": "y"},
+          "effects": [{"type": "deliverBytes", "bytes": "79"}, {"type": "reshuffle"}],
+          "state": {
+            "page": "letters",
+            "shift": "off",
+            "rows": [
+              ["k", "y", "r", "z", "j", "l", "a", "c", "f", "b"],
+              ["p", "v", "q", "h", "i", "o", "newline", "e", "u"],
+              ["t", "g", "w", "x", "m", "n", "s", "d"],
+              ["shift", "page:digits", "page:symbols", "reshuffle", "space", "delete", "send"]
+            ],
+            "fixedRows": [3],
+            "maximumRowCount": 5
+          }
+        },
+        {
+          "event": {"type": "keyPressed", "key": "newline"},
+          "effects": [{"type": "deliverBytes", "bytes": "0a"}, {"type": "reshuffle"}],
+          "state": {
+            "page": "letters",
+            "shift": "off",
+            "rows": [
+              ["u", "a", "b", "e", "t", "r", "w", "q", "h", "g"],
+              ["z", "k", "o", "c", "y", "x", "newline", "j", "n"],
+              ["f", "l", "d", "v", "m", "i", "s", "p"],
+              ["shift", "page:digits", "page:symbols", "reshuffle", "space", "delete", "send"]
+            ],
+            "fixedRows": [3],
+            "maximumRowCount": 5
+          }
+        },
+        {
+          "event": {"type": "delete"},
+          "effects": [{"type": "deleteLast"}, {"type": "reshuffle"}],
+          "state": {
+            "page": "letters",
+            "shift": "off",
+            "rows": [
+              ["d", "r", "v", "w", "e", "j", "t", "q", "i", "p"],
+              ["m", "x", "l", "c", "z", "o", "newline", "f", "h"],
+              ["n", "g", "a", "s", "y", "k", "b", "u"],
+              ["shift", "page:digits", "page:symbols", "reshuffle", "space", "delete", "send"]
+            ],
+            "fixedRows": [3],
+            "maximumRowCount": 5
+          }
+        },
+        {
+          "event": {"type": "confirm"},
+          "effects": [{"type": "send"}, {"type": "reshuffle"}],
+          "state": {
+            "page": "letters",
+            "shift": "off",
+            "rows": [
+              ["n", "d", "z", "x", "q", "e", "b", "g", "y", "m"],
+              ["c", "t", "j", "a", "p", "f", "o", "k", "r"],
+              ["i", "v", "s", "h", "newline", "l", "u", "w"],
+              ["shift", "page:digits", "page:symbols", "reshuffle", "space", "delete", "send"]
+            ],
+            "fixedRows": [3],
+            "maximumRowCount": 5
+          }
+        }
+      ],
+      "unusedBytes": 4
+    }
+  ]
+}

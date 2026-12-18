@@ -1,0 +1,92 @@
+{
+  "cases": [
+    {
+      "name": "a tap",
+      "steps": [
+        {"action": "down", "pointer": 0, "key": "a", "expected": true},
+        {"action": "up", "pointer": 0, "key": "a", "expected": true}
+      ]
+    },
+    {
+      "name": "two taps",
+      "steps": [
+        {"action": "down", "pointer": 0, "key": "a", "expected": true},
+        {"action": "up", "pointer": 0, "key": "a", "expected": true},
+        {"action": "down", "pointer": 0, "key": "b", "expected": true},
+        {"action": "up", "pointer": 0, "key": "b", "expected": true}
+      ]
+    },
+    {
+      "name": "the key moved during the touch",
+      "steps": [
+        {"action": "down", "pointer": 0, "key": "a", "expected": true},
+        {"action": "up", "pointer": 0, "key": "b", "expected": false}
+      ]
+    },
+    {
+      "name": "lifted outside the key",
+      "steps": [
+        {"action": "down", "pointer": 0, "key": "a", "expected": true},
+        {"action": "up", "pointer": 0, "key": null, "expected": false},
+        {"action": "down", "pointer": 0, "key": "a", "expected": true},
+        {"action": "up", "pointer": 0, "key": "a", "expected": true}
+      ]
+    },
+    {
+      "name": "cancelled",
+      "steps": [
+        {"action": "down", "pointer": 0, "key": "a", "expected": true},
+        {"action": "cancel", "pointer": 0},
+        {"action": "up", "pointer": 0, "key": "a", "expected": false}
+      ]
+    },
+    {
+      "name": "second finger lifted last",
+      "steps": [
+        {"action": "down", "pointer": 0, "key": "a", "expected": true},
+        {"action": "down", "pointer": 1, "key": "b", "expected": false},
+        {"action": "up", "pointer": 0, "key": "a", "expected": true},
+        {"action": "up", "pointer": 1, "key": "b", "expected": false}
+      ]
+    },
+    {
+      "name": "second finger lifted first",
+      "steps": [
+        {"action": "down", "pointer": 0, "key": "a", "expected": true},
+        {"action": "down", "pointer": 1, "key": "b", "expected": false},
+        {"action": "up", "pointer": 1, "key": "b", "expected": false},
+        {"action": "up", "pointer": 0, "key": "a", "expected": true}
+      ]
+    },
+    {
+      "name": "second finger on the same key",
+      "steps": [
+        {"action": "down", "pointer": 0, "key": "a", "expected": true},
+        {"action": "down", "pointer": 1, "key": "a", "expected": false},
+        {"action": "up", "pointer": 1, "key": "a", "expected": false},
+        {"action": "up", "pointer": 0, "key": "a", "expected": true}
+      ]
+    },
+    {
+      "name": "cancelling an ignored finger",
+      "steps": [
+        {"action": "down", "pointer": 0, "key": "a", "expected": true},
+        {"action": "down", "pointer": 1, "key": "b", "expected": false},
+        {"action": "cancel", "pointer": 1},
+        {"action": "up", "pointer": 0, "key": "a", "expected": true}
+      ]
+    },
+    {
+      "name": "a new press while an ignored finger is down",
+      "steps": [
+        {"action": "down", "pointer": 0, "key": "a", "expected": true},
+        {"action": "down", "pointer": 1, "key": "b", "expected": false},
+        {"action": "up", "pointer": 0, "key": "a", "expected": true},
+        {"action": "down", "pointer": 2, "key": "c", "expected": true},
+        {"action": "up", "pointer": 1, "key": "b", "expected": false},
+        {"action": "up", "pointer": 2, "key": "c", "expected": true}
+      ]
+    },
+    {"name": "up without down", "steps": [{"action": "up", "pointer": 0, "key": "a", "expected": false}]}
+  ]
+}
