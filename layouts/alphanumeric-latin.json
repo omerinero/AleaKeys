@@ -1,0 +1,144 @@
+{
+  "id": "alphanumeric-latin",
+  "pages": [
+    {
+      "id": "letters",
+      "columns": 10,
+      "rows": [
+        [
+          { "role": "character", "display": "q", "shiftedDisplay": "Q", "value": "q", "shiftedValue": "Q", "shufflable": true },
+          { "role": "character", "display": "w", "shiftedDisplay": "W", "value": "w", "shiftedValue": "W", "shufflable": true },
+          { "role": "character", "display": "e", "shiftedDisplay": "E", "value": "e", "shiftedValue": "E", "shufflable": true },
+          { "role": "character", "display": "r", "shiftedDisplay": "R", "value": "r", "shiftedValue": "R", "shufflable": true },
+          { "role": "character", "display": "t", "shiftedDisplay": "T", "value": "t", "shiftedValue": "T", "shufflable": true },
+          { "role": "character", "display": "y", "shiftedDisplay": "Y", "value": "y", "shiftedValue": "Y", "shufflable": true },
+          { "role": "character", "display": "u", "shiftedDisplay": "U", "value": "u", "shiftedValue": "U", "shufflable": true },
+          { "role": "character", "display": "i", "shiftedDisplay": "I", "value": "i", "shiftedValue": "I", "shufflable": true },
+          { "role": "character", "display": "o", "shiftedDisplay": "O", "value": "o", "shiftedValue": "O", "shufflable": true },
+          { "role": "character", "display": "p", "shiftedDisplay": "P", "value": "p", "shiftedValue": "P", "shufflable": true }
+        ],
+        [
+          { "role": "character", "display": "a", "shiftedDisplay": "A", "value": "a", "shiftedValue": "A", "shufflable": true },
+          { "role": "character", "display": "s", "shiftedDisplay": "S", "value": "s", "shiftedValue": "S", "shufflable": true },
+          { "role": "character", "display": "d", "shiftedDisplay": "D", "value": "d", "shiftedValue": "D", "shufflable": true },
+          { "role": "character", "display": "f", "shiftedDisplay": "F", "value": "f", "shiftedValue": "F", "shufflable": true },
+          { "role": "character", "display": "g", "shiftedDisplay": "G", "value": "g", "shiftedValue": "G", "shufflable": true },
+          { "role": "character", "display": "h", "shiftedDisplay": "H", "value": "h", "shiftedValue": "H", "shufflable": true },
+          { "role": "character", "display": "j", "shiftedDisplay": "J", "value": "j", "shiftedValue": "J", "shufflable": true },
+          { "role": "character", "display": "k", "shiftedDisplay": "K", "value": "k", "shiftedValue": "K", "shufflable": true },
+          { "role": "character", "display": "l", "shiftedDisplay": "L", "value": "l", "shiftedValue": "L", "shufflable": true }
+        ],
+        [
+          { "role": "character", "display": "z", "shiftedDisplay": "Z", "value": "z", "shiftedValue": "Z", "shufflable": true },
+          { "role": "character", "display": "x", "shiftedDisplay": "X", "value": "x", "shiftedValue": "X", "shufflable": true },
+          { "role": "character", "display": "c", "shiftedDisplay": "C", "value": "c", "shiftedValue": "C", "shufflable": true },
+          { "role": "character", "display": "v", "shiftedDisplay": "V", "value": "v", "shiftedValue": "V", "shufflable": true },
+          { "role": "character", "display": "b", "shiftedDisplay": "B", "value": "b", "shiftedValue": "B", "shufflable": true },
+          { "role": "character", "display": "n", "shiftedDisplay": "N", "value": "n", "shiftedValue": "N", "shufflable": true },
+          { "role": "character", "display": "m", "shiftedDisplay": "M", "value": "m", "shiftedValue": "M", "shufflable": true },
+          { "role": "newline", "value": "\n", "shufflable": true }
+        ],
+        [
+          { "role": "shift", "shufflable": false },
+          { "role": "pageSwitch", "display": "123", "page": "digits", "shufflable": false },
+          { "role": "pageSwitch", "display": "#+=", "page": "symbols", "shufflable": false },
+          { "role": "reshuffle", "shufflable": false },
+          { "role": "space", "value": " ", "width": 3, "shufflable": false },
+          { "role": "delete", "shufflable": false },
+          { "role": "confirm", "shufflable": false },
+          { "role": "send", "shufflable": false }
+        ]
+      ]
+    },
+    {
+      "id": "digits",
+      "columns": 4,
+      "rows": [
+        [
+          { "role": "character", "display": "1", "value": "1", "shufflable": true },
+          { "role": "character", "display": "2", "value": "2", "shufflable": true },
+          { "role": "character", "display": "3", "value": "3", "shufflable": true }
+        ],
+        [
+          { "role": "character", "display": "4", "value": "4", "shufflable": true },
+          { "role": "character", "display": "5", "value": "5", "shufflable": true },
+          { "role": "character", "display": "6", "value": "6", "shufflable": true }
+        ],
+        [
+          { "role": "character", "display": "7", "value": "7", "shufflable": true },
+          { "role": "character", "display": "8", "value": "8", "shufflable": true },
+          { "role": "character", "display": "9", "value": "9", "shufflable": true }
+        ],
+        [
+          { "role": "character", "display": "0", "value": "0", "shufflable": true },
+          { "role": "newline", "value": "\n", "shufflable": true }
+        ],
+        [
+          { "role": "pageSwitch", "display": "ABC", "page": "letters", "width": 2, "shufflable": false },
+          { "role": "pageSwitch", "display": "#+=", "page": "symbols", "shufflable": false },
+          { "role": "reshuffle", "shufflable": false },
+          { "role": "space", "value": " ", "width": 3, "shufflable": false },
+          { "role": "delete", "shufflable": false },
+          { "role": "confirm", "shufflable": false },
+          { "role": "send", "shufflable": false }
+        ]
+      ]
+    },
+    {
+      "id": "symbols",
+      "columns": 10,
+      "rows": [
+        [
+          { "role": "character", "display": ".", "value": ".", "shufflable": true },
+          { "role": "character", "display": ",", "value": ",", "shufflable": true },
+          { "role": "character", "display": "?", "value": "?", "shufflable": true },
+          { "role": "character", "display": "!", "value": "!", "shufflable": true },
+          { "role": "character", "display": "'", "value": "'", "shufflable": true },
+          { "role": "character", "display": "\"", "value": "\"", "shufflable": true },
+          { "role": "character", "display": "-", "value": "-", "shufflable": true },
+          { "role": "character", "display": ":", "value": ":", "shufflable": true }
+        ],
+        [
+          { "role": "character", "display": ";", "value": ";", "shufflable": true },
+          { "role": "character", "display": "(", "value": "(", "shufflable": true },
+          { "role": "character", "display": ")", "value": ")", "shufflable": true },
+          { "role": "character", "display": "@", "value": "@", "shufflable": true },
+          { "role": "character", "display": "&", "value": "&", "shufflable": true },
+          { "role": "character", "display": "/", "value": "/", "shufflable": true },
+          { "role": "character", "display": "#", "value": "#", "shufflable": true },
+          { "role": "character", "display": "%", "value": "%", "shufflable": true }
+        ],
+        [
+          { "role": "character", "display": "$", "value": "$", "shufflable": true },
+          { "role": "character", "display": "*", "value": "*", "shufflable": true },
+          { "role": "character", "display": "+", "value": "+", "shufflable": true },
+          { "role": "character", "display": "<", "value": "<", "shufflable": true },
+          { "role": "character", "display": "=", "value": "=", "shufflable": true },
+          { "role": "character", "display": ">", "value": ">", "shufflable": true },
+          { "role": "character", "display": "[", "value": "[", "shufflable": true },
+          { "role": "character", "display": "\\", "value": "\\", "shufflable": true }
+        ],
+        [
+          { "role": "character", "display": "]", "value": "]", "shufflable": true },
+          { "role": "character", "display": "^", "value": "^", "shufflable": true },
+          { "role": "character", "display": "_", "value": "_", "shufflable": true },
+          { "role": "character", "display": "`", "value": "`", "shufflable": true },
+          { "role": "character", "display": "{", "value": "{", "shufflable": true },
+          { "role": "character", "display": "|", "value": "|", "shufflable": true },
+          { "role": "character", "display": "}", "value": "}", "shufflable": true },
+          { "role": "character", "display": "~", "value": "~", "shufflable": true },
+          { "role": "newline", "value": "\n", "shufflable": true }
+        ],
+        [
+          { "role": "pageSwitch", "display": "ABC", "page": "letters", "width": 2, "shufflable": false },
+          { "role": "pageSwitch", "display": "123", "page": "digits", "shufflable": false },
+          { "role": "reshuffle", "shufflable": false },
+          { "role": "space", "value": " ", "width": 3, "shufflable": false },
+          { "role": "delete", "shufflable": false },
+          { "role": "confirm", "shufflable": false },
+          { "role": "send", "shufflable": false }
+        ]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "id": "numeric",
+  "pages": [
+    {
+      "id": "digits",
+      "columns": 3,
+      "rows": [
+        [
+          { "role": "character", "display": "1", "value": "1", "shufflable": true },
+          { "role": "character", "display": "2", "value": "2", "shufflable": true },
+          { "role": "character", "display": "3", "value": "3", "shufflable": true }
+        ],
+        [
+          { "role": "character", "display": "4", "value": "4", "shufflable": true },
+          { "role": "character", "display": "5", "value": "5", "shufflable": true },
+          { "role": "character", "display": "6", "value": "6", "shufflable": true }
+        ],
+        [
+          { "role": "character", "display": "7", "value": "7", "shufflable": true },
+          { "role": "character", "display": "8", "value": "8", "shufflable": true },
+          { "role": "character", "display": "9", "value": "9", "shufflable": true }
+        ],
+        [
+          { "role": "delete", "shufflable": false },
+          { "role": "character", "display": "0", "value": "0", "shufflable": true },
+          { "role": "confirm", "shufflable": false },
+          { "role": "send", "shufflable": false }
+        ],
+        [
+          { "role": "reshuffle", "shufflable": false }
+        ]
+      ]
+    }
+  ]
+}
