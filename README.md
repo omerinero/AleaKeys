@@ -1,5 +1,8 @@
 # AleaKeys
 
+[![CI](https://github.com/omerinero/AleaKeys/actions/workflows/ci.yml/badge.svg)](https://github.com/omerinero/AleaKeys/actions/workflows/ci.yml)
+[![License: Apache 2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
+
 In-app keyboard for iOS and Android with randomized key positions, for PINs, passwords, and other
 sensitive fields. "Alea" is Latin for "dice" or "chance".
 
