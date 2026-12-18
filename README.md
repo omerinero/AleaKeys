@@ -1,14 +1,98 @@
 # AleaKeys
 
-Native iOS and Android in-app keyboard with randomized key positions that protects PIN and password entry from video-based keystroke inference. "Alea" is Latin for "dice" or "chance".
+In-app keyboard for iOS and Android with randomized key positions. It protects PIN and password
+entry from video-based keystroke inference: models that recover what was typed from recordings of
+the hands and the device, without seeing the screen. "Alea" is Latin for "dice" or "chance".
 
-**Install** with SPM: `https://github.com/omerinero/AleaKeys.git`, or Gradle: `io.github.omerinero:aleakeys-core` and `io.github.omerinero:aleakeys-compose`.
+<p align="center">
+  <img src=".github/assets/pin.gif" width="260" alt="PIN keypad with new digit positions every time it opens">
+  &nbsp;&nbsp;&nbsp;
+  <img src=".github/assets/password.gif" width="260" alt="Letter keyboard with new key positions every time it opens">
+</p>
+
+## Features
+
+- Keys are shuffled with Fisher–Yates over the system CSPRNG. Delete and confirm stay in place.
+- No per-key highlight, sound, or haptic that could reveal which key was pressed.
+- Secure mode returns bytes in an `AleaSecureBuffer`, never a `String`, and wipes them.
+- Field mode types into a `UITextField`, `UITextView`, `EditText`, or Compose text field.
+- Profiles: `pin` (digits), `password` and `message` (letters, digits, and symbols).
+- Shuffle policies: `never`, `onShow` (default), `onEachWord`, `onEachKeystroke`.
+- Screen capture protection by default: blocked on Android, labels hidden while recording on iOS.
+- UIKit and SwiftUI on iOS, Views and Compose on Android, with the same API names.
+- No dependencies beyond the platform, and Jetpack Compose for the Compose module.
+
+## Requirements
+
+- iOS 17 or later. Xcode 27.2 or later.
+- Android 8.0 (API 26) or later. Apps compile with SDK 37.2 or later.
+
+## Installation
+
+**Swift Package Manager**
 
 ```swift
-keyboard.startSecureEntry(in: container, length: 4...6) { pin in verify(pin); pin.wipe() } // let keyboard = AleaKeyboard()
+.package(url: "https://github.com/omerinero/AleaKeys.git", from: "1.0.0")
 ```
+
+Add the `AleaKeys` product, and `AleaKeysSwiftUI` for SwiftUI.
+
+**Gradle**
+
 ```kotlin
-keyboard.startSecureEntry(container, length = 4..6) { pin -> verify(pin); pin.wipe() } // val keyboard = AleaKeyboard()
+implementation("io.github.omerinero:aleakeys-core:1.0.0")
+implementation("io.github.omerinero:aleakeys-compose:1.0.0") // Compose only
 ```
+
+## Usage
+
+Secure entry of a PIN:
+
+```swift
+let keyboard = AleaKeyboard()
+keyboard.startSecureEntry(in: container, length: 4...6) { pin in
+    verify(pin)
+    pin.wipe()
+}
+```
+
+```kotlin
+val keyboard = AleaKeyboard()
+keyboard.startSecureEntry(container, length = 4..6) { pin ->
+    verify(pin)
+    pin.wipe()
+}
+```
+
+A text field with the shuffled letter keyboard:
+
+```swift
+let keyboard = AleaKeyboard(config: AleaConfig(profile: .password))
+keyboard.attach(to: textField)
+```
+
+```kotlin
+val keyboard = AleaKeyboard(AleaConfig(AleaProfile.Password))
+keyboard.attachTo(editText)
+```
+
+SwiftUI and Compose:
+
+```swift
+AleaTextField("Password", text: $password, keyboard: keyboard, isSecure: true)
+
+content.aleaKeyboard(keyboard) { pin in verify(pin); pin.wipe() }
+```
+
+```kotlin
+AleaSecureKeyboard(state = rememberAleaKeyboardState(AleaConfig(AleaProfile.Pin))) { pin ->
+    verify(pin)
+    pin.wipe()
+}
+```
+
+The example apps in `ios/Example` and `android/sample` show every mode.
+
+## License
 
 Copyright 2026 Oriol Merinero. Licensed under the [Apache License 2.0](LICENSE).
