@@ -46,11 +46,54 @@ different each time.
 
 Add the `AleaKeys` product, and `AleaKeysSwiftUI` for SwiftUI.
 
-**Gradle**
+**Gradle (Kotlin DSL)**
+
+The libraries are on Maven Central. `settings.gradle.kts` usually lists it already:
 
 ```kotlin
-implementation("io.github.omerinero:aleakeys-core:1.0.0")
-implementation("io.github.omerinero:aleakeys-compose:1.0.0") // Compose only
+dependencyResolutionManagement {
+    repositories {
+        google()
+        mavenCentral()
+    }
+}
+```
+
+In the `build.gradle.kts` of your app module:
+
+```kotlin
+android {
+    compileSdk = 35 // 34 is enough without Compose
+    defaultConfig {
+        minSdk = 26
+    }
+}
+
+dependencies {
+    // Views (EditText, ViewGroup):
+    implementation("io.github.omerinero:aleakeys-core:1.0.0")
+    // Jetpack Compose. It includes aleakeys-core, so this line alone is enough:
+    implementation("io.github.omerinero:aleakeys-compose:1.0.0")
+}
+```
+
+With a version catalog, in `gradle/libs.versions.toml`:
+
+```toml
+[versions]
+aleakeys = "1.0.0"
+
+[libraries]
+aleakeys-core = { module = "io.github.omerinero:aleakeys-core", version.ref = "aleakeys" }
+aleakeys-compose = { module = "io.github.omerinero:aleakeys-compose", version.ref = "aleakeys" }
+```
+
+and in `build.gradle.kts`:
+
+```kotlin
+dependencies {
+    implementation(libs.aleakeys.compose) // or libs.aleakeys.core for Views only
+}
 ```
 
 ## Usage
