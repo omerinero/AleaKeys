@@ -1,0 +1,55 @@
+name: Release
+
+# Pushing a version tag, such as 1.0.0, uploads the Android libraries to the Maven Central Portal.
+# Swift Package Manager needs no upload: it installs directly from the tag.
+on:
+  push:
+    tags: ["[0-9]+.[0-9]+.[0-9]+"]
+
+permissions:
+  contents: read
+
+jobs:
+  maven-central:
+    name: Maven Central
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: android
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: 21
+      - uses: gradle/actions/setup-gradle@v6
+
+      - name: Check that the tag matches the Gradle version
+        run: grep -q "version = \"${GITHUB_REF_NAME}\"" build.gradle.kts
+
+      - name: Build, test, and sign
+        env:
+          ORG_GRADLE_PROJECT_signingKey: ${{ secrets.SIGNING_KEY }}
+          ORG_GRADLE_PROJECT_signingPassword: ${{ secrets.SIGNING_PASSWORD }}
+        run: ./gradlew check test publishAllPublicationsToStagingRepository
+
+      - name: Create the bundle
+        working-directory: android/build/staging-deploy
+        run: |
+          test -n "$(find . -name '*.asc')" || { echo "Artifacts are not signed: set SIGNING_KEY."; exit 1; }
+          # Maven Central builds its own metadata and does not need checksums of signatures.
+          find . \( -name 'maven-metadata.xml*' -o -name '*.asc.*' \) -delete
+          zip -qr ../central-bundle.zip .
+
+      - name: Upload to the Central Portal
+        env:
+          USERNAME: ${{ secrets.MAVEN_CENTRAL_USERNAME }}
+          PASSWORD: ${{ secrets.MAVEN_CENTRAL_PASSWORD }}
+        run: |
+          token=$(printf '%s:%s' "$USERNAME" "$PASSWORD" | base64 -w0)
+          id=$(curl --fail-with-body -sS -X POST \
+            -H "Authorization: Bearer $token" \
+            -F "bundle=@build/central-bundle.zip" \
+            "https://central.sonatype.com/api/v1/publisher/upload?name=aleakeys-${GITHUB_REF_NAME}&publishingType=USER_MANAGED")
+          echo "Deployment $id uploaded. Review and publish it at https://central.sonatype.com/publishing/deployments" >> "$GITHUB_STEP_SUMMARY"
