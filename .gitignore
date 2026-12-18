@@ -1,0 +1,45 @@
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+
+# Xcode and Swift Package Manager
+xcuserdata/
+DerivedData/
+.build/
+.swiftpm/
+*.xcuserstate
+*.xcresult
+*.ipa
+*.dSYM/
+*.dSYM.zip
+
+# Gradle and Android
+.gradle/
+.kotlin/
+build/
+local.properties
+*.apk
+*.aab
+*.ap_
+*.dex
+*.hprof
+captures/
+.externalNativeBuild/
+.cxx/
+
+# IDEs
+.idea/
+*.iml
+.vscode/
+
+# Signing and secrets
+*.jks
+*.keystore
+*.p12
+*.mobileprovision
+.env
+
+# Local notes
+docs/
