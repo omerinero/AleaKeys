@@ -38,6 +38,7 @@ public final class AleaKeyboard {
     /// Secure mode: shows the keyboard inside `container` and delivers the input as wipeable bytes.
     ///
     /// - Parameters:
+    ///   - container: The view that shows the keyboard. The keyboard fills it, edge to edge.
     ///   - length: Accepted input length. Confirming a shorter input does nothing. `nil` uses the
     ///     default of the profile.
     ///   - onSubmit: Receives the input. Call `wipe()` on it as soon as it has been used. It is also

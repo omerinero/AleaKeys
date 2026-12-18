@@ -1,0 +1,6 @@
+version: 1
+builder:
+  configs:
+    # UIKit does not build for macOS, so the documentation is built for iOS.
+    - platform: ios
+      documentation_targets: [AleaKeys, AleaKeysSwiftUI]
