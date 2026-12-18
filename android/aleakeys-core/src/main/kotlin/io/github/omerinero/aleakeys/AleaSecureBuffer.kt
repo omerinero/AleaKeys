@@ -10,6 +10,7 @@ public class AleaSecureBuffer internal constructor(capacity: Int) {
     /** Full backing storage. Visible to tests to verify that it was zeroed. */
     internal val storage = ByteArray(capacity)
 
+    /** The number of characters entered. */
     public var size: Int = 0
         private set
 

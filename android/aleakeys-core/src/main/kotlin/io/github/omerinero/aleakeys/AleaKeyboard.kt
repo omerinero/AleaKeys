@@ -13,9 +13,12 @@ import io.github.omerinero.aleakeys.internal.attach.SecureTarget
  * In-app keyboard whose keys are placed in random positions.
  *
  * An instance drives one input at a time; starting a new one detaches the previous one.
- * Must be used from the main thread.
+ * Must be used from the main thread. Nothing is shown until [attachTo] or [startSecureEntry] is called.
+ *
+ * @property config The configuration given on creation.
  */
 public class AleaKeyboard(public val config: AleaConfig = AleaConfig()) {
+    /** Called on the main thread for every [AleaEvent]. Events never contain the entered characters. */
     public var onEvent: ((AleaEvent) -> Unit)? = null
 
     private var session: KeyboardSession? = null

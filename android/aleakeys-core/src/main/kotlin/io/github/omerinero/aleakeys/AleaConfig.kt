@@ -5,6 +5,10 @@ package io.github.omerinero.aleakeys
  *
  * The values are resolved on creation, so `copy(profile = ...)` keeps those of the original profile.
  *
+ * @property profile The kind of input. It sets the defaults of the other properties.
+ * @property layout The keys shown. Default: [AleaLayout.Numeric] for [AleaProfile.Pin], [AleaLayout.Alphanumeric]
+ * otherwise.
+ * @property shuffle When the keys move to new positions. Default: [AleaShuffle.OnShow].
  * @property shuffleModifierKeys Places shift and the page keys randomly among the characters. When
  * false, a video reveals when uppercase letters or symbols are used.
  * @property showSpaceKey Alphanumeric layout only.
@@ -13,7 +17,11 @@ package io.github.omerinero.aleakeys
  * @property showNewlineKey Alphanumeric layout only. Hide it for single-line fields.
  * @property showReshuffleKey Adds a key, in a fixed position, that lets the user reshuffle manually.
  * It is never shown with [AleaShuffle.Never].
+ * @property actionKey The key that finishes the input. Default: [AleaActionKey.Send] for [AleaProfile.Message],
+ * [AleaActionKey.Confirm] otherwise.
+ * @property haptics Vibration on key presses. Default: [AleaHaptics.None].
  * @property blockScreenCapture Sets `FLAG_SECURE` on the window while the keyboard is visible.
+ * @property theme Colors, typeface, and sizes.
  */
 public data class AleaConfig(
     val profile: AleaProfile = AleaProfile.Pin,
@@ -30,7 +38,9 @@ public data class AleaConfig(
     val theme: AleaTheme = AleaTheme(),
 )
 
+/** The set of keys. */
 public enum class AleaLayout {
+    /** Digits 0 to 9. */
     Numeric,
 
     /** Latin letters, digits and symbols, in pages. */
@@ -72,7 +82,9 @@ public enum class AleaActionKey {
     Send,
 }
 
+/** Vibration on key presses. It is never different between keys, so it reveals nothing. */
 public enum class AleaHaptics {
+    /** No vibration. The default. */
     None,
 
     /** The same vibration for every key. */
