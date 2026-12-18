@@ -3,8 +3,8 @@
 [![CI](https://github.com/omerinero/AleaKeys/actions/workflows/ci.yml/badge.svg)](https://github.com/omerinero/AleaKeys/actions/workflows/ci.yml)
 [![License: Apache 2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
 
-In-app keyboard for iOS and Android with randomized key positions, for PINs, passwords, and other
-sensitive fields. "Alea" is Latin for "dice" or "chance".
+In-app keyboard for iOS and Android that moves its keys every time it opens, so a video of your hands can't
+reveal your PIN or password. "Alea" is Latin for "dice" or "chance".
 
 |         | PIN | Password |
 |---------|-----|----------|
