@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="aleakeys_delete">Delete</string>
+    <string name="aleakeys_confirm">Confirm</string>
+    <string name="aleakeys_send">Send</string>
+    <string name="aleakeys_reshuffle">Shuffle keys</string>
+    <string name="aleakeys_space">Space</string>
+    <string name="aleakeys_newline">New line</string>
+    <string name="aleakeys_shift">Shift</string>
+    <string name="aleakeys_shift_on">Shift on</string>
+    <string name="aleakeys_caps_lock_on">Caps lock on</string>
+    <string name="aleakeys_letters">Letters</string>
+    <string name="aleakeys_digits">Digits</string>
+    <string name="aleakeys_symbols">Symbols</string>
+</resources>

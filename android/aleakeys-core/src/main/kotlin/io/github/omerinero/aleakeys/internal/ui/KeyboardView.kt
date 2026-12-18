@@ -1,0 +1,173 @@
+package io.github.omerinero.aleakeys.internal.ui
+
+import android.annotation.SuppressLint
+import android.content.Context
+import android.content.res.Configuration
+import android.graphics.Rect
+import android.graphics.drawable.GradientDrawable
+import android.view.Gravity
+import android.view.HapticFeedbackConstants
+import android.view.MotionEvent
+import android.view.View
+import android.view.ViewConfiguration
+import android.widget.LinearLayout
+import io.github.omerinero.aleakeys.AleaConfig
+import io.github.omerinero.aleakeys.AleaHaptics
+import io.github.omerinero.aleakeys.internal.attach.KeyboardSession
+import io.github.omerinero.aleakeys.internal.engine.TouchGuard
+import io.github.omerinero.aleakeys.internal.model.Key
+import io.github.omerinero.aleakeys.internal.model.KeyRow
+import kotlin.math.roundToInt
+
+/** Draws the state of [session] and forwards the touches. Keys look the same while pressed. */
+@SuppressLint("ViewConstructor")
+internal class KeyboardView(
+    context: Context,
+    private val session: KeyboardSession,
+    private val config: AleaConfig,
+) : LinearLayout(context) {
+    private val metrics = KeyboardMetrics(config.theme)
+    private val touchSlop = ViewConfiguration.get(context).scaledTouchSlop
+    private val touchGuard = TouchGuard()
+    private val keyViews = mutableListOf<KeyView>()
+    private var shape: List<Pair<Boolean, List<Int>>>? = null
+    private var touchedView: KeyView? = null
+    private var touchedPointer = -1
+    private var protectedRoot: View? = null
+
+    init {
+        orientation = VERTICAL
+        isSoundEffectsEnabled = false
+        importantForAccessibility = IMPORTANT_FOR_ACCESSIBILITY_NO
+        setPadding(0)
+        updateKeys()
+    }
+
+    fun setBottomInset(inset: Int) = setPadding(inset)
+
+    override fun onAttachedToWindow() {
+        super.onAttachedToWindow()
+        session.onStateChanged = ::updateKeys
+        if (config.blockScreenCapture) protectedRoot = rootView.also(ScreenCaptureBlocker::acquire)
+        session.show()
+    }
+
+    override fun onDetachedFromWindow() {
+        protectedRoot?.let(ScreenCaptureBlocker::release)
+        protectedRoot = null
+        session.onStateChanged = null
+        session.wipe()
+        super.onDetachedFromWindow()
+    }
+
+    override fun onConfigurationChanged(newConfig: Configuration) {
+        super.onConfigurationChanged(newConfig)
+        applyColors()
+    }
+
+    override fun onInterceptTouchEvent(event: MotionEvent): Boolean = true
+
+    /** Touches between keys end here too, so that they do not reach the views behind the keyboard. */
+    @SuppressLint("ClickableViewAccessibility")
+    override fun onTouchEvent(event: MotionEvent): Boolean {
+        val pointer = event.getPointerId(event.actionIndex)
+        when (event.actionMasked) {
+            MotionEvent.ACTION_DOWN, MotionEvent.ACTION_POINTER_DOWN -> {
+                val view = keyViews.find { it.contains(event, event.actionIndex, margin = 0) }
+                if (view != null && touchGuard.touchDown(pointer, view.key)) {
+                    touchedView = view
+                    touchedPointer = pointer
+                }
+            }
+            MotionEvent.ACTION_MOVE -> {
+                val index = event.findPointerIndex(touchedPointer)
+                if (index >= 0 && touchedView?.contains(event, index, touchSlop) != true) cancelTouch()
+            }
+            MotionEvent.ACTION_UP, MotionEvent.ACTION_POINTER_UP -> {
+                val view = touchedView
+                if (pointer == touchedPointer) touchedView = null
+                if (touchGuard.touchUp(pointer, view?.key) && view != null) press(view.key)
+            }
+            MotionEvent.ACTION_CANCEL -> cancelTouch()
+        }
+        return true
+    }
+
+    private fun cancelTouch() {
+        touchGuard.touchCancelled(touchedPointer)
+        touchedView = null
+    }
+
+    private fun KeyView.contains(event: MotionEvent, index: Int, margin: Int): Boolean {
+        val bounds = Rect(-margin, -margin, width + margin, height + margin)
+        offsetDescendantRectToMyCoords(this, bounds)
+        return bounds.contains(event.getX(index).toInt(), event.getY(index).toInt())
+    }
+
+    private fun press(key: Key) {
+        if (config.haptics == AleaHaptics.Uniform) {
+            performHapticFeedback(HapticFeedbackConstants.KEYBOARD_TAP)
+        }
+        session.press(key)
+    }
+
+    private fun updateKeys() {
+        val rows = session.state.rows
+        val newShape = rows.map { row -> row.hasFixedKeys to row.keys.map(row::width) }
+        if (newShape != shape) {
+            shape = newShape
+            buildRows(rows)
+            applyColors()
+        }
+        keyViews.zip(rows.flatMap { it.keys }).forEach { (view, key) -> view.show(key, session.state.shift) }
+    }
+
+    private fun buildRows(rows: List<KeyRow>) {
+        cancelTouch()
+        removeAllViews()
+        keyViews.clear()
+        val margin = dp(config.theme.keySpacing / 2)
+        rows.forEach { row ->
+            val rowView = LinearLayout(context)
+            // Labels have different sizes, and aligning their baselines would misalign the keys.
+            rowView.isBaselineAligned = false
+            if (!row.hasFixedKeys) {
+                rowView.gravity = Gravity.CENTER_HORIZONTAL
+                rowView.weightSum = session.state.columns.toFloat()
+                // Only the fixed keys follow the layout direction.
+                rowView.layoutDirection = LAYOUT_DIRECTION_LTR
+            }
+            row.keys.forEach { key ->
+                val view = KeyView(context, config.theme, key, ::press)
+                val width = row.width(key)
+                // A wide key also takes the gaps between the keys that it replaces.
+                val params = LayoutParams(
+                    2 * margin * (width - 1), dp(metrics.keyHeight(row, session.state)), width.toFloat(),
+                )
+                params.setMargins(margin, margin, margin, margin)
+                rowView.addView(view, params)
+                keyViews += view
+            }
+            addView(rowView, LayoutParams(LayoutParams.MATCH_PARENT, LayoutParams.WRAP_CONTENT))
+        }
+    }
+
+    private fun applyColors() {
+        val colors = if (resources.configuration.isNightModeActive) config.theme.darkColors else config.theme.lightColors
+        setBackgroundColor(colors.background)
+        keyViews.forEach { view ->
+            view.setTextColor(colors.label)
+            view.background = GradientDrawable().apply {
+                setColor(colors.key)
+                cornerRadius = dp(config.theme.cornerRadius).toFloat()
+            }
+        }
+    }
+
+    private fun setPadding(bottomInset: Int) {
+        val padding = dp(config.theme.keySpacing / 2)
+        setPadding(padding, padding, padding, padding + bottomInset)
+    }
+
+    private fun dp(value: Float) = (value * resources.displayMetrics.density).roundToInt()
+}
