@@ -1,6 +1,7 @@
 name: Release
 
-# Pushing a version tag, such as 1.0.0, uploads the Android libraries to the Maven Central Portal.
+# Pushing a version tag, such as 1.0.0, creates the GitHub release and uploads the Android libraries to the
+# Maven Central Portal.
 # Swift Package Manager needs no upload: it installs directly from the tag.
 on:
   push:
@@ -10,6 +11,19 @@ permissions:
   contents: read
 
 jobs:
+  # The release page on GitHub, with notes generated from the commits since the previous tag.
+  github-release:
+    name: GitHub release
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - name: Create the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --title "$GITHUB_REF_NAME" --generate-notes --verify-tag
+
   maven-central:
     name: Maven Central
     runs-on: ubuntu-latest
