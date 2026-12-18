@@ -1,0 +1,42 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "Caps lock on" : {
+      "comment" : "Accessibility label of the shift key while every letter is uppercase."
+    },
+    "Confirm" : {
+      "comment" : "Accessibility label of the key that submits the input."
+    },
+    "Delete" : {
+      "comment" : "Accessibility label of the key that deletes the last character."
+    },
+    "Digits" : {
+      "comment" : "Accessibility label of the key that opens the page of digits."
+    },
+    "Letters" : {
+      "comment" : "Accessibility label of the key that opens the page of letters."
+    },
+    "New line" : {
+      "comment" : "Accessibility label of the key that inserts a line break."
+    },
+    "Send" : {
+      "comment" : "Accessibility label of the key that sends the message."
+    },
+    "Shift" : {
+      "comment" : "Accessibility label of the key that makes the next letter uppercase."
+    },
+    "Shift on" : {
+      "comment" : "Accessibility label of the shift key while the next letter is uppercase."
+    },
+    "Shuffle keys" : {
+      "comment" : "Accessibility label of the key that moves the keys to new positions."
+    },
+    "Space" : {
+      "comment" : "Accessibility label of the space bar."
+    },
+    "Symbols" : {
+      "comment" : "Accessibility label of the key that opens the page of symbols."
+    }
+  },
+  "version" : "1.0"
+}
