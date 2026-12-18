@@ -1,13 +1,18 @@
 package io.github.omerinero.aleakeys.internal.attach
 
+import android.annotation.SuppressLint
+import android.annotation.TargetApi
+import android.os.Build
 import android.os.Handler
 import android.os.Looper
 import android.view.Gravity
+import android.view.KeyEvent
 import android.view.View
 import android.view.ViewGroup.LayoutParams.MATCH_PARENT
 import android.view.ViewGroup.LayoutParams.WRAP_CONTENT
 import android.view.ViewTreeObserver
 import android.view.WindowInsets
+import android.view.inputmethod.InputMethodManager
 import android.widget.EditText
 import android.widget.FrameLayout
 import android.window.OnBackInvokedCallback
@@ -20,14 +25,10 @@ internal class FieldPresenter(
     private val keyboard: KeyboardView,
 ) : View.OnAttachStateChangeListener {
     private val focusListener = ViewTreeObserver.OnGlobalFocusChangeListener { _, _ -> update() }
-    private val backCallback = OnBackInvokedCallback {
-        // Losing the focus lets the next tap on the field show the keyboard again.
-        editText.clearFocus()
-        hide()
-    }
     private val mainHandler = Handler(Looper.getMainLooper())
     private var observer: ViewTreeObserver? = null
-    private var backDispatcher: OnBackInvokedDispatcher? = null
+    private var backHandler: BackHandler? = null
+    private var focusHolder: View? = null
     private var content: FrameLayout? = null
     private var showedSoftInputOnFocus = true
 
@@ -49,6 +50,7 @@ internal class FieldPresenter(
     fun stop() {
         editText.removeOnAttachStateChangeListener(this)
         stopObserving()
+        releaseFocusHolder()
         hide()
         editText.showSoftInputOnFocus = showedSoftInputOnFocus
     }
@@ -72,27 +74,54 @@ internal class FieldPresenter(
         observer = null
     }
 
-    private fun update() = if (editText.hasFocus()) show() else hide()
+    private fun update() {
+        if (focusHolder?.isFocused == false) releaseFocusHolder()
+        if (editText.hasFocus()) show() else hide()
+    }
 
     private fun show() {
         if (content != null) return
         val content = editText.rootView.findViewById<FrameLayout>(android.R.id.content) ?: return
         this.content = content
         // Another field may have left the system keyboard open.
-        editText.windowInsetsController?.hide(WindowInsets.Type.ime())
+        if (Build.VERSION.SDK_INT >= 30) {
+            editText.windowInsetsController?.hide(WindowInsets.Type.ime())
+        } else {
+            editText.context.getSystemService(InputMethodManager::class.java)
+                ?.hideSoftInputFromWindow(editText.windowToken, 0)
+        }
         keyboard.setBottomInset(content.bottomInset())
         content.addView(keyboard, FrameLayout.LayoutParams(MATCH_PARENT, WRAP_CONTENT, Gravity.BOTTOM))
         keyboard.requestApplyInsets()
-        backDispatcher = editText.findOnBackInvokedDispatcher()?.also {
-            it.registerOnBackInvokedCallback(OnBackInvokedDispatcher.PRIORITY_OVERLAY, backCallback)
+        backHandler = if (Build.VERSION.SDK_INT >= 33) BackCallback(::onBack) else BackKey(::onBack)
+        backHandler?.start(editText)
+    }
+
+    private fun onBack() {
+        val content = content
+        // Losing the focus lets the next tap on the field show the keyboard again.
+        if (Build.VERSION.SDK_INT >= 28 || content == null) {
+            editText.clearFocus()
+        } else {
+            // Before Android 9, a view that clears its focus gives it to the first field of the screen,
+            // which would show a keyboard again. The content holds it until a field takes it.
+            content.isFocusableInTouchMode = true
+            content.requestFocus()
+            focusHolder = content
         }
+        hide()
+    }
+
+    private fun releaseFocusHolder() {
+        focusHolder?.isFocusableInTouchMode = false
+        focusHolder = null
     }
 
     private fun hide() {
         val content = content ?: return
         this.content = null
-        backDispatcher?.unregisterOnBackInvokedCallback(backCallback)
-        backDispatcher = null
+        backHandler?.stop(editText)
+        backHandler = null
         content.removeView(keyboard)
         content.moveAppContent(0f)
     }
@@ -118,7 +147,13 @@ internal class FieldPresenter(
      * the insets dispatched to the content may have been consumed by its ancestors.
      */
     private fun View.bottomInset(): Int {
-        val systemBars = rootWindowInsets?.getInsets(WindowInsets.Type.systemBars())?.bottom ?: 0
+        val insets = rootWindowInsets
+        val systemBars = when {
+            insets == null -> 0
+            Build.VERSION.SDK_INT >= 30 -> insets.getInsets(WindowInsets.Type.systemBars()).bottom
+            // The system keyboard is hidden while this keyboard is shown, so it is not part of these insets.
+            else -> @Suppress("DEPRECATION") insets.systemWindowInsetBottom
+        }
         return maxOf(0, systemBars - (rootView.height - bottomInWindow()))
     }
 
@@ -127,4 +162,45 @@ internal class FieldPresenter(
         getLocationInWindow(location)
         return location[1] + height
     }
+}
+
+/** Closes the keyboard with the back gesture or button, which would otherwise leave the screen. */
+private interface BackHandler {
+    fun start(editText: EditText)
+    fun stop(editText: EditText)
+}
+
+// `RequiresApi` would need AndroidX, and the library has no dependencies. Only `show()` creates it.
+@SuppressLint("UseRequiresApi")
+@TargetApi(33)
+private class BackCallback(onBack: () -> Unit) : BackHandler {
+    private val callback = OnBackInvokedCallback(onBack)
+    private var dispatcher: OnBackInvokedDispatcher? = null
+
+    override fun start(editText: EditText) {
+        dispatcher = editText.findOnBackInvokedDispatcher()?.also {
+            it.registerOnBackInvokedCallback(OnBackInvokedDispatcher.PRIORITY_OVERLAY, callback)
+        }
+    }
+
+    override fun stop(editText: EditText) {
+        dispatcher?.unregisterOnBackInvokedCallback(callback)
+        dispatcher = null
+    }
+}
+
+/**
+ * Before Android 13 the back button reaches the focused view as a key event. This replaces the key
+ * listener of the field while the keyboard is shown, because a view cannot report its own listener.
+ */
+private class BackKey(private val onBack: () -> Unit) : BackHandler {
+    override fun start(editText: EditText) {
+        editText.setOnKeyListener { _, keyCode, event ->
+            if (keyCode != KeyEvent.KEYCODE_BACK) return@setOnKeyListener false
+            if (event.action == KeyEvent.ACTION_UP && !event.isCanceled) onBack()
+            true
+        }
+    }
+
+    override fun stop(editText: EditText) = editText.setOnKeyListener(null)
 }
