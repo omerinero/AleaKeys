@@ -1,10 +1,19 @@
 # AleaKeys
 
-In-app keyboard for iOS and Android with randomized key positions. It protects PIN and password
-entry from video-based keystroke inference: models that recover what was typed from recordings of
-the hands and the device, without seeing the screen. "Alea" is Latin for "dice" or "chance".
+In-app keyboard for iOS and Android with randomized key positions, for PINs, passwords, and other
+sensitive fields. "Alea" is Latin for "dice" or "chance".
 
-Every time the keyboard opens, the keys move. Delete and confirm stay in place.
+## Why AleaKeys?
+
+Recent AI models can work out what someone typed on a phone from a short video of their hand,
+without ever seeing the screen. On a normal keyboard every key is always in the same place, so each
+finger movement maps to one key, and the same PIN always produces the same pattern.
+
+AleaKeys moves the keys every time the keyboard opens. The same movement now lands on a different
+key, so the hand movements in a recording no longer match what was typed, and typing the same PIN
+twice does not repeat a pattern. Delete and confirm stay in place, so the keyboard stays easy to use.
+
+It does not hide how many keys were pressed, or the time between presses.
 
 |         | PIN | Password |
 |---------|-----|----------|
