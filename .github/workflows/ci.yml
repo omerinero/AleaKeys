@@ -28,8 +28,9 @@ jobs:
           distribution: temurin
           java-version: 21
       - uses: gradle/actions/setup-gradle@v6
-      # Lint, public API check, unit tests with the shared test vectors, and the sample app.
-      - run: ./gradlew check test assemble
+      # Lint, public API check, unit tests with the shared test vectors, and the sample app. The unsigned
+      # Maven Central bundle checks the publishing setup and caches what releases need, such as Dokka.
+      - run: ./gradlew check test assemble publishAllPublicationsToStagingRepository
 
   ios:
     name: iOS
