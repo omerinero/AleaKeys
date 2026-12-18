@@ -3,6 +3,11 @@
 In-app keyboard for iOS and Android with randomized key positions, for PINs, passwords, and other
 sensitive fields. "Alea" is Latin for "dice" or "chance".
 
+|         | PIN | Password |
+|---------|-----|----------|
+| iOS     | <img src="screenshots/ios-pin.gif" width="220" alt="iOS PIN keypad with new digit positions every time it opens"> | <img src="screenshots/ios-password.gif" width="220" alt="iOS letter keyboard with new key positions every time it opens"> |
+| Android | <img src="screenshots/android-pin.gif" width="220" alt="Android PIN keypad with new digit positions every time it opens"> | <img src="screenshots/android-password.gif" width="220" alt="Android letter keyboard with new key positions every time it opens"> |
+
 ## Why AleaKeys?
 
 AI can now guess what you type on your phone from a short video of your hands. On a normal keyboard
@@ -10,11 +15,6 @@ every key is always in the same place, so your finger movements give it away.
 
 AleaKeys moves the keys every time the keyboard opens, so the same movement types something
 different each time.
-
-|         | PIN | Password |
-|---------|-----|----------|
-| iOS     | <img src="screenshots/ios-pin.gif" width="220" alt="iOS PIN keypad with new digit positions every time it opens"> | <img src="screenshots/ios-password.gif" width="220" alt="iOS letter keyboard with new key positions every time it opens"> |
-| Android | <img src="screenshots/android-pin.gif" width="220" alt="Android PIN keypad with new digit positions every time it opens"> | <img src="screenshots/android-password.gif" width="220" alt="Android letter keyboard with new key positions every time it opens"> |
 
 ## Features
 
@@ -98,6 +98,50 @@ AleaSecureKeyboard(state = rememberAleaKeyboardState(AleaConfig(AleaProfile.Pin)
 ```
 
 The example apps in `ios/Example` and `android/sample` show every mode.
+
+## API at a glance (1.0.0)
+
+The same names on both platforms. `kb` is an `AleaKeyboard`, `pin` an `AleaSecureBuffer`.
+
+**Keyboard**
+
+| iOS | Android | Result |
+|-----|---------|--------|
+| `AleaKeyboard(config: AleaConfig(profile: .pin))` | `AleaKeyboard(AleaConfig(AleaProfile.Pin))` | A keyboard. Nothing is shown yet. |
+| `kb.attach(to: textField)` | `kb.attachTo(editText)` | The shuffled keyboard replaces the system keyboard of the field. Typing `1234` sets the field's text to `"1234"`. |
+| `kb.attach(to: textView)` | `kb.attachTo(editText)` | The same for multiline text. |
+| `kb.startSecureEntry(in: view, length: 4...6) { pin in … }` | `kb.startSecureEntry(container, 4..6) { pin -> … }` | The keyboard appears inside the view. After Confirm, the closure gets the input as bytes, never as a `String`. A shorter input is ignored. |
+| `kb.reshuffle()` | `kb.reshuffle()` | The keys move. `onEvent` gets `reshuffled`. |
+| `kb.detach()` | `kb.detach()` | The keyboard is removed and its input wiped. |
+| `kb.onEvent = { event in … }` | `kb.onEvent = { event -> … }` | Gets `inputChanged(length: 3)`, `reshuffled`, `confirmed`, or `sendRequested` (`InputChanged(3)`, `Reshuffled`… on Android). Never the characters. |
+
+**Secure input**
+
+| iOS | Android | Result |
+|-----|---------|--------|
+| `pin.count` | `pin.size` | `4` after typing `1234`. |
+| `pin.withBytes { bytes in verify(bytes) }` | `pin.withBytes { bytes -> verify(bytes) }` | `bytes` holds `31 32 33 34` (ASCII of `1234`). Returns what the closure returns. On Android `bytes` is a copy, zeroed afterwards. |
+| `pin.wipe()` | `pin.wipe()` | Every byte set to zero. `count` / `size` becomes `0`. |
+
+**SwiftUI and Compose**
+
+| SwiftUI | Compose | Result |
+|---------|---------|--------|
+| `AleaTextField("PIN", text: $pin, keyboard: kb, isSecure: true)` | `WithoutSystemKeyboard { BasicTextField(state) }` and `AleaFieldKeyboard(state)` | A text field with the shuffled keyboard. `$pin` / `state.text` updates as the user types. |
+| `AleaTextEditor(text: $message, keyboard: kb)` | The same, with a multiline `BasicTextField` | Multiline text. |
+| `content.aleaKeyboard(kb) { pin in … }` | `AleaSecureKeyboard(state = s) { pin -> … }` | The keyboard in secure mode. The closure gets an `AleaSecureBuffer`. |
+| — | `rememberAleaKeyboardState(config)`, `s.reshuffle()` | Keeps the keyboard across recompositions. Moves its keys. |
+
+**Profiles**: `AleaConfig(profile:)` sets these defaults. Every value can be overridden.
+
+| Profile | Keys | Length in secure mode | Action key | Shift and page keys shuffled | Space and new line | Reshuffle key |
+|---------|------|-----------------------|------------|------------------------------|--------------------|---------------|
+| `pin` | Digits | 4–6 | Confirm | — | No | No |
+| `password` | Letters, digits, symbols | 1–128 | Confirm | Yes | No | Yes |
+| `message` | Letters, digits, symbols | 1–4096 | Send | No | Yes | Yes |
+
+For every profile, the keys move each time the keyboard opens (`onShow`), there is no vibration, and screen
+capture is protected. The documentation comments in the code describe every type and parameter.
 
 ## License
 
