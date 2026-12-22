@@ -15,8 +15,11 @@ const oneOf =
 
 const bool: Check = (value, name) => (typeof value === 'boolean' ? value : fail(name, 'a boolean'));
 
+/** Larger than any screen. */
+const maximumSize = 1_000;
+
 const size: Check = (value, name) =>
-  typeof value === 'number' && Number.isFinite(value) && value > 0 ? value : fail(name, 'a positive number');
+  typeof value === 'number' && value > 0 && value <= maximumSize ? value : fail(name, `a positive number up to ${maximumSize}`);
 
 const sizeOrZero: Check = (value, name) => (value === 0 ? value : size(value, name));
 
@@ -71,6 +74,9 @@ const checkConfig = object({
   numerals: oneOf('automatic', 'latin'),
 });
 
+/** The native buffer reserves the memory for the longest input at once. */
+const maximumLength = 65_536;
+
 const checkLength = object({ min: count, max: count });
 
 /** The value of the native `options` prop. Throws if a value is not valid. */
@@ -79,8 +85,8 @@ export function nativeOptions(config?: AleaConfig, length?: AleaLength): Record<
   if (config !== undefined) options.config = checkConfig(config, 'config');
   if (length !== undefined) {
     const { min, max } = checkLength(length, 'length') as Partial<AleaLength>;
-    if (min === undefined || max === undefined || max < 1 || min > max) {
-      fail('length', '{ min, max } with min <= max and max >= 1');
+    if (min === undefined || max === undefined || min < 1 || min > max || max > maximumLength) {
+      fail('length', `{ min, max } with 1 <= min <= max <= ${maximumLength}`);
     }
     options.length = { min, max };
   }

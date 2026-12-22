@@ -15,12 +15,14 @@ typedef NS_ENUM(NSInteger, AleaKeyboardHostEvent) {
 @protocol AleaKeyboardHostDelegate <NSObject>
 - (void)keyboardDidSubmit:(const uint8_t *)bytes count:(NSInteger)count;
 - (void)keyboardDidSend:(AleaKeyboardHostEvent)event length:(NSInteger)length;
+- (void)keyboardIsReady;
 - (void)keyboardNeedsHeight:(CGFloat)height;
 @end
 
 @interface AleaKeyboardHost : UIView
 @property (nonatomic, weak, nullable) id<AleaKeyboardHostDelegate> delegate;
 - (nullable NSString *)startWithOptions:(nullable id)options;
+- (void)setActive:(BOOL)active;
 - (void)reshuffle;
 @end
 

@@ -52,6 +52,16 @@ using namespace facebook::react;
   [super updateProps:props oldProps:oldProps];
 }
 
+/// React Native sets the direction only on this view, and its subviews do not inherit it.
+- (void)updateLayoutMetrics:(const LayoutMetrics &)layoutMetrics
+           oldLayoutMetrics:(const LayoutMetrics &)oldLayoutMetrics
+{
+  [super updateLayoutMetrics:layoutMetrics oldLayoutMetrics:oldLayoutMetrics];
+  _host.traitOverrides.layoutDirection = layoutMetrics.layoutDirection == LayoutDirection::RightToLeft
+      ? UITraitEnvironmentLayoutDirectionRightToLeft
+      : UITraitEnvironmentLayoutDirectionLeftToRight;
+}
+
 - (void)handleCommand:(const NSString *)commandName args:(const NSArray *)args
 {
   RCTAleaKeyboardViewHandleCommand(self, commandName, args);
@@ -60,6 +70,11 @@ using namespace facebook::react;
 - (void)reshuffle
 {
   [_host reshuffle];
+}
+
+- (void)setActive:(BOOL)active
+{
+  [_host setActive:active];
 }
 
 #pragma mark - AleaKeyboardHostDelegate
@@ -91,6 +106,13 @@ using namespace facebook::react;
   }
   if (auto emitter = [self emitter]) {
     emitter->onKeyboardEvent({.type = type, .length = static_cast<int>(length)});
+  }
+}
+
+- (void)keyboardIsReady
+{
+  if (auto emitter = [self emitter]) {
+    emitter->onViewReady({});
   }
 }
 

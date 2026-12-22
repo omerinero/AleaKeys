@@ -1,4 +1,4 @@
-import { createRef } from 'react';
+import { Activity, createRef } from 'react';
 import { act, create } from 'react-test-renderer';
 import type { ReactTestRenderer } from 'react-test-renderer';
 import NativeKeyboard, { Commands } from '../AleaKeyboardViewNativeComponent';
@@ -7,6 +7,9 @@ import type { AleaSecureKeyboardProps, AleaSecureKeyboardRef } from '../AleaSecu
 import defaults from '../../../test-resources/defaults.json';
 
 let renderer: ReactTestRenderer | undefined;
+
+const setActive = jest.spyOn(Commands, 'setActive').mockImplementation(() => {});
+beforeEach(() => setActive.mockClear());
 
 function render(props: Partial<AleaSecureKeyboardProps> = {}) {
   act(() => {
@@ -66,11 +69,15 @@ describe('options', () => {
     [{ config: { toString: true } }, 'config.toString does not exist'],
     [{ config: null }, 'config must be an object'],
     [{ config: { theme: { keyHeight: 0 } } }, 'config.theme.keyHeight must be a positive number'],
+    [{ config: { theme: { keySpacing: 1000.5 } } }, 'config.theme.keySpacing must be a positive number'],
+    [{ config: { theme: { labelSize: 1e39 } } }, 'config.theme.labelSize must be a positive number'],
     [{ config: { theme: { keySpacing: NaN } } }, 'config.theme.keySpacing must be a positive number'],
     [{ config: { theme: { lightColors: { key: 'blu' } } } }, 'config.theme.lightColors.key must be a color'],
     [{ length: { min: 4 } }, 'length must be { min, max }'],
     [{ length: { min: 6, max: 4 } }, 'length must be { min, max }'],
     [{ length: { min: 0, max: 0 } }, 'length must be { min, max }'],
+    [{ length: { min: 0, max: 4 } }, 'length must be { min, max }'],
+    [{ length: { min: 1, max: 65537 } }, 'length must be { min, max }'],
     [{ length: { min: -1, max: 4 } }, 'length.min must be a whole number'],
     [{ length: { min: 1, max: 4.5 } }, 'length.max must be a whole number'],
   ])('rejects %j', (props, message) => {
@@ -78,6 +85,10 @@ describe('options', () => {
     expect(() => render(invalid(props))).toThrow(message);
     error.mockRestore();
   });
+});
+
+it('accepts the longest length', () => {
+  expect(render({ length: { min: 1, max: 65536 } }).options).toEqual({ length: { min: 1, max: 65536 } });
 });
 
 describe('events', () => {
@@ -131,6 +142,60 @@ describe('events', () => {
   it('works without onEvent', () => {
     expect(() => render().onKeyboardEvent({ nativeEvent: { type: 'reshuffled', length: 0 } })).not.toThrow();
   });
+});
+
+it('has no native keyboard while an Activity hides it', () => {
+  const onEvent = jest.fn();
+  const screen = (mode: 'visible' | 'hidden') => (
+    <Activity mode={mode}>
+      <AleaSecureKeyboard onSubmit={() => {}} onEvent={onEvent} />
+    </Activity>
+  );
+  act(() => {
+    renderer = create(screen('visible'));
+  });
+  const states = () => setActive.mock.calls.map(([, active]) => active);
+  expect(states()).toEqual([true]);
+  const { onKeyboardEvent } = renderer!.root.findByType(NativeKeyboard).props;
+  const send = (length: number) => onKeyboardEvent({ nativeEvent: { type: 'inputChanged', length } });
+  send(3);
+  act(() => renderer!.update(screen('hidden')));
+  expect(states()).toEqual([true, false]);
+  // The native event of the same wipe arrives later, and is not repeated.
+  send(0);
+  expect(onEvent.mock.calls.map(([event]) => event.length)).toEqual([3, 0]);
+
+  act(() => renderer!.update(screen('visible')));
+  expect(states()).toEqual([true, false, true]);
+  send(1);
+  send(0);
+  expect(onEvent.mock.calls.map(([event]) => event.length)).toEqual([3, 0, 1, 0]);
+});
+
+it('starts the native keyboard only when a hidden Activity is shown', () => {
+  const screen = (mode: 'visible' | 'hidden') => (
+    <Activity mode={mode}>
+      <AleaSecureKeyboard onSubmit={() => {}} />
+    </Activity>
+  );
+  act(() => {
+    renderer = create(screen('hidden'));
+  });
+  expect(setActive).not.toHaveBeenCalled();
+  act(() => renderer!.update(screen('visible')));
+  expect(setActive.mock.calls.map(([, active]) => active)).toEqual([true]);
+});
+
+it('starts a native view that replaces the first one', () => {
+  const onEvent = jest.fn();
+  const { onKeyboardEvent, onViewReady } = render({ onEvent });
+  onViewReady({ nativeEvent: null });
+  expect(onEvent).not.toHaveBeenCalled();
+  onKeyboardEvent({ nativeEvent: { type: 'inputChanged', length: 2 } });
+  setActive.mockClear();
+  onViewReady({ nativeEvent: null });
+  expect(setActive.mock.calls.map(([, active]) => active)).toEqual([true]);
+  expect(onEvent.mock.calls.map(([event]) => event.length)).toEqual([2, 0]);
 });
 
 it('takes the height of the native keyboard', () => {

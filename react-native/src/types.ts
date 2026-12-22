@@ -34,7 +34,7 @@ export interface AleaColors {
   label?: ColorValue;
 }
 
-/** Visual style. Sizes are in points (iOS) or dp (Android). */
+/** Visual style. Sizes are in points (iOS) or dp (Android), up to 1000. */
 export interface AleaTheme {
   lightColors?: AleaColors;
   darkColors?: AleaColors;
@@ -78,7 +78,7 @@ export interface AleaConfig {
   numerals?: AleaNumerals;
 }
 
-/** Accepted input length. Confirming a shorter input does nothing. */
+/** Accepted input length, with `1 <= min <= max <= 65536`. Confirming a shorter input does nothing. */
 export interface AleaLength {
   min: number;
   max: number;

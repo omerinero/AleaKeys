@@ -11,12 +11,16 @@ struct AleaOptions {
     let config: AleaConfig
     let length: ClosedRange<Int>?
 
+    /// The native buffer reserves the memory for the longest input at once.
+    private static let maximumLength = 65_536
+
     /// Throws if a value is not valid, instead of using a default that could be less secure.
     init(_ options: Any?) throws(InvalidOption) {
         var options = try Values(options, name: "options")
         config = try options.map("config").map(Self.config) ?? AleaConfig()
         if var length = try options.map("length") {
-            guard let min = try length.int("min"), let max = try length.int("max"), max >= 1, min <= max else {
+            guard let min = try length.int("min"), let max = try length.int("max"), min >= 1, min <= max,
+                  max <= Self.maximumLength else {
                 throw InvalidOption(name: "length")
             }
             try length.finish()
@@ -76,6 +80,9 @@ struct AleaOptions {
 
 /// Reads typed values. `nil` means that the value was not given.
 private struct Values {
+    /// Larger than any screen.
+    private static let maximumSize = 1_000.0
+
     private let name: String
     private var values: [String: Any]
 
@@ -107,7 +114,7 @@ private struct Values {
     }
 
     mutating func size(_ key: String, allowsZero: Bool = false) throws(InvalidOption) -> CGFloat? {
-        try number(key) { $0.isFinite && ($0 > 0 || (allowsZero && $0 == 0)) }.map { CGFloat($0) }
+        try number(key) { $0 <= Self.maximumSize && ($0 > 0 || (allowsZero && $0 == 0)) }.map { CGFloat($0) }
     }
 
     /// ARGB, as an unsigned number.

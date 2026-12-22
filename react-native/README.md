@@ -68,12 +68,13 @@ safe area. The app in `example/` shows every profile.
 | Prop | Result |
 |------|--------|
 | `config` | See below. Values that you leave out keep the defaults of the native libraries. |
-| `length` | `{ min, max }`. A shorter input cannot be confirmed. Default: 4–6 for `pin`, 1–128 for `password`, 1–4096 for `message`. |
+| `length` | `{ min, max }`, up to 65536. A shorter input cannot be confirmed. Default: 4–6 for `pin`, 1–128 for `password`, 1–4096 for `message`. |
 | `onSubmit(bytes)` | Gets the input as a `Uint8Array` of ASCII codes: `1234` is `31 32 33 34`. Never a string. |
 | `onEvent(event)` | Gets `{ type: 'inputChanged', length }`, `{ type: 'reshuffled' }`, `{ type: 'confirmed' }`, or `{ type: 'sendRequested' }`. Never the characters. |
 | `ref` | `ref.current.reshuffle()` moves the keys. |
 
-A new value of `config` or `length` starts over with empty input. Removing the component wipes the input.
+A new value of `config` or `length` starts over with empty input. Removing the component wipes the input,
+and so does hiding it with `<Activity>`.
 A value that is not valid throws an error.
 
 **`config`**

@@ -20,6 +20,7 @@ import io.github.omerinero.aleakeys.AleaKeyboard
 internal class AleaKeyboardHostView(private val reactContext: ThemedReactContext) :
     ViewGroup(reactContext), ViewTreeObserver.OnPreDrawListener {
     private var options: AleaOptions? = null
+    private var isActive = false
     private var keyboard: AleaKeyboard? = null
     private var reportedHeight = 0f
     private var basePadding = Rect()
@@ -29,11 +30,28 @@ internal class AleaKeyboardHostView(private val reactContext: ThemedReactContext
     /** Starts over with empty input, unless [newOptions] are the current ones. */
     fun start(newOptions: AleaOptions) {
         if (newOptions == options) return
-        stop()
         options = newOptions
-        keyboard = AleaKeyboard(newOptions.config).also {
+        restart()
+    }
+
+    /**
+     * There is no keyboard while this is not active: React also creates, and keeps, the views of a hidden
+     * `Activity`.
+     */
+    fun setActive(active: Boolean) {
+        if (active == isActive) return
+        isActive = active
+        restart()
+    }
+
+    private fun restart() {
+        keyboard?.detach()
+        keyboard = null
+        val options = options
+        if (options == null || !isActive) return
+        keyboard = AleaKeyboard(options.config).also {
             it.onEvent = ::send
-            it.startSecureEntry(this, newOptions.length) { buffer ->
+            it.startSecureEntry(this, options.length) { buffer ->
                 val bytes = Arguments.createArray()
                 buffer.withBytes { input -> input.forEach { byte -> bytes.pushInt(byte.toInt()) } }
                 buffer.wipe()
@@ -47,9 +65,8 @@ internal class AleaKeyboardHostView(private val reactContext: ThemedReactContext
     }
 
     fun stop() {
-        keyboard?.detach()
-        keyboard = null
         options = null
+        restart()
     }
 
     fun reshuffle() {
@@ -77,6 +94,7 @@ internal class AleaKeyboardHostView(private val reactContext: ThemedReactContext
     override fun onAttachedToWindow() {
         super.onAttachedToWindow()
         viewTreeObserver.addOnPreDrawListener(this)
+        emit("topViewReady", Arguments.createMap())
     }
 
     override fun onDetachedFromWindow() {
@@ -154,7 +172,14 @@ internal class AleaKeyboardHostView(private val reactContext: ThemedReactContext
     @Suppress("DEPRECATION")
     private fun WindowInsets.systemBars(): Rect {
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.R) {
-            return Rect(stableInsetLeft, stableInsetTop, stableInsetRight, stableInsetBottom)
+            // The stable insets do not include the cutout.
+            val cutout = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) displayCutout else null
+            return Rect(
+                maxOf(stableInsetLeft, cutout?.safeInsetLeft ?: 0),
+                maxOf(stableInsetTop, cutout?.safeInsetTop ?: 0),
+                maxOf(stableInsetRight, cutout?.safeInsetRight ?: 0),
+                maxOf(stableInsetBottom, cutout?.safeInsetBottom ?: 0),
+            )
         }
         val bars = getInsets(WindowInsets.Type.systemBars() or WindowInsets.Type.displayCutout())
         return Rect(bars.left, bars.top, bars.right, bars.bottom)

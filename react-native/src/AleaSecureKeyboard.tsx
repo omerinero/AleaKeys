@@ -1,4 +1,4 @@
-import { useEffect, useImperativeHandle, useRef, useState } from 'react';
+import { useEffect, useImperativeHandle, useLayoutEffect, useRef, useState } from 'react';
 import type { ComponentRef, ReactElement, Ref } from 'react';
 import type { StyleProp, ViewStyle } from 'react-native';
 import NativeKeyboard, { Commands } from './AleaKeyboardViewNativeComponent';
@@ -43,16 +43,32 @@ export function AleaSecureKeyboard(props: AleaSecureKeyboardProps): ReactElement
     },
   }), []);
 
-  // The native view wipes its input when it is removed, but its events no longer arrive then.
-  const last = useRef({ length: 0, onEvent });
+  // The native view exists also while an `Activity` hides it. React then runs only the cleanup, and the
+  // effect when it is shown. A layout effect, because the ref is already empty in the cleanup of the others.
+  const isShown = useRef(false);
+  useLayoutEffect(() => {
+    const view = native.current;
+    if (!view) return;
+    isShown.current = true;
+    Commands.setActive(view, true);
+    return () => {
+      isShown.current = false;
+      Commands.setActive(view, false);
+    };
+  }, []);
+
+  // The event of the wiped input does not arrive if the component was removed, so it is sent here.
+  const last = useRef({ length: 0, isWipeReported: false, onEvent });
   useEffect(() => {
     last.current.onEvent = onEvent;
   });
   useEffect(() => {
     const { current } = last;
     return () => {
-      if (current.length > 0) current.onEvent?.({ type: 'inputChanged', length: 0 });
+      if (current.length === 0) return;
       current.length = 0;
+      current.isWipeReported = true;
+      current.onEvent?.({ type: 'inputChanged', length: 0 });
     };
   }, []);
 
@@ -62,6 +78,13 @@ export function AleaSecureKeyboard(props: AleaSecureKeyboardProps): ReactElement
       testID={testID}
       style={[style, { height }]}
       options={nativeOptions(config, length)}
+      onViewReady={() => {
+        // React Native may replace the native view without telling React, and the new one is empty.
+        if (native.current && isShown.current) Commands.setActive(native.current, true);
+        if (last.current.length === 0) return;
+        last.current.length = 0;
+        onEvent?.({ type: 'inputChanged', length: 0 });
+      }}
       onHeightChange={({ nativeEvent }) => setHeight(nativeEvent.height)}
       onSubmitBytes={({ nativeEvent }) => {
         const values = nativeEvent.bytes;
@@ -70,7 +93,12 @@ export function AleaSecureKeyboard(props: AleaSecureKeyboardProps): ReactElement
         onSubmit(bytes);
       }}
       onKeyboardEvent={({ nativeEvent: { type, length: count } }) => {
-        if (type === 'inputChanged') last.current.length = count;
+        if (type === 'inputChanged') {
+          const isKnown = count === 0 && last.current.isWipeReported;
+          last.current.length = count;
+          last.current.isWipeReported = false;
+          if (isKnown) return;
+        }
         onEvent?.(type === 'inputChanged' ? { type, length: count } : { type });
       }}
     />

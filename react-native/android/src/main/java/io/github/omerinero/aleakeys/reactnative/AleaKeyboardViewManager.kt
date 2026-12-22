@@ -25,6 +25,8 @@ internal class AleaKeyboardViewManager :
 
     override fun reshuffle(view: AleaKeyboardHostView) = view.reshuffle()
 
+    override fun setActive(view: AleaKeyboardHostView, active: Boolean) = view.setActive(active)
+
     override fun onDropViewInstance(view: AleaKeyboardHostView) {
         view.stop()
         super.onDropViewInstance(view)

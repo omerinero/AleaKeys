@@ -25,7 +25,7 @@ internal data class AleaOptions(val config: AleaConfig, val length: IntRange) {
                 val min = it.int("min") ?: fail("length.min")
                 val max = it.int("max") ?: fail("length.max")
                 it.finish()
-                if (max < 1 || min > max) fail("length")
+                if (min < 1 || min > max || max > MAXIMUM_LENGTH) fail("length")
                 min..max
             }
             options.finish()
@@ -69,6 +69,12 @@ internal data class AleaOptions(val config: AleaConfig, val length: IntRange) {
     }
 }
 
+/** The native buffer reserves the memory for the longest input at once. */
+private const val MAXIMUM_LENGTH = 65_536
+
+/** Larger than any screen. */
+private const val MAXIMUM_SIZE = 1_000.0
+
 private fun fail(name: String): Nothing = throw JSApplicationIllegalArgumentException("AleaKeys: $name is not valid")
 
 /** Reads typed values. `null` means that the value was not given. */
@@ -85,7 +91,8 @@ private class Values(private val map: ReadableMap, private val name: String) {
     }
 
     fun size(key: String, allowsZero: Boolean = false): Float? = number(key)?.let {
-        if (!it.isFinite() || it < 0 || (it == 0.0 && !allowsZero)) fail("$name.$key")
+        // NaN is not in the range either.
+        if (it !in 0.0..MAXIMUM_SIZE || (it == 0.0 && !allowsZero)) fail("$name.$key")
         it.toFloat()
     }
 
