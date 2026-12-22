@@ -104,6 +104,7 @@ struct ConformanceTests {
                 let result: Bool?
                 switch step.action {
                 case "down": result = guardian.touchDown(pointer: step.pointer, key: try #require(key))
+                case "hold": result = guardian.touchHeld(pointer: step.pointer, key: key)
                 case "up": result = guardian.touchUp(pointer: step.pointer, key: key)
                 default:
                     try #require(step.action == "cancel")
@@ -151,7 +152,7 @@ struct ConformanceTests {
     private func makeKey(_ text: String) -> Key {
         let value = Array(text.utf8)
         return Key(
-            role: .character, value: value, shiftedValue: value, display: text, shiftedDisplay: text,
+            role: text == "delete" ? .delete : .character, value: value, shiftedValue: value, display: text, shiftedDisplay: text,
             page: nil, width: 1, isShufflable: true
         )
     }

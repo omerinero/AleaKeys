@@ -14,6 +14,7 @@ import android.widget.LinearLayout
 import io.github.omerinero.aleakeys.AleaConfig
 import io.github.omerinero.aleakeys.AleaHaptics
 import io.github.omerinero.aleakeys.internal.attach.KeyboardSession
+import io.github.omerinero.aleakeys.internal.engine.DeleteRepeat
 import io.github.omerinero.aleakeys.internal.engine.TouchGuard
 import io.github.omerinero.aleakeys.internal.model.Key
 import io.github.omerinero.aleakeys.internal.model.KeyRow
@@ -33,6 +34,7 @@ internal class KeyboardView(
     private var shape: List<Pair<Boolean, List<Int>>>? = null
     private var touchedView: KeyView? = null
     private var touchedPointer = -1
+    private val hold = Runnable(::onHold)
     private var protectedRoot: View? = null
 
     init {
@@ -56,6 +58,7 @@ internal class KeyboardView(
         protectedRoot?.let(ScreenCaptureBlocker::release)
         protectedRoot = null
         session.onStateChanged = null
+        cancelTouch()
         session.wipe()
         super.onDetachedFromWindow()
     }
@@ -77,6 +80,7 @@ internal class KeyboardView(
                 if (view != null && touchGuard.touchDown(pointer, view.key)) {
                     touchedView = view
                     touchedPointer = pointer
+                    postDelayed(hold, DeleteRepeat.DELAY_MILLISECONDS)
                 }
             }
             MotionEvent.ACTION_MOVE -> {
@@ -85,7 +89,7 @@ internal class KeyboardView(
             }
             MotionEvent.ACTION_UP, MotionEvent.ACTION_POINTER_UP -> {
                 val view = touchedView
-                if (pointer == touchedPointer) touchedView = null
+                if (pointer == touchedPointer) stopFollowing()
                 if (touchGuard.touchUp(pointer, view?.key) && view != null) press(view.key)
             }
             MotionEvent.ACTION_CANCEL -> cancelTouch()
@@ -95,7 +99,20 @@ internal class KeyboardView(
 
     private fun cancelTouch() {
         touchGuard.touchCancelled(touchedPointer)
+        stopFollowing()
+    }
+
+    private fun stopFollowing() {
         touchedView = null
+        removeCallbacks(hold)
+    }
+
+    /** Repetitions do not vibrate. */
+    private fun onHold() {
+        val key = touchedView?.key
+        if (touchGuard.touchHeld(touchedPointer, key) && key != null) session.press(key)
+        // The app may have removed the keyboard when it was told about the press.
+        if (touchedView != null) postDelayed(hold, DeleteRepeat.INTERVAL_MILLISECONDS)
     }
 
     private fun KeyView.contains(event: MotionEvent, index: Int, margin: Int): Boolean {

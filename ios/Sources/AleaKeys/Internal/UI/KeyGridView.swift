@@ -69,7 +69,9 @@ final class KeyGridView: UIView {
         let keys = session.state.rows.flatMap(\.keys)
         while keyViews.count > keys.count { keyViews.removeLast().removeFromSuperview() }
         while keyViews.count < keys.count {
-            let view = KeyView(theme: config.theme, touchGuard: touchGuard) { [weak self] in self?.press($0) }
+            let view = KeyView(theme: config.theme, touchGuard: touchGuard) { [weak self] key, isRepeated in
+                self?.press(key, isRepeated: isRepeated)
+            }
             addSubview(view)
             keyViews.append(view)
         }
@@ -80,8 +82,8 @@ final class KeyGridView: UIView {
         setNeedsLayout()
     }
 
-    private func press(_ key: Key) {
-        haptics?.impactOccurred()
+    private func press(_ key: Key, isRepeated: Bool) {
+        if !isRepeated { haptics?.impactOccurred() }
         session.press(key)
     }
 }

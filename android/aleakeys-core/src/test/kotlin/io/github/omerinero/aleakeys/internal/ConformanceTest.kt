@@ -104,6 +104,7 @@ class ConformanceTest {
             when (val action = step.getString("action")) {
                 "down" -> assertEquals(step.getBoolean("expected"), guard.touchDown(pointer, checkNotNull(key)))
                 "up" -> assertEquals(step.getBoolean("expected"), guard.touchUp(pointer, key))
+                "hold" -> assertEquals(step.getBoolean("expected"), guard.touchHeld(pointer, key))
                 "cancel" -> guard.touchCancelled(pointer)
                 else -> error(action)
             }
@@ -198,6 +199,9 @@ class ConformanceTest {
         }
 
     private fun makeKey(text: String): Key {
+        if (text == "delete") {
+            return Key(KeyRole.Delete, emptyList(), emptyList(), "", "", page = null, width = 1, isShufflable = false)
+        }
         val value = text.encodeToByteArray().asList()
         return Key(KeyRole.Character, value, value, text, text, page = null, width = 1, isShufflable = true)
     }

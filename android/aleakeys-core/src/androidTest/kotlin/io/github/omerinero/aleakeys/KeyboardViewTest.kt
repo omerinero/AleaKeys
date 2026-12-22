@@ -17,7 +17,7 @@ import org.junit.After
 import org.junit.Before
 
 /** Shows a keyboard in secure mode and touches it. */
-abstract class KeyboardViewTest(config: AleaConfig) {
+abstract class KeyboardViewTest(config: AleaConfig, private val length: IntRange = 1..6) {
     private val instrumentation = InstrumentationRegistry.getInstrumentation()
     protected val keyboard = AleaKeyboard(config)
     protected val submitted = mutableListOf<String>()
@@ -34,7 +34,7 @@ abstract class KeyboardViewTest(config: AleaConfig) {
             container = FrameLayout(activity)
             activity.setContentView(container)
             keyboard.onEvent = { events += it }
-            keyboard.startSecureEntry(container, 1..6) { buffer ->
+            keyboard.startSecureEntry(container, length) { buffer ->
                 submitted += buffer.withBytes { it.decodeToString() }
             }
         }
@@ -56,7 +56,7 @@ abstract class KeyboardViewTest(config: AleaConfig) {
 
     protected fun pointer(action: Int, index: Int) = action or (index shl ACTION_POINTER_INDEX_SHIFT)
 
-    protected fun send(action: Int, vararg points: Pair<Float, Float>, firstId: Int = 0) {
+    protected fun send(action: Int, vararg points: Pair<Float, Float>, firstId: Int = 0, beforeDispatch: () -> Unit = {}) {
         val now = SystemClock.uptimeMillis()
         val properties = Array(points.size) { index ->
             MotionEvent.PointerProperties().apply {
@@ -76,8 +76,11 @@ abstract class KeyboardViewTest(config: AleaConfig) {
             now, now, action, points.size, properties, coordinates, 0, 0, 1f, 1f, 0, 0,
             InputDevice.SOURCE_TOUCHSCREEN, 0,
         )
-        // Not sent through the window, which drops the touches that arrive right after it opens.
-        onMain { container.dispatchTouchEvent(event) }
+        onMain {
+            beforeDispatch()
+            // Not sent through the window, which drops the touches that arrive right after it opens.
+            container.dispatchTouchEvent(event)
+        }
     }
 
     protected fun centerOf(label: String): Pair<Float, Float> {

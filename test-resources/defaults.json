@@ -20,5 +20,9 @@
     "keyHeight": 52,
     "keySpacing": 6,
     "cornerRadius": 8
+  },
+  "DeleteRepeat": {
+    "delayMilliseconds": 500,
+    "intervalMilliseconds": 100
   }
 }

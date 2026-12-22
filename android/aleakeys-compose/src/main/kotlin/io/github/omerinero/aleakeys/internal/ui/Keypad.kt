@@ -26,6 +26,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.pointer.AwaitPointerEventScope
+import androidx.compose.ui.input.pointer.PointerEvent
 import androidx.compose.ui.input.pointer.PointerId
 import androidx.compose.ui.input.pointer.PointerInputScope
 import androidx.compose.ui.input.pointer.changedToUp
@@ -50,6 +51,7 @@ import io.github.omerinero.aleakeys.AleaKeyboardState
 import io.github.omerinero.aleakeys.AleaShuffle
 import io.github.omerinero.aleakeys.AleaTheme
 import io.github.omerinero.aleakeys.internal.attach.KeyboardSession
+import io.github.omerinero.aleakeys.internal.engine.DeleteRepeat
 import io.github.omerinero.aleakeys.internal.engine.ShiftState
 import io.github.omerinero.aleakeys.internal.engine.TouchGuard
 import io.github.omerinero.aleakeys.internal.model.Key
@@ -121,7 +123,8 @@ internal fun Keypad(
                 if (margin > 0) Spacer(Modifier.weight(margin))
                 row.keys.forEach { key ->
                     KeyCell(
-                        key, keyboard.shift, theme, colors, touchGuard, onPress,
+                        // Repetitions do not vibrate.
+                        key, keyboard.shift, theme, colors, touchGuard, onPress, onRepeat = session::press,
                         cell.weight(row.width(key).toFloat()).padding(horizontal = gap),
                     )
                 }
@@ -139,16 +142,20 @@ private fun KeyCell(
     colors: AleaColors,
     touchGuard: TouchGuard,
     onPress: (Key) -> Unit,
+    onRepeat: (Key) -> Unit,
     modifier: Modifier,
 ) {
     val currentKey by rememberUpdatedState(key)
     val currentOnPress by rememberUpdatedState(onPress)
+    val currentOnRepeat by rememberUpdatedState(onRepeat)
     val accessibilityLabel = key.accessibilityLabel(LocalResources.current, shift)
     Box(
         contentAlignment = Alignment.Center,
         modifier = modifier
             .background(Color(colors.key), RoundedCornerShape(theme.cornerRadius.dp))
-            .pointerInput(touchGuard) { detectPresses(touchGuard, { currentKey }) { currentOnPress(it) } }
+            .pointerInput(touchGuard) {
+                detectPresses(touchGuard, { currentKey }, { currentOnPress(it) }, { currentOnRepeat(it) })
+            }
             .clearAndSetSemantics {
                 role = Role.Button
                 contentDescription = accessibilityLabel
@@ -177,27 +184,45 @@ private suspend fun PointerInputScope.detectPresses(
     touchGuard: TouchGuard,
     key: () -> Key,
     onPress: (Key) -> Unit,
+    onRepeat: (Key) -> Unit,
 ) = awaitEachGesture {
     val id = awaitFirstDown().id
     val pointer = id.value.toInt()
     if (!touchGuard.touchDown(pointer, key())) return@awaitEachGesture
     var isLiftedInside = false
     try {
-        isLiftedInside = awaitLift(id)
+        isLiftedInside = awaitLift(id) {
+            val current = key()
+            if (touchGuard.touchHeld(pointer, current)) onRepeat(current)
+        }
     } finally {
         if (!isLiftedInside) touchGuard.touchCancelled(pointer)
     }
     if (isLiftedInside && touchGuard.touchUp(pointer, key())) onPress(key())
 }
 
-/** Returns whether the finger was lifted inside the key. */
-private suspend fun AwaitPointerEventScope.awaitLift(id: PointerId): Boolean {
+/** Returns whether the finger was lifted inside the key. Calls [onHold] while it stays there. */
+private suspend fun AwaitPointerEventScope.awaitLift(id: PointerId, onHold: () -> Unit): Boolean {
+    var time = DeleteRepeat.DELAY_MILLISECONDS
     while (true) {
-        val change = awaitPointerEvent().changes.find { it.id == id } ?: return false
-        if (change.changedToUp()) {
-            change.consume()
-            return true
+        val isLiftedInside = withTimeoutOrNull(time) {
+            var result: Boolean? = null
+            while (result == null) result = isLiftedInside(id, awaitPointerEvent())
+            result
         }
-        if (change.isConsumed || change.isOutOfBounds(size, extendedTouchPadding)) return false
+        // An event that arrives just as the time ends is not received above, but it is the current one.
+        (isLiftedInside ?: isLiftedInside(id, currentEvent))?.let { return it }
+        onHold()
+        time = DeleteRepeat.INTERVAL_MILLISECONDS
     }
+}
+
+/** Whether the finger was lifted inside the key, or `null` if it is still there. */
+private fun AwaitPointerEventScope.isLiftedInside(id: PointerId, event: PointerEvent): Boolean? {
+    val change = event.changes.find { it.id == id } ?: return false
+    if (change.changedToUp()) {
+        change.consume()
+        return true
+    }
+    return if (change.isConsumed || change.isOutOfBounds(size, extendedTouchPadding)) false else null
 }

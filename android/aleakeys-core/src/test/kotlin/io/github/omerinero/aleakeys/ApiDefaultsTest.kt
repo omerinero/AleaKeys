@@ -1,5 +1,6 @@
 package io.github.omerinero.aleakeys
 
+import io.github.omerinero.aleakeys.internal.engine.DeleteRepeat
 import org.json.JSONObject
 import org.junit.Assert.assertEquals
 import org.junit.Test
@@ -47,6 +48,15 @@ class ApiDefaultsTest {
             "cornerRadius" to theme.cornerRadius,
         )
         assertEquals(defaults("AleaTheme"), values.mapValues { (_, value) -> value.toInt().toString() })
+    }
+
+    @Test
+    fun deleteRepeatMatchesTheSpec() {
+        val values = mapOf(
+            "delayMilliseconds" to DeleteRepeat.DELAY_MILLISECONDS,
+            "intervalMilliseconds" to DeleteRepeat.INTERVAL_MILLISECONDS,
+        )
+        assertEquals(defaults("DeleteRepeat"), values.mapValues { (_, value) -> value.toString() })
     }
 
     private fun defaults(type: String, profile: AleaProfile? = null): Map<String, String> {
