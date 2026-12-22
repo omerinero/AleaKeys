@@ -26,7 +26,8 @@ different each time.
 - Secure mode returns bytes in an `AleaSecureBuffer`, never a `String`, and wipes them.
 - Field mode types into a `UITextField`, `UITextView`, `EditText`, or Compose text field.
 - Profiles: `pin` (digits), `password` and `message` (letters, digits, and symbols).
-- Shuffle policies: `never`, `onShow` (default), `onEachWord`, `onEachKeystroke`.
+- Shuffle policies: `never`, `onShow` (default), `onEachWord`, `onEachKeystroke`. Except with `never`, the
+  keys also move after every accepted input.
 - Screen capture protection by default: blocked on Android, labels hidden while recording on iOS.
 - UIKit and SwiftUI on iOS, Views and Compose on Android, with the same API names.
 - No dependencies beyond the platform, and Jetpack Compose for the Compose module.
@@ -42,7 +43,7 @@ different each time.
 **Swift Package Manager**
 
 ```swift
-.package(url: "https://github.com/omerinero/AleaKeys.git", from: "1.0.1")
+.package(url: "https://github.com/omerinero/AleaKeys.git", from: "1.1.0")
 ```
 
 Add the `AleaKeys` product, and `AleaKeysSwiftUI` for SwiftUI.
@@ -72,9 +73,9 @@ android {
 
 dependencies {
     // Views (EditText, ViewGroup):
-    implementation("io.github.omerinero:aleakeys-core:1.0.1")
+    implementation("io.github.omerinero:aleakeys-core:1.1.0")
     // Jetpack Compose. It includes aleakeys-core, so this line alone is enough:
-    implementation("io.github.omerinero:aleakeys-compose:1.0.1")
+    implementation("io.github.omerinero:aleakeys-compose:1.1.0")
 }
 ```
 
@@ -82,7 +83,7 @@ With a version catalog, in `gradle/libs.versions.toml`:
 
 ```toml
 [versions]
-aleakeys = "1.0.1"
+aleakeys = "1.1.0"
 
 [libraries]
 aleakeys-core = { module = "io.github.omerinero:aleakeys-core", version.ref = "aleakeys" }
@@ -146,7 +147,7 @@ AleaSecureKeyboard(state = rememberAleaKeyboardState(AleaConfig(AleaProfile.Pin)
 
 The example apps in `ios/Example` and `android/sample` show every mode.
 
-## API at a glance (1.0.1)
+## API at a glance (1.1.0)
 
 The same names on both platforms. `kb` is an `AleaKeyboard`, `pin` an `AleaSecureBuffer`.
 
@@ -187,7 +188,8 @@ The same names on both platforms. `kb` is an `AleaKeyboard`, `pin` an `AleaSecur
 | `password` | Letters, digits, symbols | 1–128 | Confirm | Yes | No | Yes |
 | `message` | Letters, digits, symbols | 1–4096 | Send | No | Yes | Yes |
 
-For every profile, the keys move each time the keyboard opens (`onShow`) and there is no vibration.
+For every profile, the keys move each time the keyboard opens and after each accepted input (`onShow`), and
+there is no vibration.
 
 Screen capture is limited: Android blocks screenshots and recordings of the window while the keyboard is
 visible. iOS hides the key labels while the screen is recorded or mirrored, but cannot block screenshots. The

@@ -1,4 +1,5 @@
 import Testing
+import UIKit
 @testable import AleaKeys
 
 /// Behavior with the random source of the system. `ConformanceTests` covers the exact results.
@@ -76,5 +77,19 @@ struct KeyboardSessionTests {
             try press("page:\(page)", in: session)
             #expect(abs(height() - expected) < 0.01)
         }
+    }
+
+    @Test func anAcceptedInputInAFieldMovesTheKeysBeforeItIsReported() throws {
+        var events: [AleaEvent] = []
+        let config = AleaConfig(profile: .message)
+        let session = KeyboardSession(config: config, target: FieldTarget(field: UITextField()))
+        try press("a", in: session)
+        let previous = session.state
+        session.onEvent = { events.append($0) }
+
+        try press("send", in: session)
+
+        #expect(session.state != previous)
+        #expect(events == [.reshuffled, .sendRequested])
     }
 }

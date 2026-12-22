@@ -1,5 +1,6 @@
 package io.github.omerinero.aleakeys.internal.attach
 
+import io.github.omerinero.aleakeys.AleaActionKey
 import io.github.omerinero.aleakeys.AleaConfig
 import io.github.omerinero.aleakeys.AleaEvent
 import io.github.omerinero.aleakeys.AleaProfile
@@ -52,6 +53,32 @@ class KeyboardSessionTest {
         session.show()
         session.reshuffle()
         assertEquals(session.state, drawn)
+    }
+
+    @Test
+    fun anAcceptedInputMovesTheKeysAlsoInAField() {
+        for ((actionKey, event) in listOf(
+            AleaActionKey.Confirm to AleaEvent.Confirmed,
+            AleaActionKey.Send to AleaEvent.SendRequested,
+        )) {
+            for (isAccepted in listOf(true, false)) {
+                events.clear()
+                val session = KeyboardSession(AleaConfig(actionKey = actionKey), Field(isAccepted))
+                session.onEvent = { events += it }
+                val initial = session.state
+                session.press(actionKey.name.lowercase())
+                assertEquals(if (isAccepted) listOf(AleaEvent.Reshuffled, event) else emptyList(), events)
+                assertEquals(isAccepted, session.state != initial)
+            }
+        }
+    }
+
+    private class Field(private val isAccepted: Boolean) : InputTarget {
+        override val length = 0
+        override fun deliver(bytes: List<Byte>) = Unit
+        override fun deleteLast() = Unit
+        override fun submit(dismiss: Boolean) = isAccepted
+        override fun wipe() = Unit
     }
 
     @Test

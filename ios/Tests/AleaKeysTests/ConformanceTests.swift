@@ -20,7 +20,7 @@ struct ConformanceTests {
         }
     }
 
-    @Test(arguments: ["policies", "pages", "shift", "modifiers-space", "delete"])
+    @Test(arguments: ["policies", "pages", "shift", "modifiers-space", "delete", "accepted-input"])
     func stateMachine(file: String) throws {
         for vector: MachineCase in try readCases(file) {
             let source = ReplaySource(vector.randomBytes)
@@ -280,6 +280,7 @@ private struct EventVector: Decodable {
         case "pageSwitch": return .pageSwitch(try #require(page.flatMap(PageId.init)))
         case "delete": return .delete
         case "confirm": return .confirm
+        case "inputAccepted": return .inputAccepted
         default: return try #require(type == "reshuffleRequested" ? .reshuffleRequested : nil)
         }
     }

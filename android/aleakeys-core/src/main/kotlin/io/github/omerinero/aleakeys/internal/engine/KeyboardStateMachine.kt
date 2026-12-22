@@ -67,6 +67,8 @@ internal class KeyboardStateMachine(
                 AleaActionKey.Confirm -> KeyboardEffect.Submit
                 AleaActionKey.Send -> KeyboardEffect.Send
             }
+            // With `OnEachKeystroke`, the confirm key has already moved them.
+            KeyboardEvent.InputAccepted -> movesKeys = config.shuffle != AleaShuffle.OnEachKeystroke
             KeyboardEvent.ReshuffleRequested -> movesKeys = true
         }
         val rows = if (movesKeys) placeKeys(page) else state.rows

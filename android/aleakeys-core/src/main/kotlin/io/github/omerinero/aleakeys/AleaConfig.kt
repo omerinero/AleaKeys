@@ -50,7 +50,8 @@ public enum class AleaLayout {
 /**
  * When the keys move to new positions.
  *
- * Except with [Never], changing pages also shuffles the new page.
+ * Except with [Never], the keys also move when a page is opened and when an input is accepted, so that
+ * the next input uses other positions.
  */
 public enum class AleaShuffle {
     /**
@@ -61,8 +62,8 @@ public enum class AleaShuffle {
 
     /**
      * New positions every time the keyboard is shown. While it stays visible, a repeated character
-     * is a repeated finger position, and later inputs use the same positions unless `reshuffle()` is
-     * called. Long text can be recovered by letter frequency: use [OnEachWord] for it.
+     * is a repeated finger position. Long text can be recovered by letter frequency: use [OnEachWord]
+     * for it.
      */
     OnShow,
 

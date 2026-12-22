@@ -70,14 +70,15 @@ public enum AleaLayout: Sendable {
 
 /// When the keys move to new positions.
 ///
-/// Except with `never`, changing pages also shuffles the new page.
+/// Except with `never`, changing pages also shuffles the new page, and the keys move after every
+/// accepted input, so the next one does not use the same positions.
 public enum AleaShuffle: Sendable, CaseIterable {
     /// Fixed layout. **It does not protect against video-based keystroke inference**, because finger
     /// positions map directly to keys.
     case never
-    /// New positions every time the keyboard is shown. While it stays visible, a repeated character
-    /// is a repeated finger position, and later inputs use the same positions unless `reshuffle()` is
-    /// called. Long text can be recovered by letter frequency: use `onEachWord` for it.
+    /// New positions every time the keyboard is shown and after every accepted input. Within an input,
+    /// a repeated character is a repeated finger position. Long text can be recovered by letter
+    /// frequency: use `onEachWord` for it.
     case onShow
     /// Like `onShow`, and also after every space or new line.
     case onEachWord

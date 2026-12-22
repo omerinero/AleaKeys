@@ -61,6 +61,9 @@ struct KeyboardStateMachine {
             case .confirm: effects.append(.submit)
             case .send: effects.append(.send)
             }
+        case .inputAccepted:
+            // `onEachKeystroke` already moved them when the key was pressed.
+            movesKeys = config.shuffle != .onEachKeystroke
         case .reshuffleRequested:
             movesKeys = true
         }

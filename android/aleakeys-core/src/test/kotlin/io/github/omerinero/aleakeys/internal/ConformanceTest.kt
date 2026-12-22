@@ -54,6 +54,9 @@ class ConformanceTest {
     fun delete() = runStateMachine("delete")
 
     @Test
+    fun acceptedInput() = runStateMachine("accepted-input")
+
+    @Test
     fun secureBuffers() = forEachCase("secure-buffer", "buffers") { case ->
         val buffer = AleaSecureBuffer(case.getInt("capacity"))
         for (step in case.getJSONArray("steps").objects()) {
@@ -172,6 +175,7 @@ class ConformanceTest {
             "pageSwitch" -> KeyboardEvent.PageSwitch(enumOf(json.getString("page")))
             "delete" -> KeyboardEvent.Delete
             "confirm" -> KeyboardEvent.Confirm
+            "inputAccepted" -> KeyboardEvent.InputAccepted
             "reshuffleRequested" -> KeyboardEvent.ReshuffleRequested
             else -> error(type)
         }

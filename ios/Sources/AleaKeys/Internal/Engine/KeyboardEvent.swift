@@ -8,6 +8,8 @@ enum KeyboardEvent: Equatable {
     case delete
     /// The key that finishes the input was pressed, whichever it is.
     case confirm
+    /// The destination of the input accepted it.
+    case inputAccepted
     case reshuffleRequested
 
     /// The event of pressing `key`.
