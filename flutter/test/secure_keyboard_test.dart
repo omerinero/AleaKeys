@@ -1,4 +1,7 @@
+import 'dart:async';
+
 import 'package:aleakeys/aleakeys.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -10,16 +13,29 @@ class FakePlatform {
       switch (call.method) {
         case 'create':
           final arguments = call.arguments as Map<Object?, Object?>;
+          await creation?.future;
           id = arguments['id']! as int;
           views.add(arguments);
           messenger.setMockMethodCallHandler(channel, (call) async {
-            calls.add(call);
+            if (call.method == 'setRightToLeft') {
+              directions.add(call.arguments as bool);
+            } else {
+              calls.add(call);
+            }
             return null;
           });
           // The id of the texture, on Android.
           return 1;
+        case 'setDirection':
+          // `View.LAYOUT_DIRECTION_RTL` is 1.
+          directions.add((call.arguments as Map)['direction'] == 1);
+          return null;
         case 'resize':
           return call.arguments;
+        case 'dispose':
+          // The answer when nobody listens to the channel.
+          messenger.setMockMessageHandler(channel.name, (_) async => null);
+          return null;
         default:
           return null;
       }
@@ -29,7 +45,13 @@ class FakePlatform {
   final WidgetTester tester;
   final views = <Map<Object?, Object?>>[];
   final calls = <MethodCall>[];
+
+  /// The layout directions sent to views that exist: whether they are right to left.
+  final directions = <bool>[];
   late int id;
+
+  /// Delays the creation of the next views until it completes.
+  Completer<void>? creation;
 
   TestDefaultBinaryMessenger get messenger => tester.binding.defaultBinaryMessenger;
   MethodChannel get channel => MethodChannel('aleakeys/keyboard_$id');
@@ -220,6 +242,81 @@ void main() {
     expect(platform.calls.map((call) => call.method), ['start', 'start']);
   });
 
+  testWidgets('sends nothing until the keyboard that was covered exists again', variant: platforms, (
+    tester,
+  ) async {
+    final platform = FakePlatform(tester);
+    final controller = AleaKeyboardController();
+    final events = <AleaEvent>[];
+    Widget covered(bool isCovered, {int max = 6}) => app(
+      TickerMode(
+        enabled: !isCovered,
+        child: AleaSecureKeyboard(
+          controller: controller,
+          length: (min: 4, max: max),
+          onSubmit: (_) {},
+          onEvent: events.add,
+        ),
+      ),
+    );
+    await tester.pumpWidget(covered(false));
+    await tester.pumpAndSettle();
+    await tester.pumpWidget(covered(true));
+    controller.reshuffle();
+    // The native side wipes the input when its view is removed.
+    await platform.send('inputChanged', 0);
+    expect(events, const [AleaInputChanged(0)]);
+
+    platform.creation = Completer();
+    await tester.pumpWidget(covered(false));
+    await tester.pumpWidget(covered(false, max: 8));
+    controller.reshuffle();
+    await tester.pumpAndSettle();
+    expect(tester.takeException(), isNull);
+    expect(platform.calls, hasLength(1));
+
+    platform.creation!.complete();
+    await tester.pumpAndSettle();
+    expect(platform.calls.map((call) => call.method), ['start', 'start']);
+    expect((platform.calls.last.arguments as Map)['length'], {'min': 4, 'max': 8});
+    controller.reshuffle();
+    expect(platform.calls.last.method, 'reshuffle');
+  });
+
+  testWidgets('reports the wiped input if the previous view did not', variant: platforms, (tester) async {
+    final platform = FakePlatform(tester);
+    final events = <AleaEvent>[];
+    Widget covered(bool isCovered) => app(
+      TickerMode(
+        enabled: !isCovered,
+        child: AleaSecureKeyboard(onSubmit: (_) {}, onEvent: events.add),
+      ),
+    );
+    await tester.pumpWidget(covered(false));
+    await tester.pumpAndSettle();
+    await platform.send('inputChanged', 3);
+    await tester.pumpWidget(covered(true));
+    await tester.pumpWidget(covered(false));
+    await tester.pumpAndSettle();
+    expect(events, const [AleaInputChanged(3), AleaInputChanged(0)]);
+  });
+
+  testWidgets('follows the layout direction and keeps the input', variant: platforms, (tester) async {
+    final platform = FakePlatform(tester);
+    Widget directed(TextDirection direction) => Directionality(
+      textDirection: direction,
+      child: AleaSecureKeyboard(onSubmit: (_) {}),
+    );
+    await tester.pumpWidget(directed(TextDirection.ltr));
+    await tester.pumpAndSettle();
+    await tester.pumpWidget(directed(TextDirection.rtl));
+    await tester.pumpAndSettle();
+    expect(platform.views, hasLength(1));
+    expect(platform.calls, hasLength(1));
+    // On Android, the first one is part of the creation.
+    expect(platform.directions, [if (defaultTargetPlatform == TargetPlatform.iOS) false, true]);
+  });
+
   testWidgets('messages after the widget was removed are ignored', variant: platforms, (tester) async {
     final platform = FakePlatform(tester);
     final events = <AleaEvent>[];
@@ -238,15 +335,25 @@ void main() {
     expect(tester.takeException(), isStateError);
   });
 
+  testWidgets('the longest length is valid', variant: platforms, (tester) async {
+    final platform = FakePlatform(tester);
+    await tester.pumpWidget(keyboard(length: (min: 1, max: 65536)));
+    await tester.pumpAndSettle();
+    expect((platform.calls.single.arguments as Map)['length'], {'min': 1, 'max': 65536});
+  });
+
   testWidgets('invalid values are errors', (tester) async {
     for (final widget in [
       keyboard(length: (min: 0, max: 4)),
       keyboard(length: (min: 5, max: 4)),
+      keyboard(length: (min: 1, max: 65537)),
       keyboard(config: const AleaConfig(theme: AleaTheme(labelSize: 0))),
       keyboard(
         config: const AleaConfig(theme: AleaTheme(keyHeight: double.nan)),
       ),
       keyboard(config: const AleaConfig(theme: AleaTheme(keySpacing: -1))),
+      keyboard(config: const AleaConfig(theme: AleaTheme(keySpacing: 1000.5))),
+      keyboard(config: const AleaConfig(theme: AleaTheme(labelSize: 1e39))),
       keyboard(
         config: const AleaConfig(theme: AleaTheme(cornerRadius: double.infinity)),
       ),

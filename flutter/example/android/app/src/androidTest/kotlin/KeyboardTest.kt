@@ -3,7 +3,12 @@ package io.github.omerinero.aleakeys.flutter.example
 import android.content.Intent
 import android.content.pm.ActivityInfo
 import android.graphics.Rect
+import android.os.Build
+import android.view.View
+import android.view.ViewGroup
+import android.view.ViewTreeObserver
 import android.view.WindowInsets
+import android.view.WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_SHORT_EDGES
 import android.view.WindowManager.LayoutParams.FLAG_SECURE
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
@@ -16,6 +21,7 @@ import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotEquals
 import org.junit.Assert.assertTrue
+import org.junit.Assume.assumeTrue
 import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -97,6 +103,58 @@ class KeyboardTest {
         find("Correct PIN")
     }
 
+    /** Needs the navigation bar with three buttons, or a display cutout, which are at a side in landscape. */
+    @Test
+    fun keysAreNotUnderTheBarsAtTheSides() {
+        if (Build.VERSION.SDK_INT >= 28) {
+            instrumentation.runOnMainSync {
+                activity.window.attributes = activity.window.attributes.apply {
+                    layoutInDisplayCutoutMode = LAYOUT_IN_DISPLAY_CUTOUT_MODE_SHORT_EDGES
+                }
+            }
+        }
+        open("Password")
+        rotate(ActivityInfo.SCREEN_ORIENTATION_LANDSCAPE)
+        checkKeyboardIsAtTheBottom()
+        val area = safeArea()
+        assumeTrue(area.left > 0 || area.right > 0)
+        val width = activity.window.decorView.width
+        val keys = ('a'..'z').map { find("$it").visibleBounds } + find("Delete").visibleBounds
+        // The margin of the keys is 3, twice.
+        val margin = (6 * activity.resources.displayMetrics.density).roundToInt()
+        assertEquals(area.left + margin, keys.minOf { it.left }, 2)
+        assertEquals(width - area.right - margin, keys.maxOf { it.right }, 2)
+        type("az")
+        tap("Confirm")
+        find("Received 2 bytes")
+    }
+
+    /** The screens slide in sideways, and the keys must have their final place from the start. */
+    @Test
+    fun keysDoNotChangeWhileTheScreenSlides() {
+        rotate(ActivityInfo.SCREEN_ORIENTATION_LANDSCAPE)
+        val places = mutableSetOf<Pair<Int, Int>>()
+        val root = activity.window.decorView as ViewGroup
+        val listener = ViewTreeObserver.OnPreDrawListener {
+            root.keyboard()?.takeIf { it.width > 0 }?.let { places += it.left to it.width }
+            true
+        }
+        instrumentation.runOnMainSync { root.viewTreeObserver.addOnPreDrawListener(listener) }
+        open("Password")
+        device.pressBack()
+        assertTrue(device.wait(Until.gone(By.desc("Delete")), TIMEOUT))
+        instrumentation.runOnMainSync { root.viewTreeObserver.removeOnPreDrawListener(listener) }
+        // The transition of older Android versions scales the screen a little. The insets are much wider.
+        assertEquals("$places", 1, places.map { it.first }.toSet().size)
+        assertTrue("$places", places.maxOf { it.second } - places.minOf { it.second } <= root.width * 0.02f)
+    }
+
+    /** The view with the keys, inside the one of the plugin. */
+    private fun ViewGroup.keyboard(): View? {
+        if (javaClass.simpleName == "KeyboardHostView") return getChildAt(0)
+        return (0 until childCount).firstNotNullOfOrNull { (getChildAt(it) as? ViewGroup)?.keyboard() }
+    }
+
     @Test
     fun leavingWhileTypingWipesTheInput() {
         repeat(3) {
@@ -175,14 +233,31 @@ class KeyboardTest {
     private fun checkKeyboardIsAtTheBottom() {
         val density = activity.resources.displayMetrics.density
         val root = activity.window.decorView
-        val inset = root.rootWindowInsets
-            .getInsets(WindowInsets.Type.navigationBars() or WindowInsets.Type.displayCutout()).bottom
         // The margin of the keys is 3, twice.
         val margin = 6 * density
-        val expected = (root.height - inset - margin).roundToInt()
+        val expected = (root.height - safeArea().bottom - margin).roundToInt()
         assertTrue(waitUntil { find("Confirm").visibleBounds.bottom in expected - 2..expected + 2 })
-        (0..9).forEach { assertEquals(52 * density, find("$it").visibleBounds.height().toFloat(), 2f) }
+        assertEquals(52 * density, find("Delete").visibleBounds.height().toFloat(), 2f)
     }
+
+    @Suppress("DEPRECATION")
+    private fun safeArea(): Rect {
+        val insets = activity.window.decorView.rootWindowInsets
+        if (Build.VERSION.SDK_INT >= 30) {
+            val area = insets.getInsets(WindowInsets.Type.navigationBars() or WindowInsets.Type.displayCutout())
+            return Rect(area.left, area.top, area.right, area.bottom)
+        }
+        val cutout = if (Build.VERSION.SDK_INT >= 28) insets.displayCutout else null
+        return Rect(
+            maxOf(insets.stableInsetLeft, cutout?.safeInsetLeft ?: 0),
+            0,
+            maxOf(insets.stableInsetRight, cutout?.safeInsetRight ?: 0),
+            maxOf(insets.stableInsetBottom, cutout?.safeInsetBottom ?: 0),
+        )
+    }
+
+    private fun assertEquals(expected: Int, actual: Int, tolerance: Int) =
+        assertEquals(expected.toFloat(), actual.toFloat(), tolerance.toFloat())
 
     private fun isWindowSecure() = activity.window.attributes.flags and FLAG_SECURE != 0
 

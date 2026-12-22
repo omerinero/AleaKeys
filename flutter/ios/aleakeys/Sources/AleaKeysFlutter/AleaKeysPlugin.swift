@@ -46,6 +46,9 @@ private final class KeyboardPlatformView: NSObject, FlutterPlatformView {
                     let message = (error as? InvalidArgument)?.message
                     result(FlutterError(code: "invalid_argument", message: message, details: nil))
                 }
+            case "setRightToLeft":
+                host.traitOverrides.layoutDirection = call.arguments as? Bool == true ? .rightToLeft : .leftToRight
+                result(nil)
             case "reshuffle":
                 host.reshuffle()
                 result(nil)

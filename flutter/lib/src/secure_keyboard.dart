@@ -39,8 +39,8 @@ class AleaSecureKeyboard extends StatefulWidget {
   /// The configuration of the keyboard.
   final AleaConfig config;
 
-  /// Accepted input length. Confirming a shorter input does nothing. `null` uses the default of the
-  /// profile.
+  /// Accepted input length, up to 65536. Confirming a shorter input does nothing. `null` uses the default
+  /// of the profile.
   final ({int min, int max})? length;
 
   /// Reshuffles the keys on request.
@@ -65,7 +65,12 @@ class _AleaSecureKeyboardState extends State<AleaSecureKeyboard> {
 
   late Map<String, Object> _arguments;
   MethodChannel? _channel;
+  AndroidViewController? _androidView;
+  TextDirection? _currentDirection;
+  // Whether the native view of `_channel` exists.
+  bool _isCreated = false;
   bool _isVisible = true;
+  int _length = 0;
   // The native side sends the real height. Platform views without size are not created.
   double _height = 1;
 
@@ -82,6 +87,18 @@ class _AleaSecureKeyboardState extends State<AleaSecureKeyboard> {
     // Disabled when another route or tab covers this one. The native view would stay in the window, with
     // its input, so it is removed.
     _isVisible = TickerMode.valuesOf(context).enabled;
+    // The channel stays until the next view is created, because the native side still sends that it wiped the
+    // input. The next view starts with the current values.
+    if (!_isVisible) {
+      _isCreated = false;
+      _androidView = null;
+    }
+    // Neither `PlatformViewLink` nor `UiKitView` tells the native view that the direction changed.
+    final direction = _direction(context);
+    if (direction == _currentDirection) return;
+    _currentDirection = direction;
+    _androidView?.setLayoutDirection(direction);
+    _sendDirection();
   }
 
   @override
@@ -102,8 +119,11 @@ class _AleaSecureKeyboardState extends State<AleaSecureKeyboard> {
     _release(widget.controller);
     _channel?.setMethodCallHandler(null);
     _channel = null;
+    _androidView = null;
     super.dispose();
   }
+
+  TextDirection _direction(BuildContext context) => Directionality.maybeOf(context) ?? TextDirection.ltr;
 
   /// Another keyboard may have taken the controller already.
   void _release(AleaKeyboardController? controller) {
@@ -113,22 +133,32 @@ class _AleaSecureKeyboardState extends State<AleaSecureKeyboard> {
   void _reshuffle() => _invoke('reshuffle');
 
   void _onCreated(int id) {
-    if (!mounted) return;
+    if (!mounted || !_isVisible) return;
     _channel?.setMethodCallHandler(null);
     _channel = MethodChannel('${_viewType}_$id')..setMethodCallHandler(_onCall);
+    _isCreated = true;
+    // The previous view may not have sent yet that it wiped its input, and is no longer heard.
+    if (_length > 0) _onCall(const MethodCall('inputChanged', 0));
+    _sendDirection();
     // The native keyboard starts here, when its messages can already be received.
     _invoke('start', _arguments);
+  }
+
+  /// On iOS, Flutter does not send the direction itself.
+  void _sendDirection() {
+    if (defaultTargetPlatform != TargetPlatform.iOS) return;
+    _invoke('setRightToLeft', _currentDirection == TextDirection.rtl);
   }
 
   /// Errors of the native side are not caught, so that they reach the error handler of the app.
   Future<void> _invoke(String method, [Object? arguments]) async {
     final channel = _channel;
-    if (channel == null || !_isVisible) return;
+    if (channel == null || !_isCreated) return;
     try {
       await channel.invokeMethod<void>(method, arguments);
     } on MissingPluginException {
       // Expected only if the native view was removed in the meantime.
-      if (mounted && _isVisible && channel == _channel) rethrow;
+      if (mounted && _isCreated && channel == _channel) rethrow;
     }
   }
 
@@ -140,7 +170,8 @@ class _AleaSecureKeyboardState extends State<AleaSecureKeyboard> {
         case 'submit':
           widget.onSubmit(call.arguments as Uint8List);
         case 'inputChanged':
-          widget.onEvent?.call(AleaInputChanged(call.arguments as int));
+          _length = call.arguments as int;
+          widget.onEvent?.call(AleaInputChanged(_length));
         case 'reshuffled':
           widget.onEvent?.call(const AleaReshuffled());
         case 'confirmed':
@@ -160,7 +191,7 @@ class _AleaSecureKeyboardState extends State<AleaSecureKeyboard> {
   }
 
   Widget _buildView(BuildContext context) {
-    final direction = Directionality.maybeOf(context) ?? TextDirection.ltr;
+    final direction = _currentDirection!;
     switch (defaultTargetPlatform) {
       case TargetPlatform.iOS:
         return UiKitView(
@@ -180,7 +211,7 @@ class _AleaSecureKeyboardState extends State<AleaSecureKeyboard> {
             gestureRecognizers: _gestureRecognizers,
             hitTestBehavior: PlatformViewHitTestBehavior.opaque,
           ),
-          onCreatePlatformView: (params) =>
+          onCreatePlatformView: (params) => _androidView =
               PlatformViewsService.initSurfaceAndroidView(
                   id: params.id,
                   viewType: _viewType,

@@ -27,8 +27,8 @@ internal class KeyboardArguments(arguments: Any?) {
         length = values.map("length")?.let { length ->
             val min = length.value<Int>("min")
             val max = length.value<Int>("max")
-            if (min == null || max == null || min < 1 || max < min) {
-                throw InvalidArgument("length must satisfy 1 <= min <= max")
+            if (min == null || max == null || min < 1 || max < min || max > MAXIMUM_LENGTH) {
+                throw InvalidArgument("length must satisfy 1 <= min <= max <= $MAXIMUM_LENGTH")
             }
             min..max
         }
@@ -70,6 +70,12 @@ internal class KeyboardArguments(arguments: Any?) {
     )
 }
 
+/** The native buffer reserves the memory for the longest input at once. */
+private const val MAXIMUM_LENGTH = 65_536
+
+/** Larger than any screen. */
+private const val MAXIMUM_SIZE = 1_000.0
+
 // Written out because the names of the constants may be changed when the app is minified.
 private val profiles =
     mapOf("pin" to AleaProfile.Pin, "password" to AleaProfile.Password, "message" to AleaProfile.Message)
@@ -103,9 +109,9 @@ private class Values(values: Any?, name: String) {
     }
 
     fun size(name: String, canBeZero: Boolean = false): Float? {
-        val value = value<Double>(name)?.toFloat() ?: return null
-        if (value.isFinite() && (value > 0 || canBeZero && value == 0f)) return value
-        throw InvalidArgument("$name must be ${if (canBeZero) "0 or more" else "greater than 0"}")
+        val value = value<Double>(name) ?: return null
+        if (value <= MAXIMUM_SIZE && (value > 0 || canBeZero && value == 0.0)) return value.toFloat()
+        throw InvalidArgument("$name must be ${if (canBeZero) "0 or more" else "greater than 0"}, up to $MAXIMUM_SIZE")
     }
 
     /** Colors are ARGB integers. The channel sends the opaque ones as `Long`. */

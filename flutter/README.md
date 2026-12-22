@@ -6,7 +6,7 @@ reveal your PIN or password. This package shows the native keyboards of
 
 ## Requirements
 
-- Flutter 3.41 or later.
+- Flutter 3.44 or later.
 - iOS 17 or later, Xcode 27.2 or later, and Swift Package Manager, which Flutter enables by default. There is no
   CocoaPods version.
 - Android 8.0 (API 26) or later: set `minSdk = 26` in `android/app/build.gradle.kts`.
@@ -57,12 +57,16 @@ The [example](example) shows a PIN, a password and a message.
 | `AleaKeyboardController().reshuffle()` | The keys move. |
 | `AleaPinIndicator(length: 3, capacity: 6)` | Six dots, three of them filled. `isError` shows them in red and shakes them. |
 
-Values that are not valid throw an error. The keyboard starts over with an empty input when its `config` or `length`
-change, and when another screen covers it. After a wrong PIN, the event with length 0 arrives after `onSubmit`: clear
-`isError` when the length is greater than 0.
+Values that are not valid throw an error.
+
+The keyboard starts over with an empty input when its `config` or `length` change, and when another screen covers it.
+Removing the widget also wipes the input, but sends no event: set the length that you show to 0. After a wrong PIN,
+the event with length 0 arrives after `onSubmit`: clear `isError` when the length is greater than 0.
 
 ## Limits
 
+- Android: in right-to-left languages, the fixed keys change sides only if the manifest of your app has
+  `android:supportsRtl="true"` in `<application>`. The template of Flutter does not have it.
 - **Dart memory cannot be reliably wiped.** The native buffer is erased as soon as its bytes were sent to Dart. Fill the
   list with zeros after using it, but copies made by the Flutter engine or the garbage collector may remain.
 - There is only secure entry. The keyboard does not type into a `TextField`, whose content is a string.

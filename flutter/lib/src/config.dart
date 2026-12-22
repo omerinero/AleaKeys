@@ -173,7 +173,7 @@ enum AleaNumerals {
   latin,
 }
 
-/// Visual style. Sizes are in logical pixels.
+/// Visual style. Sizes are in logical pixels, up to 1000.
 @immutable
 class AleaTheme {
   /// Every argument is optional.

@@ -11,13 +11,16 @@ struct KeyboardArguments {
     let config: AleaConfig
     let length: ClosedRange<Int>?
 
+    /// The native buffer reserves the memory for the longest input at once.
+    private static let maximumLength = 65_536
+
     init(_ arguments: Any?) throws {
         let values = try Values(arguments, name: "arguments")
         config = try Self.config(values.map("config"))
         length = try values.map("length").map { length in
             guard let min: Int = try length.value("min"), let max: Int = try length.value("max"),
-                  min > 0, max >= min
-            else { throw InvalidArgument(message: "length must satisfy 1 <= min <= max") }
+                  min > 0, max >= min, max <= Self.maximumLength
+            else { throw InvalidArgument(message: "length must satisfy 1 <= min <= max <= \(Self.maximumLength)") }
             return min...max
         }
     }
@@ -70,6 +73,9 @@ struct KeyboardArguments {
 
 /// Reads the values of a map. `nil` means that the value was not given.
 private struct Values {
+    /// Larger than any screen.
+    private static let maximumSize = 1_000.0
+
     private let values: [String: Any]
 
     init(_ values: Any?, name: String) throws {
@@ -95,8 +101,8 @@ private struct Values {
 
     func size(_ name: String, canBeZero: Bool = false) throws -> CGFloat? {
         guard let value: Double = try value(name) else { return nil }
-        guard value.isFinite, value > 0 || canBeZero && value == 0 else {
-            throw InvalidArgument(message: "\(name) must be \(canBeZero ? "0 or more" : "greater than 0")")
+        guard value <= Self.maximumSize, value > 0 || canBeZero && value == 0 else {
+            throw InvalidArgument(message: "\(name) must be \(canBeZero ? "0 or more" : "greater than 0"), up to \(Self.maximumSize)")
         }
         return value
     }

@@ -1,10 +1,16 @@
 import 'config.dart';
 
+/// The native buffer reserves the memory for the longest input at once.
+const _maximumLength = 65536;
+
+/// Larger than any screen.
+const _maximumSize = 1000;
+
 /// The arguments of the native `start` method. Values that were not given are left out, so that the
 /// native defaults apply. Throws an [ArgumentError] if a value is not valid.
 Map<String, Object> encodeStart(AleaConfig config, ({int min, int max})? length) {
-  if (length != null && (length.min < 1 || length.max < length.min)) {
-    throw ArgumentError.value(length, 'length', 'Must satisfy 1 <= min <= max');
+  if (length != null && (length.min < 1 || length.max < length.min || length.max > _maximumLength)) {
+    throw ArgumentError.value(length, 'length', 'Must satisfy 1 <= min <= max <= $_maximumLength');
   }
   return {
     'config': _encodeConfig(config),
@@ -45,6 +51,7 @@ Map<String, Object> _encodeColors(AleaColors colors) => {
 };
 
 double? _size(String name, double? value, {required bool canBeZero}) {
-  if (value == null || value.isFinite && (value > 0 || canBeZero && value == 0)) return value;
-  throw ArgumentError.value(value, name, canBeZero ? 'Must be 0 or more' : 'Must be greater than 0');
+  if (value == null || value <= _maximumSize && (value > 0 || canBeZero && value == 0)) return value;
+  final minimum = canBeZero ? '0 or more' : 'greater than 0';
+  throw ArgumentError.value(value, name, 'Must be $minimum, up to $_maximumSize');
 }
