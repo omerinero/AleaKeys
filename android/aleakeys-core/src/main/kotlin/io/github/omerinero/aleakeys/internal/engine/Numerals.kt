@@ -8,9 +8,10 @@ import java.util.Locale
 /** The digits that the keys show. Only labels use them: the keys always write 0 to 9. */
 @InternalAleaKeysApi
 public class Numerals(numerals: AleaNumerals, locale: Locale) {
-    // The digits of a decimal numbering system are consecutive in Unicode.
+    // Decimal digits are consecutive in Unicode. The zero of other systems, such as the Chinese one, is not a
+    // decimal digit, and other characters follow it.
     private val zero = when (numerals) {
-        AleaNumerals.Automatic -> DecimalFormatSymbols.getInstance(locale).zeroDigit
+        AleaNumerals.Automatic -> DecimalFormatSymbols.getInstance(locale).zeroDigit.takeIf(Char::isDigit) ?: '0'
         AleaNumerals.Latin -> '0'
     }
 

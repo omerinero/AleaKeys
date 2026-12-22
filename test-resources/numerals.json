@@ -9,6 +9,7 @@
     {"locale": "ne-NP", "numerals": "automatic", "digits": "०१२३४५६७८९"},
     {"locale": "hi-IN", "numerals": "automatic", "digits": "0123456789"},
     {"locale": "hi-IN-u-nu-deva", "numerals": "automatic", "digits": "०१२३४५६७८९"},
-    {"locale": "zh-CN", "numerals": "automatic", "digits": "0123456789"}
+    {"locale": "zh-CN", "numerals": "automatic", "digits": "0123456789"},
+    {"locale": "zh-CN-u-nu-hanidec", "numerals": "automatic", "digits": "0123456789"}
   ]
 }

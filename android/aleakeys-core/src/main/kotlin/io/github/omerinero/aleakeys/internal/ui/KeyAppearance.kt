@@ -9,7 +9,10 @@ import io.github.omerinero.aleakeys.internal.model.Key
 import io.github.omerinero.aleakeys.internal.model.KeyRole
 import io.github.omerinero.aleakeys.internal.model.PageId
 
-/** Text drawn on the key. Digits are those of [numerals]. U+FE0E selects the monochrome text style instead of an emoji. */
+/**
+ * Text drawn on the key, with the digits of [numerals]. U+FE0E selects the monochrome text style instead of
+ * an emoji.
+ */
 @InternalAleaKeysApi
 public fun Key.label(shift: ShiftState, numerals: Numerals): String = when (role) {
     KeyRole.Character -> numerals.localize(if (shift == ShiftState.Off) display else shiftedDisplay)
