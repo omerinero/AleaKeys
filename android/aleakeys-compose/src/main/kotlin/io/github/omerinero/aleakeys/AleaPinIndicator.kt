@@ -65,15 +65,17 @@ public fun AleaPinIndicator(
             .semantics { contentDescription = label },
     ) {
         val outline = PinIndicatorAppearance.OUTLINE_WIDTH.dp.toPx()
-        val radius = size.height / 2
+        val radius = PinIndicatorAppearance.DOT_SIZE.dp.toPx() / 2
         val step = (PinIndicatorAppearance.DOT_SIZE + PinIndicatorAppearance.DOT_GAP).dp.toPx()
+        // Centered, in case that the app gives it more space.
+        val firstX = (size.width - step * (capacity - 1)) / 2
         for (index in 0 until capacity) {
             val isFilled = index < filled
             val position = if (layoutDirection == LayoutDirection.Rtl) capacity - 1 - index else index
             drawCircle(
                 color = color,
                 radius = if (isFilled) radius else radius - outline / 2,
-                center = Offset(radius + step * position, radius),
+                center = Offset(firstX + step * position, size.height / 2),
                 style = if (isFilled) Fill else Stroke(outline),
             )
         }

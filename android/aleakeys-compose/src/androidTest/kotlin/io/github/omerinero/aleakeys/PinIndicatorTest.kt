@@ -4,6 +4,7 @@ import android.animation.ValueAnimator
 import android.graphics.Bitmap
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
@@ -66,6 +67,25 @@ class PinIndicatorTest {
         val colors = dots().toSet()
         assertEquals(1, colors.size)
         assertFalse(LABEL in colors)
+    }
+
+    @Test
+    fun theDotsKeepTheirSizeInTheCenterOfALargerSpace() {
+        compose.setContent {
+            AleaPinIndicator(length = 4, capacity = 4, modifier = Modifier.size(200.dp, 60.dp), theme = theme)
+        }
+        val image = compose.onNodeWithContentDescription("of 4", substring = true).captureToImage().asAndroidBitmap()
+        val bitmap = image.copy(Bitmap.Config.ARGB_8888, false)
+        val dp = bitmap.width / 200f
+        fun isDot(x: Float, y: Float) = bitmap.getPixel((x * dp).toInt(), (y * dp).toInt()) == LABEL
+        // The dots measure 14 and are 16 apart, so four of them take 104.
+        for (dot in 0 until 4) {
+            val center = 48f + 7 + 30 * dot
+            assertTrue("dot $dot", isDot(center, 30f) && isDot(center - 5, 30f) && isDot(center, 25f))
+            assertFalse("above dot $dot", isDot(center, 20f))
+            assertFalse("after dot $dot", isDot(center + 15, 30f))
+        }
+        assertFalse(isDot(40f, 30f))
     }
 
     @Test
