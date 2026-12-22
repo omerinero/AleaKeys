@@ -28,6 +28,7 @@ different each time.
 - Profiles: `pin` (digits), `password` and `message` (letters, digits, and symbols).
 - Shuffle policies: `never`, `onShow` (default), `onEachWord`, `onEachKeystroke`. Except with `never`, the
   keys also move after every accepted input.
+- Optional key that lets users shuffle the keys themselves, next to the other keys or as an icon above them.
 - Screen capture protection by default: blocked on Android, labels hidden while recording on iOS.
 - UIKit and SwiftUI on iOS, Views and Compose on Android, with the same API names.
 - No dependencies beyond the platform, and Jetpack Compose for the Compose module.
@@ -43,7 +44,7 @@ different each time.
 **Swift Package Manager**
 
 ```swift
-.package(url: "https://github.com/omerinero/AleaKeys.git", from: "1.2.0")
+.package(url: "https://github.com/omerinero/AleaKeys.git", from: "1.3.0")
 ```
 
 Add the `AleaKeys` product, and `AleaKeysSwiftUI` for SwiftUI.
@@ -73,9 +74,9 @@ android {
 
 dependencies {
     // Views (EditText, ViewGroup):
-    implementation("io.github.omerinero:aleakeys-core:1.2.0")
+    implementation("io.github.omerinero:aleakeys-core:1.3.0")
     // Jetpack Compose. It includes aleakeys-core, so this line alone is enough:
-    implementation("io.github.omerinero:aleakeys-compose:1.2.0")
+    implementation("io.github.omerinero:aleakeys-compose:1.3.0")
 }
 ```
 
@@ -83,7 +84,7 @@ With a version catalog, in `gradle/libs.versions.toml`:
 
 ```toml
 [versions]
-aleakeys = "1.2.0"
+aleakeys = "1.3.0"
 
 [libraries]
 aleakeys-core = { module = "io.github.omerinero:aleakeys-core", version.ref = "aleakeys" }
@@ -145,9 +146,21 @@ AleaSecureKeyboard(state = rememberAleaKeyboardState(AleaConfig(AleaProfile.Pin)
 }
 ```
 
+An icon above the keys that shuffles them:
+
+```swift
+let keyboard = AleaKeyboard(config: AleaConfig(showReshuffleKey: true, reshuffleKeyPosition: .top))
+```
+
+```kotlin
+val keyboard = AleaKeyboard(
+    AleaConfig(showReshuffleKey = true, reshuffleKeyPosition = AleaReshuffleKeyPosition.Top),
+)
+```
+
 The example apps in `ios/Example` and `android/sample` show every mode.
 
-## API at a glance (1.2.0)
+## API at a glance (1.3.0)
 
 The same names on both platforms. `kb` is an `AleaKeyboard`, `pin` an `AleaSecureBuffer`.
 
@@ -189,7 +202,7 @@ The same names on both platforms. `kb` is an `AleaKeyboard`, `pin` an `AleaSecur
 | `message` | Letters, digits, symbols | 1–4096 | Send | No | Yes | Yes |
 
 For every profile, the keys move each time the keyboard opens and after each accepted input (`onShow`), and
-there is no vibration. Holding delete repeats it.
+there is no vibration. Holding delete repeats it. `reshuffleKeyPosition` is `inline` (or `top`).
 
 Screen capture is limited: Android blocks screenshots and recordings of the window while the keyboard is
 visible. iOS hides the key labels while the screen is recorded or mirrored, but cannot block screenshots. The

@@ -62,16 +62,12 @@ struct KeyboardSessionTests {
         #expect(events == [.inputChanged(length: 0)])
     }
 
-    @Test(arguments: [AleaProfile.password, .message])
-    func everyPageHasTheSameHeight(profile: AleaProfile) throws {
-        let config = AleaConfig(profile: profile, shuffleModifierKeys: false)
+    @Test(arguments: [AleaProfile.password, .message], [AleaReshuffleKeyPosition.inline, .top])
+    func everyPageHasTheSameHeight(profile: AleaProfile, position: AleaReshuffleKeyPosition) throws {
+        let config = AleaConfig(profile: profile, shuffleModifierKeys: false, reshuffleKeyPosition: position)
         let metrics = KeyboardMetrics(theme: config.theme)
         let session = makeSession(config)
-        func height() -> Double {
-            session.state.rows
-                .map { metrics.keyHeight(of: $0, in: session.state) + config.theme.keySpacing }
-                .reduce(0, +)
-        }
+        func height() -> Double { metrics.totalHeight(in: session.state) }
         let expected = height()
         for page in ["digits", "symbols", "letters"] {
             try press("page:\(page)", in: session)

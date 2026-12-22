@@ -9,19 +9,26 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.asAndroidBitmap
 import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.SemanticsActions
+import androidx.compose.ui.semantics.SemanticsProperties
+import androidx.compose.ui.semantics.getOrNull
+import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.TouchInjectionScope
 import androidx.compose.ui.test.captureToImage
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onRoot
+import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.unit.LayoutDirection
+import androidx.compose.ui.unit.dp
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 
-/** Holding delete, and how the keys look. */
+/** Holding delete, the top bar and screen readers. */
 class KeypadTest {
     @get:Rule
     val compose = createComposeRule()
@@ -30,6 +37,7 @@ class KeypadTest {
     private val events = mutableListOf<AleaEvent>()
     private val lengths get() = events.filterIsInstance<AleaEvent.InputChanged>().map { it.length }
     private var isShown by mutableStateOf(true)
+    private val topBar = AleaReshuffleKeyPosition.Top
 
     @Test
     fun holdingDeleteRepeatsItAndLiftingDoesNotPressItAgain() {
@@ -99,6 +107,36 @@ class KeypadTest {
         assertEquals(listOf(19, 18, 0), lengths)
     }
 
+    @Test
+    fun theTopBarHasOnlyAnIconAtTheTrailingEdge() {
+        var direction by mutableStateOf(LayoutDirection.Ltr)
+        compose.setContent {
+            CompositionLocalProvider(LocalLayoutDirection provides direction) {
+                Keyboard(AleaConfig(AleaProfile.Password, reshuffleKeyPosition = topBar))
+            }
+        }
+        for (value in LayoutDirection.entries) {
+            direction = value
+            compose.waitForIdle()
+            val icon = compose.onNodeWithContentDescription("Shuffle keys").fetchSemanticsNode()
+            with(icon.layoutInfo.density) {
+                assertEquals(44.dp.toPx(), icon.size.width.toFloat(), 1f)
+                assertEquals(44.dp.toPx(), icon.size.height.toFloat(), 1f)
+                val width = compose.onRoot().fetchSemanticsNode().size.width
+                val center = icon.boundsInRoot.center.x
+                val edge = if (value == LayoutDirection.Ltr) width - center else center
+                assertTrue("$edge", edge < 30.dp.toPx())
+            }
+            assertTrue(listOf("a", "p", "Delete", "Confirm").all { centerOf(it).y > icon.boundsInRoot.bottom })
+        }
+        tap("a")
+        events.clear()
+        tap("Shuffle keys")
+        assertEquals(listOf<AleaEvent>(AleaEvent.Reshuffled), events)
+        tap("Confirm")
+        assertEquals(listOf("a"), submitted)
+    }
+
     /** Parentheses and brackets are mirrored in right-to-left text, but the key writes the same. */
     @Test
     fun symbolsLookTheSameFromRightToLeft() {
@@ -118,6 +156,30 @@ class KeypadTest {
         compose.waitForIdle()
         labels.zip(expected).forEach { (label, image) -> assertTrue(label, image.sameAs(image(label))) }
         assertTrue(!expected[0].sameAs(expected[1]))
+    }
+
+    @Test
+    fun screenReadersFindAndPressEveryKindOfKey() {
+        compose.setContent {
+            Keyboard(AleaConfig(AleaProfile.Message, reshuffleKeyPosition = topBar))
+        }
+        val buttons = compose.onAllNodes(SemanticsMatcher.expectValue(SemanticsProperties.Role, Role.Button))
+            .fetchSemanticsNodes()
+        // 26 letters and shift, new line, two pages, reshuffle, space, delete and send.
+        assertEquals(34, buttons.size)
+        val labels = buttons.map { it.config.getOrNull(SemanticsProperties.ContentDescription)?.single() }
+        assertTrue(labels.none { it.isNullOrBlank() })
+        assertEquals(34, labels.toSet().size)
+        assertTrue(buttons.all { it.config.contains(SemanticsActions.OnClick) })
+
+        listOf(
+            "Shift", "Shift on", "Caps lock on", "a", "Space", "New line", "Delete", "Digits", "1", "Symbols", "$",
+            "Letters", "Shuffle keys", "Send",
+        ).forEach { label ->
+            compose.onNodeWithContentDescription(label).performSemanticsAction(SemanticsActions.OnClick)
+            compose.waitForIdle()
+        }
+        assertEquals(listOf("a 1$"), submitted)
     }
 
     @Composable

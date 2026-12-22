@@ -11,6 +11,7 @@ import android.view.MotionEvent.ACTION_POINTER_INDEX_SHIFT
 import android.view.MotionEvent.ACTION_UP
 import android.view.View
 import android.view.ViewGroup
+import android.view.accessibility.AccessibilityNodeInfo
 import android.widget.FrameLayout
 import androidx.test.platform.app.InstrumentationRegistry
 import org.junit.After
@@ -91,6 +92,12 @@ abstract class KeyboardViewTest(config: AleaConfig, private val length: IntRange
     }
 
     protected fun keyView(label: String): View = container.descendants().single { it.contentDescription == label }
+
+    protected fun keyNodes(): List<AccessibilityNodeInfo> {
+        val nodes = mutableListOf<AccessibilityNodeInfo>()
+        onMain { container.descendants().filter { it.isClickable }.mapTo(nodes) { it.createAccessibilityNodeInfo() } }
+        return nodes
+    }
 
     private fun View.descendants(): List<View> =
         listOf(this) + ((this as? ViewGroup)?.let { group ->

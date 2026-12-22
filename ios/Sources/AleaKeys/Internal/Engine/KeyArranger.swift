@@ -6,16 +6,27 @@ struct KeyArranger {
         self.config = config
     }
 
+    /// Whether the reshuffle key is in a bar above the others.
+    var hasTopBar: Bool {
+        config.reshuffleKeyPosition == .top && showsReshuffleKey
+    }
+
     /// The visible keys of `page` in their unshuffled positions.
     func arrange(_ page: Page) -> [KeyRow] {
-        let visibleRows = page.rows.map { $0.filter(isVisible) }
+        var visibleRows = page.rows.map { $0.filter(isVisible) }
+        var topBar: [KeyRow] = []
+        if hasTopBar {
+            topBar = [KeyRow(keys: visibleRows.joined().filter { $0.role == .reshuffle }, hasFixedKeys: true)]
+            visibleRows = visibleRows.map { row in row.filter { $0.role != .reshuffle } }
+        }
         let floating = visibleRows.joined().filter(isFloating)
         let remainingRows = visibleRows
             .map { row in row.filter { !isFloating($0) } }
             .filter { !$0.isEmpty }
         let characterRows = remainingRows.filter { $0.allSatisfy(isShuffled) }
         let fixedRows = remainingRows.filter { !$0.allSatisfy(isShuffled) }
-        return addFloatingKeys(floating, to: characterRows, columns: page.columns)
+        return topBar
+            + addFloatingKeys(floating, to: characterRows, columns: page.columns)
             .map { KeyRow(keys: $0, hasFixedKeys: false) }
             + fixedRows.map { KeyRow(keys: $0, hasFixedKeys: true) }
     }
@@ -48,11 +59,15 @@ struct KeyArranger {
         return sizes.map { size in (0..<size).map { _ in next.next()! } }
     }
 
+    private var showsReshuffleKey: Bool {
+        config.showReshuffleKey && config.shuffle != .never
+    }
+
     private func isVisible(_ key: Key) -> Bool {
         switch key.role {
         case .space: config.showSpaceKey
         case .newline: config.showNewlineKey
-        case .reshuffle: config.showReshuffleKey && config.shuffle != .never
+        case .reshuffle: showsReshuffleKey
         case .confirm: config.actionKey == .confirm
         case .send: config.actionKey == .send
         case .character, .shift, .pageSwitch, .delete: true

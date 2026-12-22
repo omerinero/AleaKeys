@@ -6,6 +6,8 @@ struct KeyboardState: Equatable {
     var rows: [KeyRow]
     /// Number of rows of the tallest page.
     let maximumRowCount: Int
+    /// Whether the first row is the bar above the keys, with the reshuffle key only.
+    let hasTopBar: Bool
 
     /// Number of keys in the longest row of characters.
     var columns: Int {

@@ -22,7 +22,8 @@ struct KeyboardStateMachine {
             page: firstPage,
             shift: .off,
             rows: [],
-            maximumRowCount: pages.values.map(\.count).max() ?? 0
+            maximumRowCount: pages.values.map(\.count).max() ?? 0,
+            hasTopBar: arranger.hasTopBar
         )
         state.rows = placeKeys(of: firstPage)
     }

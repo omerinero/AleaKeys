@@ -9,7 +9,9 @@ struct ContentView: View {
     @State private var pinKeyboard = AleaKeyboard(config: AleaConfig(profile: .pin, shuffle: shuffle))
     @State private var passwordKeyboard = AleaKeyboard(config: AleaConfig(profile: .password, shuffle: shuffle))
     @State private var messageKeyboard = AleaKeyboard(config: AleaConfig(profile: .message, shuffle: shuffle))
-    @State private var padKeyboard = AleaKeyboard(config: AleaConfig(profile: .pin, shuffle: shuffle))
+    @State private var padKeyboard = AleaKeyboard(
+        config: AleaConfig(profile: .pin, shuffle: shuffle, showReshuffleKey: true, reshuffleKeyPosition: .top)
+    )
     @State private var pin = ""
     @State private var password = ""
     @State private var message = ""

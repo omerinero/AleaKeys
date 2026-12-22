@@ -10,7 +10,8 @@
     "showReshuffleKey": {"pin": false, "password": true, "message": true},
     "actionKey": {"pin": "confirm", "password": "confirm", "message": "send"},
     "haptics": "none",
-    "blockScreenCapture": true
+    "blockScreenCapture": true,
+    "reshuffleKeyPosition": "inline"
   },
   "AleaProfile": {
     "defaultLength": {"pin": "4...6", "password": "1...128", "message": "1...4096"}

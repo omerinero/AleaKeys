@@ -13,6 +13,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicText
 import androidx.compose.runtime.Composable
@@ -44,7 +45,6 @@ import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.style.TextDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import io.github.omerinero.aleakeys.AleaColors
 import io.github.omerinero.aleakeys.AleaEvent
 import io.github.omerinero.aleakeys.AleaHaptics
 import io.github.omerinero.aleakeys.AleaKeyboardState
@@ -52,7 +52,6 @@ import io.github.omerinero.aleakeys.AleaShuffle
 import io.github.omerinero.aleakeys.AleaTheme
 import io.github.omerinero.aleakeys.internal.attach.KeyboardSession
 import io.github.omerinero.aleakeys.internal.engine.DeleteRepeat
-import io.github.omerinero.aleakeys.internal.engine.ShiftState
 import io.github.omerinero.aleakeys.internal.engine.TouchGuard
 import io.github.omerinero.aleakeys.internal.model.Key
 
@@ -111,21 +110,38 @@ internal fun Keypad(
             .padding(horizontal = gap, vertical = theme.keySpacing.dp),
         verticalArrangement = Arrangement.spacedBy(theme.keySpacing.dp),
     ) {
-        keyboard.rows.forEach { row ->
+        keyboard.rows.forEachIndexed { index, row ->
+            val isTopBar = keyboard.hasTopBar && index == 0
             // Only the fixed keys follow the layout direction.
-            val arrangement = if (row.hasFixedKeys) Arrangement.Start else Arrangement.Absolute.Left
+            val arrangement = when {
+                isTopBar -> Arrangement.End
+                row.hasFixedKeys -> Arrangement.Start
+                else -> Arrangement.Absolute.Left
+            }
             // Empty space on each side, relative to the width of a key.
             val margin = if (row.hasFixedKeys) 0f else (keyboard.columns - row.keys.size) / 2f
             // The gaps are part of the keys, so that a wide key also takes those between the keys that
             // it replaces.
             val cell = Modifier.height(metrics.keyHeight(row, keyboard).dp)
-            Row(horizontalArrangement = arrangement) {
+            Row(Modifier.fillMaxWidth(), horizontalArrangement = arrangement) {
                 if (margin > 0) Spacer(Modifier.weight(margin))
                 row.keys.forEach { key ->
+                    val sized =
+                        if (isTopBar) cell.width((metrics.topBarHeight + theme.keySpacing).dp)
+                        else cell.weight(row.width(key).toFloat())
                     KeyCell(
+                        key = key,
+                        label = key.label(keyboard.shift),
+                        accessibilityLabel = key.accessibilityLabel(LocalResources.current, keyboard.shift),
+                        theme = theme,
+                        labelColor = Color(colors.label),
+                        // The key of the top bar is only an icon.
+                        backgroundColor = if (isTopBar) Color.Transparent else Color(colors.key),
+                        touchGuard = touchGuard,
+                        onPress = onPress,
                         // Repetitions do not vibrate.
-                        key, keyboard.shift, theme, colors, touchGuard, onPress, onRepeat = session::press,
-                        cell.weight(row.width(key).toFloat()).padding(horizontal = gap),
+                        onRepeat = session::press,
+                        modifier = sized.padding(horizontal = gap),
                     )
                 }
                 if (margin > 0) Spacer(Modifier.weight(margin))
@@ -137,9 +153,11 @@ internal fun Keypad(
 @Composable
 private fun KeyCell(
     key: Key,
-    shift: ShiftState,
+    label: String,
+    accessibilityLabel: String,
     theme: AleaTheme,
-    colors: AleaColors,
+    labelColor: Color,
+    backgroundColor: Color,
     touchGuard: TouchGuard,
     onPress: (Key) -> Unit,
     onRepeat: (Key) -> Unit,
@@ -148,11 +166,10 @@ private fun KeyCell(
     val currentKey by rememberUpdatedState(key)
     val currentOnPress by rememberUpdatedState(onPress)
     val currentOnRepeat by rememberUpdatedState(onRepeat)
-    val accessibilityLabel = key.accessibilityLabel(LocalResources.current, shift)
     Box(
         contentAlignment = Alignment.Center,
         modifier = modifier
-            .background(Color(colors.key), RoundedCornerShape(theme.cornerRadius.dp))
+            .background(backgroundColor, RoundedCornerShape(theme.cornerRadius.dp))
             .pointerInput(touchGuard) {
                 detectPresses(touchGuard, { currentKey }, { currentOnPress(it) }, { currentOnRepeat(it) })
             }
@@ -166,11 +183,11 @@ private fun KeyCell(
             },
     ) {
         BasicText(
-            text = key.label(shift),
+            text = label,
             maxLines = 1,
             softWrap = false,
             style = TextStyle(
-                color = Color(colors.label),
+                color = labelColor,
                 fontSize = (theme.labelSize * key.labelScale).sp,
                 fontFamily = theme.typeface?.let { FontFamily(it) },
                 // In a right-to-left text, a parenthesis would look like the opposite one.

@@ -20,7 +20,7 @@ struct ConformanceTests {
         }
     }
 
-    @Test(arguments: ["policies", "pages", "shift", "modifiers-space", "delete", "accepted-input"])
+    @Test(arguments: ["policies", "pages", "shift", "modifiers-space", "delete", "accepted-input", "top-bar"])
     func stateMachine(file: String) throws {
         for vector: MachineCase in try readCases(file) {
             let source = ReplaySource(vector.randomBytes)
@@ -230,6 +230,7 @@ private struct SecureBufferFile: Decodable {
 private struct ConfigVector: Decodable {
     let profile, layout, shuffle, actionKey: String
     let shuffleModifierKeys, showSpaceKey, shuffleSpace, showNewlineKey, showReshuffleKey: Bool
+    let reshuffleKeyPosition: String?
 
     var config: AleaConfig {
         get throws {
@@ -242,7 +243,10 @@ private struct ConfigVector: Decodable {
                 shuffleSpace: shuffleSpace,
                 showNewlineKey: showNewlineKey,
                 showReshuffleKey: showReshuffleKey,
-                actionKey: try find(actionKey, in: [AleaActionKey.confirm, .send])
+                actionKey: try find(actionKey, in: [AleaActionKey.confirm, .send]),
+                reshuffleKeyPosition: try find(
+                    reshuffleKeyPosition ?? "inline", in: [AleaReshuffleKeyPosition.inline, .top]
+                )
             )
         }
     }
@@ -258,6 +262,7 @@ private struct StateVector: Decodable, Equatable {
     let rows: [[String]]
     let fixedRows: [Int]
     let maximumRowCount: Int
+    let hasTopBar: Bool?
 
     init(_ state: KeyboardState) {
         page = state.page.rawValue
@@ -265,6 +270,8 @@ private struct StateVector: Decodable, Equatable {
         rows = state.rows.map { $0.keys.map(\.id) }
         fixedRows = state.rows.indices.filter { state.rows[$0].hasFixedKeys }
         maximumRowCount = state.maximumRowCount
+        // The vectors leave it out when it is false.
+        hasTopBar = state.hasTopBar ? true : nil
     }
 }
 

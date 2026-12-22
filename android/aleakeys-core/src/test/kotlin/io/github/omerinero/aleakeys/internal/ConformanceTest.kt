@@ -57,6 +57,9 @@ class ConformanceTest {
     fun acceptedInput() = runStateMachine("accepted-input")
 
     @Test
+    fun topBar() = runStateMachine("top-bar")
+
+    @Test
     fun secureBuffers() = forEachCase("secure-buffer", "buffers") { case ->
         val buffer = AleaSecureBuffer(case.getInt("capacity"))
         for (step in case.getJSONArray("steps").objects()) {
@@ -142,6 +145,7 @@ class ConformanceTest {
             state.rows.indices.filter { state.rows[it].hasFixedKeys },
         )
         assertEquals(expected.getInt("maximumRowCount"), state.maximumRowCount)
+        assertEquals(expected.optBoolean("hasTopBar"), state.hasTopBar)
     }
 
     private fun forEachCase(file: String, list: String = "cases", run: (JSONObject) -> Unit) {
@@ -166,6 +170,7 @@ class ConformanceTest {
         showNewlineKey = json.getBoolean("showNewlineKey"),
         showReshuffleKey = json.getBoolean("showReshuffleKey"),
         actionKey = enumOf(json.getString("actionKey")),
+        reshuffleKeyPosition = enumOf(json.optString("reshuffleKeyPosition", "inline")),
     )
 
     private fun parseEvent(json: JSONObject, state: KeyboardState): KeyboardEvent =

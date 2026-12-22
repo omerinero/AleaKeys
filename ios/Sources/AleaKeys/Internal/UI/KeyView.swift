@@ -17,7 +17,6 @@ final class KeyView: UIControl {
         self.touchGuard = touchGuard
         self.onPress = onPress
         super.init(frame: .zero)
-        backgroundColor = theme.color(\.key)
         layer.cornerRadius = theme.cornerRadius
         // Also keeps the fingers on this key from pressing anything else in the window.
         isExclusiveTouch = true
@@ -26,7 +25,6 @@ final class KeyView: UIControl {
 
         label.textColor = theme.color(\.label)
         icon.tintColor = theme.color(\.label)
-        icon.preferredSymbolConfiguration = UIImage.SymbolConfiguration(font: theme.font)
         for view in [label, icon] {
             view.translatesAutoresizingMaskIntoConstraints = false
             addSubview(view)
@@ -45,11 +43,15 @@ final class KeyView: UIControl {
         fatalError("init(coder:) is not supported")
     }
 
-    func show(_ key: Key, shift: ShiftState, isContentHidden: Bool) {
+    func show(_ key: Key, shift: ShiftState, isInTopBar: Bool, isContentHidden: Bool) {
         self.key = key
+        backgroundColor = isInTopBar ? nil : theme.color(\.key)
         label.text = key.label(shift: shift)
         label.font = theme.font.withSize(theme.font.pointSize * key.labelScale)
         label.isHidden = isContentHidden
+        icon.preferredSymbolConfiguration = UIImage.SymbolConfiguration(
+            font: theme.font.withSize(theme.font.pointSize * (isInTopBar ? 0.75 : 1))
+        )
         icon.image = key.symbolName(shift: shift).flatMap { UIImage(systemName: $0) }
         icon.isHidden = isContentHidden && key.canMove
         accessibilityLabel = key.accessibilityLabel(shift: shift)

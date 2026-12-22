@@ -22,6 +22,7 @@ package io.github.omerinero.aleakeys
  * @property haptics Vibration on key presses. Default: [AleaHaptics.None].
  * @property blockScreenCapture Sets `FLAG_SECURE` on the window while the keyboard is visible.
  * @property theme Colors, typeface, and sizes.
+ * @property reshuffleKeyPosition Where the reshuffle key is. [showReshuffleKey] decides whether there is one.
  */
 public data class AleaConfig(
     val profile: AleaProfile = AleaProfile.Pin,
@@ -36,6 +37,7 @@ public data class AleaConfig(
     val haptics: AleaHaptics = AleaHaptics.None,
     val blockScreenCapture: Boolean = true,
     val theme: AleaTheme = AleaTheme(),
+    val reshuffleKeyPosition: AleaReshuffleKeyPosition = AleaReshuffleKeyPosition.Inline,
 )
 
 /** The set of keys. */
@@ -90,4 +92,13 @@ public enum class AleaHaptics {
 
     /** The same vibration for every key. */
     Uniform,
+}
+
+/** Where the reshuffle key is. */
+public enum class AleaReshuffleKeyPosition {
+    /** Among the fixed keys. */
+    Inline,
+
+    /** An icon in a bar above the keys. */
+    Top,
 }

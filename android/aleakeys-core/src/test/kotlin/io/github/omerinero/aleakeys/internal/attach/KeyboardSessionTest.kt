@@ -4,6 +4,7 @@ import io.github.omerinero.aleakeys.AleaActionKey
 import io.github.omerinero.aleakeys.AleaConfig
 import io.github.omerinero.aleakeys.AleaEvent
 import io.github.omerinero.aleakeys.AleaProfile
+import io.github.omerinero.aleakeys.AleaReshuffleKeyPosition
 import io.github.omerinero.aleakeys.AleaSecureBuffer
 import io.github.omerinero.aleakeys.AleaShuffle
 import io.github.omerinero.aleakeys.internal.model.PageId
@@ -97,9 +98,9 @@ class KeyboardSessionTest {
     }
 
     @Test
-    fun everyPageHasTheSameHeight() {
+    fun everyPageHasTheSameHeight() = AleaReshuffleKeyPosition.entries.forEach { position ->
         for (profile in AleaProfile.entries) {
-            val config = AleaConfig(profile, shuffleModifierKeys = false)
+            val config = AleaConfig(profile, shuffleModifierKeys = false, reshuffleKeyPosition = position)
             val metrics = KeyboardMetrics(config.theme)
             val session = makeSession(config)
             fun height() = session.state.rows.map { metrics.keyHeight(it, session.state) + config.theme.keySpacing }.sum()

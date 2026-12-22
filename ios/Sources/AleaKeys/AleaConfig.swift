@@ -29,6 +29,8 @@ public struct AleaConfig: Sendable {
     public var blockScreenCapture: Bool
     /// Colors, font, and sizes.
     public var theme: AleaTheme
+    /// Where the reshuffle key is, if `showReshuffleKey` shows it. Default: `inline`.
+    public var reshuffleKeyPosition: AleaReshuffleKeyPosition
 
     /// Arguments left as `nil` take the value of `profile`.
     public init(
@@ -43,7 +45,8 @@ public struct AleaConfig: Sendable {
         actionKey: AleaActionKey? = nil,
         haptics: AleaHaptics = .none,
         blockScreenCapture: Bool = true,
-        theme: AleaTheme = AleaTheme()
+        theme: AleaTheme = AleaTheme(),
+        reshuffleKeyPosition: AleaReshuffleKeyPosition = .inline
     ) {
         self.profile = profile
         self.layout = layout ?? (profile == .pin ? .numeric : .alphanumeric)
@@ -57,6 +60,7 @@ public struct AleaConfig: Sendable {
         self.haptics = haptics
         self.blockScreenCapture = blockScreenCapture
         self.theme = theme
+        self.reshuffleKeyPosition = reshuffleKeyPosition
     }
 }
 
@@ -100,4 +104,12 @@ public enum AleaHaptics: Sendable {
     case none
     /// The same vibration for every key.
     case uniform
+}
+
+/// Where the reshuffle key is.
+public enum AleaReshuffleKeyPosition: Sendable {
+    /// Among the keys that do not move.
+    case inline
+    /// An icon in a bar above the keys.
+    case top
 }

@@ -51,6 +51,7 @@ import io.github.omerinero.aleakeys.AleaEvent
 import io.github.omerinero.aleakeys.AleaFieldKeyboard
 import io.github.omerinero.aleakeys.AleaKeyboard
 import io.github.omerinero.aleakeys.AleaProfile
+import io.github.omerinero.aleakeys.AleaReshuffleKeyPosition
 import io.github.omerinero.aleakeys.AleaSecureKeyboard
 import io.github.omerinero.aleakeys.AleaShuffle
 import io.github.omerinero.aleakeys.WithoutSystemKeyboard
@@ -166,7 +167,14 @@ private fun ColumnScope.PinPad(foreground: Color, onStatusChange: (String) -> Un
     }
     Spacer(Modifier.weight(1f))
     AleaSecureKeyboard(
-        state = rememberAleaKeyboardState(AleaConfig(AleaProfile.Pin, shuffle = shuffle)),
+        state = rememberAleaKeyboardState(
+            AleaConfig(
+                AleaProfile.Pin,
+                shuffle = shuffle,
+                showReshuffleKey = true,
+                reshuffleKeyPosition = AleaReshuffleKeyPosition.Top,
+            ),
+        ),
         onEvent = { if (it is AleaEvent.InputChanged) pinLength = it.length },
         onSubmit = { pin ->
             // A real app would verify the bytes here.

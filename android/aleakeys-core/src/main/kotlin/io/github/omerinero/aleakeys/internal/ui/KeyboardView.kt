@@ -144,10 +144,12 @@ internal class KeyboardView(
         removeAllViews()
         keyViews.clear()
         val margin = dp(config.theme.keySpacing / 2)
-        rows.forEach { row ->
+        rows.forEachIndexed { index, row ->
+            val isTopBar = session.state.hasTopBar && index == 0
             val rowView = LinearLayout(context)
             // Labels have different sizes, and aligning their baselines would misalign the keys.
             rowView.isBaselineAligned = false
+            if (isTopBar) rowView.gravity = Gravity.END
             if (!row.hasFixedKeys) {
                 rowView.gravity = Gravity.CENTER_HORIZONTAL
                 rowView.weightSum = session.state.columns.toFloat()
@@ -158,9 +160,10 @@ internal class KeyboardView(
                 val view = KeyView(context, config.theme, key, ::press)
                 val width = row.width(key)
                 // A wide key also takes the gaps between the keys that it replaces.
-                val params = LayoutParams(
-                    2 * margin * (width - 1), dp(metrics.keyHeight(row, session.state)), width.toFloat(),
-                )
+                val height = dp(metrics.keyHeight(row, session.state))
+                val params =
+                    if (isTopBar) LayoutParams(dp(metrics.topBarHeight), height)
+                    else LayoutParams(2 * margin * (width - 1), height, width.toFloat())
                 params.setMargins(margin, margin, margin, margin)
                 rowView.addView(view, params)
                 keyViews += view
@@ -173,8 +176,10 @@ internal class KeyboardView(
         val isNight = (resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK) == Configuration.UI_MODE_NIGHT_YES
         val colors = if (isNight) config.theme.darkColors else config.theme.lightColors
         setBackgroundColor(colors.background)
-        keyViews.forEach { view ->
+        keyViews.forEachIndexed { index, view ->
             view.setTextColor(colors.label)
+            // The key of the top bar is only an icon.
+            if (session.state.hasTopBar && index == 0) return@forEachIndexed
             view.background = GradientDrawable().apply {
                 setColor(colors.key)
                 cornerRadius = dp(config.theme.cornerRadius).toFloat()

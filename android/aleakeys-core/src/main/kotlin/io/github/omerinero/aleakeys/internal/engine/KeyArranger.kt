@@ -2,6 +2,7 @@ package io.github.omerinero.aleakeys.internal.engine
 
 import io.github.omerinero.aleakeys.AleaActionKey
 import io.github.omerinero.aleakeys.AleaConfig
+import io.github.omerinero.aleakeys.AleaReshuffleKeyPosition
 import io.github.omerinero.aleakeys.AleaShuffle
 import io.github.omerinero.aleakeys.internal.model.Key
 import io.github.omerinero.aleakeys.internal.model.KeyRole
@@ -10,16 +11,23 @@ import io.github.omerinero.aleakeys.internal.model.Page
 
 /** Decides which keys are visible and where they can be, as defined in ADR 0003. */
 internal class KeyArranger(private val config: AleaConfig) {
+    private val showsReshuffleKey = config.showReshuffleKey && config.shuffle != AleaShuffle.Never
+
+    /** Whether the first row of every page is a bar with only the reshuffle key. */
+    val hasTopBar: Boolean = showsReshuffleKey && config.reshuffleKeyPosition == AleaReshuffleKeyPosition.Top
+
     /** The visible keys of [page] in their unshuffled positions. */
     fun arrange(page: Page): List<KeyRow> {
-        val visibleRows = page.rows.map { row -> row.filter(::isVisible) }
+        val topBar = page.rows.flatten().filter(::isInTopBar)
+        val visibleRows = page.rows.map { row -> row.filter { isVisible(it) && !isInTopBar(it) } }
         val floating = visibleRows.flatten().filter(::isFloating)
         val (characterRows, fixedRows) = visibleRows
             .map { row -> row.filterNot(::isFloating) }
             .filter { it.isNotEmpty() }
             .partition { row -> row.all(::isShuffled) }
-        return addFloatingKeys(floating, characterRows, page.columns).map { KeyRow(it, hasFixedKeys = false) } +
+        val rows = addFloatingKeys(floating, characterRows, page.columns).map { KeyRow(it, hasFixedKeys = false) } +
             fixedRows.map { KeyRow(it, hasFixedKeys = true) }
+        return if (hasTopBar) listOf(KeyRow(topBar, hasFixedKeys = true)) + rows else rows
     }
 
     /** Moves every key that is not fixed to a random position. */
@@ -51,11 +59,13 @@ internal class KeyArranger(private val config: AleaConfig) {
     private fun isVisible(key: Key): Boolean = when (key.role) {
         KeyRole.Space -> config.showSpaceKey
         KeyRole.Newline -> config.showNewlineKey
-        KeyRole.Reshuffle -> config.showReshuffleKey && config.shuffle != AleaShuffle.Never
+        KeyRole.Reshuffle -> showsReshuffleKey
         KeyRole.Confirm -> config.actionKey == AleaActionKey.Confirm
         KeyRole.Send -> config.actionKey == AleaActionKey.Send
         KeyRole.Character, KeyRole.Shift, KeyRole.PageSwitch, KeyRole.Delete -> true
     }
+
+    private fun isInTopBar(key: Key): Boolean = hasTopBar && key.role == KeyRole.Reshuffle
 
     /** Whether the key leaves its fixed position to be shuffled among the characters. */
     private fun isFloating(key: Key): Boolean = config.shuffle != AleaShuffle.Never && when (key.role) {

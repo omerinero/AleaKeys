@@ -29,6 +29,7 @@ internal class KeyboardStateMachine(
         shift = ShiftState.Off,
         rows = placeKeys(firstPage),
         maximumRowCount = pages.values.maxOf { it.size },
+        hasTopBar = arranger.hasTopBar,
     )
         private set
 
