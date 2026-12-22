@@ -42,11 +42,15 @@ internal class KeyboardView(
         orientation = VERTICAL
         isSoundEffectsEnabled = false
         importantForAccessibility = IMPORTANT_FOR_ACCESSIBILITY_NO
-        setPadding(0)
+        setInsets(Rect())
         updateKeys()
     }
 
-    fun setBottomInset(inset: Int) = setPadding(inset)
+    /** Keeps the keys out of [insets]. The background still fills them. */
+    fun setInsets(insets: Rect) {
+        val padding = dp(config.theme.keySpacing / 2)
+        setPadding(padding + insets.left, padding, padding + insets.right, padding + insets.bottom)
+    }
 
     override fun onAttachedToWindow() {
         super.onAttachedToWindow()
@@ -189,11 +193,6 @@ internal class KeyboardView(
                 cornerRadius = dp(config.theme.cornerRadius).toFloat()
             }
         }
-    }
-
-    private fun setPadding(bottomInset: Int) {
-        val padding = dp(config.theme.keySpacing / 2)
-        setPadding(padding, padding, padding, padding + bottomInset)
     }
 
     private fun dp(value: Float) = (value * resources.displayMetrics.density).roundToInt()

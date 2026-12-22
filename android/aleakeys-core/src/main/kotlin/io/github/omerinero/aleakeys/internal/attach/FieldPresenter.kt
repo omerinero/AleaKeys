@@ -2,6 +2,7 @@ package io.github.omerinero.aleakeys.internal.attach
 
 import android.annotation.SuppressLint
 import android.annotation.TargetApi
+import android.graphics.Rect
 import android.os.Build
 import android.os.Handler
 import android.os.Looper
@@ -25,6 +26,8 @@ internal class FieldPresenter(
     private val keyboard: KeyboardView,
 ) : View.OnAttachStateChangeListener {
     private val focusListener = ViewTreeObserver.OnGlobalFocusChangeListener { _, _ -> update() }
+    // The insets arrive before the layout, when the content still has its old place.
+    private val layoutListener = ViewTreeObserver.OnGlobalLayoutListener(::updateInsets)
     private val mainHandler = Handler(Looper.getMainLooper())
     private var observer: ViewTreeObserver? = null
     private var backHandlers: List<BackHandler> = emptyList()
@@ -34,7 +37,7 @@ internal class FieldPresenter(
 
     init {
         keyboard.setOnApplyWindowInsetsListener { _, insets ->
-            content?.let { keyboard.setBottomInset(it.bottomInset()) }
+            updateInsets()
             insets
         }
         keyboard.addOnLayoutChangeListener { _, _, _, _, _, _, _, _, _ -> keepFieldVisible() }
@@ -56,7 +59,10 @@ internal class FieldPresenter(
     }
 
     override fun onViewAttachedToWindow(view: View) {
-        observer = editText.viewTreeObserver.also { it.addOnGlobalFocusChangeListener(focusListener) }
+        observer = editText.viewTreeObserver.also {
+            it.addOnGlobalFocusChangeListener(focusListener)
+            it.addOnGlobalLayoutListener(layoutListener)
+        }
         // The field may have moved to another window before the pending hide() ran.
         if (content?.rootView !== editText.rootView) hide()
         update()
@@ -70,7 +76,10 @@ internal class FieldPresenter(
     }
 
     private fun stopObserving() {
-        observer?.takeIf { it.isAlive }?.removeOnGlobalFocusChangeListener(focusListener)
+        observer?.takeIf { it.isAlive }?.let {
+            it.removeOnGlobalFocusChangeListener(focusListener)
+            it.removeOnGlobalLayoutListener(layoutListener)
+        }
         observer = null
     }
 
@@ -90,7 +99,7 @@ internal class FieldPresenter(
             editText.context.getSystemService(InputMethodManager::class.java)
                 ?.hideSoftInputFromWindow(editText.windowToken, 0)
         }
-        keyboard.setBottomInset(content.bottomInset())
+        updateInsets()
         content.addView(keyboard, FrameLayout.LayoutParams(MATCH_PARENT, WRAP_CONTENT, Gravity.BOTTOM))
         keyboard.requestApplyInsets()
         // Apps that do not use back callbacks still get the back button as a key event, also on
@@ -132,6 +141,10 @@ internal class FieldPresenter(
         content.moveAppContent(0f)
     }
 
+    private fun updateInsets() {
+        content?.let { keyboard.setInsets(it.coveredInsets()) }
+    }
+
     /** Moves the app content up when the keyboard would cover the field. */
     private fun keepFieldVisible() {
         val content = content ?: return
@@ -149,18 +162,38 @@ internal class FieldPresenter(
     }
 
     /**
-     * Part of the content covered by the system bars. It is measured from the root insets because
-     * the insets dispatched to the content may have been consumed by its ancestors.
+     * The space inside the padding of the content that the system bars and the display cutout cover. It is
+     * measured from the root insets because the insets dispatched to the content may have been consumed by
+     * its ancestors.
      */
-    private fun View.bottomInset(): Int {
-        val insets = rootWindowInsets
-        val systemBars = when {
-            insets == null -> 0
-            Build.VERSION.SDK_INT >= 30 -> insets.getInsets(WindowInsets.Type.systemBars()).bottom
-            // The system keyboard is hidden while this keyboard is shown, so it is not part of these insets.
-            else -> @Suppress("DEPRECATION") insets.systemWindowInsetBottom
+    private fun View.coveredInsets(): Rect {
+        val safeArea = rootWindowInsets?.safeArea() ?: return Rect()
+        val (x, y) = IntArray(2).also(::getLocationInWindow)
+        return Rect(
+            maxOf(0, safeArea.left - (x + paddingLeft)),
+            0,
+            maxOf(0, safeArea.right - (rootView.width - (x + width - paddingRight))),
+            maxOf(0, safeArea.bottom - (rootView.height - (y + height - paddingBottom))),
+        )
+    }
+
+    private fun WindowInsets.safeArea(): Rect {
+        if (Build.VERSION.SDK_INT >= 30) {
+            val area = getInsets(WindowInsets.Type.systemBars() or WindowInsets.Type.displayCutout())
+            return Rect(area.left, 0, area.right, area.bottom)
         }
-        return maxOf(0, systemBars - (rootView.height - bottomInWindow()))
+        // These insets may leave out the cutout. The system keyboard is hidden while this keyboard is
+        // shown, so it is not part of them.
+        @Suppress("DEPRECATION")
+        val area = Rect(systemWindowInsetLeft, 0, systemWindowInsetRight, systemWindowInsetBottom)
+        if (Build.VERSION.SDK_INT >= 28) {
+            displayCutout?.let {
+                area.left = maxOf(area.left, it.safeInsetLeft)
+                area.right = maxOf(area.right, it.safeInsetRight)
+                area.bottom = maxOf(area.bottom, it.safeInsetBottom)
+            }
+        }
+        return area
     }
 
     private fun View.bottomInWindow(): Int {
