@@ -1,5 +1,6 @@
 package io.github.omerinero.aleakeys
 
+import android.content.res.Configuration
 import android.graphics.Bitmap
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
@@ -8,6 +9,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.asAndroidBitmap
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.SemanticsActions
@@ -27,8 +29,9 @@ import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
+import java.util.Locale
 
-/** Holding delete, the top bar and screen readers. */
+/** Holding delete, the top bar, the digits of other languages and screen readers. */
 class KeypadTest {
     @get:Rule
     val compose = createComposeRule()
@@ -156,6 +159,17 @@ class KeypadTest {
         compose.waitForIdle()
         labels.zip(expected).forEach { (label, image) -> assertTrue(label, image.sameAs(image(label))) }
         assertTrue(!expected[0].sameAs(expected[1]))
+    }
+
+    @Test
+    fun theKeysShowTheDigitsOfTheLanguageAndWriteAscii() {
+        compose.setContent {
+            val configuration = Configuration(LocalConfiguration.current)
+            configuration.setLocale(Locale.forLanguageTag("ar-EG"))
+            CompositionLocalProvider(LocalConfiguration provides configuration) { Keyboard(AleaConfig()) }
+        }
+        listOf("\u0661", "\u0662", "\u0660", "\u0669", "Confirm").forEach(::tap)
+        assertEquals(listOf("1209"), submitted)
     }
 
     @Test

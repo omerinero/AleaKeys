@@ -9,6 +9,7 @@ import android.view.accessibility.AccessibilityNodeInfo
 import android.widget.Button
 import android.widget.TextView
 import io.github.omerinero.aleakeys.AleaTheme
+import io.github.omerinero.aleakeys.internal.engine.Numerals
 import io.github.omerinero.aleakeys.internal.engine.ShiftState
 import io.github.omerinero.aleakeys.internal.model.Key
 
@@ -37,10 +38,10 @@ internal class KeyView(
         setOnClickListener { onClick(this.key) }
     }
 
-    fun show(key: Key, shift: ShiftState) {
+    fun show(key: Key, shift: ShiftState, numerals: Numerals) {
         this.key = key
-        text = key.label(shift)
-        contentDescription = key.accessibilityLabel(resources, shift)
+        text = key.label(shift, numerals)
+        contentDescription = key.accessibilityLabel(resources, shift, numerals)
         setTextSize(TypedValue.COMPLEX_UNIT_SP, theme.labelSize * key.labelScale)
     }
 

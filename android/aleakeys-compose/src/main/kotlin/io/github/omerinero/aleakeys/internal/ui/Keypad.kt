@@ -33,6 +33,7 @@ import androidx.compose.ui.input.pointer.PointerInputScope
 import androidx.compose.ui.input.pointer.changedToUp
 import androidx.compose.ui.input.pointer.isOutOfBounds
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.semantics.Role
@@ -52,6 +53,7 @@ import io.github.omerinero.aleakeys.AleaShuffle
 import io.github.omerinero.aleakeys.AleaTheme
 import io.github.omerinero.aleakeys.internal.attach.KeyboardSession
 import io.github.omerinero.aleakeys.internal.engine.DeleteRepeat
+import io.github.omerinero.aleakeys.internal.engine.Numerals
 import io.github.omerinero.aleakeys.internal.engine.TouchGuard
 import io.github.omerinero.aleakeys.internal.model.Key
 
@@ -98,6 +100,8 @@ internal fun Keypad(
         }
         session.press(key)
     }
+    val locale = LocalConfiguration.current.locales[0]
+    val numerals = remember(config, locale) { Numerals(config.numerals, locale) }
     val touchGuard = remember(session) { TouchGuard() }
     val metrics = remember(theme) { KeyboardMetrics(theme) }
     val gap = (theme.keySpacing / 2).dp
@@ -131,8 +135,8 @@ internal fun Keypad(
                         else cell.weight(row.width(key).toFloat())
                     KeyCell(
                         key = key,
-                        label = key.label(keyboard.shift),
-                        accessibilityLabel = key.accessibilityLabel(LocalResources.current, keyboard.shift),
+                        label = key.label(keyboard.shift, numerals),
+                        accessibilityLabel = key.accessibilityLabel(LocalResources.current, keyboard.shift, numerals),
                         theme = theme,
                         labelColor = Color(colors.label),
                         // The key of the top bar is only an icon.

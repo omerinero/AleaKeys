@@ -11,7 +11,8 @@
     "actionKey": {"pin": "confirm", "password": "confirm", "message": "send"},
     "haptics": "none",
     "blockScreenCapture": true,
-    "reshuffleKeyPosition": "inline"
+    "reshuffleKeyPosition": "inline",
+    "numerals": "automatic"
   },
   "AleaProfile": {
     "defaultLength": {"pin": "4...6", "password": "1...128", "message": "1...4096"}

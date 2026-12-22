@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="aleakeys_delete">मिटाएँ</string>
+    <string name="aleakeys_confirm">पुष्टि करें</string>
+    <string name="aleakeys_send">भेजें</string>
+    <string name="aleakeys_reshuffle">कुंजियों का क्रम बदलें</string>
+    <string name="aleakeys_space">स्पेस</string>
+    <string name="aleakeys_newline">नई पंक्ति</string>
+    <string name="aleakeys_shift">शिफ़्ट</string>
+    <string name="aleakeys_shift_on">शिफ़्ट चालू है</string>
+    <string name="aleakeys_caps_lock_on">कैप्स लॉक चालू है</string>
+    <string name="aleakeys_letters">अक्षर</string>
+    <string name="aleakeys_digits">अंक</string>
+    <string name="aleakeys_symbols">चिह्न</string>
+    <string name="aleakeys_pin_length">%2$d में से %1$d वर्ण डाले गए</string>
+    <string name="aleakeys_pin_incorrect">गलत। %1$s</string>
+</resources>

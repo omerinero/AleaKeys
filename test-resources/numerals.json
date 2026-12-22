@@ -1,0 +1,14 @@
+{
+  "cases": [
+    {"locale": "en-US", "numerals": "automatic", "digits": "0123456789"},
+    {"locale": "es-ES", "numerals": "automatic", "digits": "0123456789"},
+    {"locale": "ar-EG", "numerals": "automatic", "digits": "٠١٢٣٤٥٦٧٨٩"},
+    {"locale": "ar-EG", "numerals": "latin", "digits": "0123456789"},
+    {"locale": "ar-MA", "numerals": "automatic", "digits": "0123456789"},
+    {"locale": "fa-IR", "numerals": "automatic", "digits": "۰۱۲۳۴۵۶۷۸۹"},
+    {"locale": "ne-NP", "numerals": "automatic", "digits": "०१२३४५६७८९"},
+    {"locale": "hi-IN", "numerals": "automatic", "digits": "0123456789"},
+    {"locale": "hi-IN-u-nu-deva", "numerals": "automatic", "digits": "०१२३४५६७८९"},
+    {"locale": "zh-CN", "numerals": "automatic", "digits": "0123456789"}
+  ]
+}

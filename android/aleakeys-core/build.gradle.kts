@@ -50,6 +50,7 @@ android {
     }
     // The tests run the shared test vectors.
     sourceSets["test"].resources.directories.add("../../test-resources")
+    sourceSets["androidTest"].resources.directories.add("../../test-resources")
     publishing {
         singleVariant("release") {
             withSourcesJar()

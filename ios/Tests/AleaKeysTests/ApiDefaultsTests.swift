@@ -55,6 +55,7 @@ struct ApiDefaultsTests {
             "haptics": "\(config.haptics)",
             "blockScreenCapture": "\(config.blockScreenCapture)",
             "reshuffleKeyPosition": "\(config.reshuffleKeyPosition)",
+            "numerals": "\(config.numerals)",
         ]
         #expect(try defaults(of: "AleaConfig", for: profile) == values)
     }

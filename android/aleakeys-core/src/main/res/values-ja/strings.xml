@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="aleakeys_delete">削除</string>
+    <string name="aleakeys_confirm">確定</string>
+    <string name="aleakeys_send">送信</string>
+    <string name="aleakeys_reshuffle">キーをシャッフル</string>
+    <string name="aleakeys_space">スペース</string>
+    <string name="aleakeys_newline">改行</string>
+    <string name="aleakeys_shift">シフト</string>
+    <string name="aleakeys_shift_on">シフトオン</string>
+    <string name="aleakeys_caps_lock_on">Caps Lock オン</string>
+    <string name="aleakeys_letters">文字</string>
+    <string name="aleakeys_digits">数字</string>
+    <string name="aleakeys_symbols">記号</string>
+    <string name="aleakeys_pin_length">%2$d文字中%1$d文字を入力済み</string>
+    <string name="aleakeys_pin_incorrect">正しくありません。%1$s</string>
+</resources>

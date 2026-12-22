@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="aleakeys_delete">Usuń</string>
+    <string name="aleakeys_confirm">Potwierdź</string>
+    <string name="aleakeys_send">Wyślij</string>
+    <string name="aleakeys_reshuffle">Wymieszaj klawisze</string>
+    <string name="aleakeys_space">Spacja</string>
+    <string name="aleakeys_newline">Nowy wiersz</string>
+    <string name="aleakeys_shift">Shift</string>
+    <string name="aleakeys_shift_on">Shift włączony</string>
+    <string name="aleakeys_caps_lock_on">Caps Lock włączony</string>
+    <string name="aleakeys_letters">Litery</string>
+    <string name="aleakeys_digits">Cyfry</string>
+    <string name="aleakeys_symbols">Symbole</string>
+    <string name="aleakeys_pin_length">Wprowadzone znaki: %1$d z %2$d</string>
+    <string name="aleakeys_pin_incorrect">Nieprawidłowo. %1$s</string>
+</resources>

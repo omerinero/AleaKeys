@@ -116,6 +116,23 @@ struct ConformanceTests {
         }
     }
 
+    @Test func numerals() throws {
+        struct Case: Decodable {
+            let locale: String
+            let numerals: String
+            let digits: String
+        }
+        for vector: Case in try readCases("numerals") {
+            let setting = try find(vector.numerals, in: [AleaNumerals.automatic, .latin])
+            // `Locale(identifier:)` does not read the numbering system of these identifiers.
+            let locale = Locale(components: Locale.Components(identifier: vector.locale))
+            let numerals = Numerals(setting, locale: locale)
+            let digits = (0...9).map { numerals.localize("\($0)") }.joined()
+            #expect(digits == vector.digits, "\(vector.locale)")
+            for text in ["a", "$", "123"] { #expect(numerals.localize(text) == text, "\(vector.locale)") }
+        }
+    }
+
     @Test func fieldDelete() throws {
         struct Case: Decodable {
             let name: String

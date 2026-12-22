@@ -58,6 +58,15 @@ struct AccessibilityTests {
         #expect(events.last == .inputChanged(length: 0))
     }
 
+    @Test func digitsAreReadAsTheyAreDrawn() throws {
+        let numerals = Numerals(.automatic, locale: Locale(identifier: "ar-EG"))
+        let keys = LayoutSpec.layout(.numeric).pages[0].rows.joined()
+        let four = try #require(keys.first { $0.id == "4" })
+        #expect(four.label(shift: .off, numerals: numerals) == "٤")
+        #expect(four.accessibilityLabel(shift: .off, numerals: numerals) == "٤")
+        #expect(four.value == Array("4".utf8))
+    }
+
     private func keyViews(in view: UIView) -> [KeyView] {
         view.subviews.flatMap { ($0 as? KeyView).map { [$0] } ?? keyViews(in: $0) }
     }

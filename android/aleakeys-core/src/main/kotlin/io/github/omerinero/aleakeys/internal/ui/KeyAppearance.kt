@@ -3,15 +3,17 @@ package io.github.omerinero.aleakeys.internal.ui
 import android.content.res.Resources
 import io.github.omerinero.aleakeys.R
 import io.github.omerinero.aleakeys.internal.InternalAleaKeysApi
+import io.github.omerinero.aleakeys.internal.engine.Numerals
 import io.github.omerinero.aleakeys.internal.engine.ShiftState
 import io.github.omerinero.aleakeys.internal.model.Key
 import io.github.omerinero.aleakeys.internal.model.KeyRole
 import io.github.omerinero.aleakeys.internal.model.PageId
 
-/** Text drawn on the key. U+FE0E selects the monochrome text style instead of an emoji. */
+/** Text drawn on the key. Digits are those of [numerals]. U+FE0E selects the monochrome text style instead of an emoji. */
 @InternalAleaKeysApi
-public fun Key.label(shift: ShiftState): String = when (role) {
-    KeyRole.Character, KeyRole.PageSwitch -> if (shift == ShiftState.Off) display else shiftedDisplay
+public fun Key.label(shift: ShiftState, numerals: Numerals): String = when (role) {
+    KeyRole.Character -> numerals.localize(if (shift == ShiftState.Off) display else shiftedDisplay)
+    KeyRole.PageSwitch -> display
     KeyRole.Space -> "\u2423"
     KeyRole.Newline -> "\u21B5\uFE0E"
     KeyRole.Shift -> if (shift == ShiftState.Locked) "\u21EA" else "\u21E7"
@@ -32,9 +34,9 @@ public val Key.labelScale: Float get() = if (role == KeyRole.PageSwitch) 0.6f el
  * the keyboard would be unusable with TalkBack.
  */
 @InternalAleaKeysApi
-public fun Key.accessibilityLabel(resources: Resources, shift: ShiftState): String {
+public fun Key.accessibilityLabel(resources: Resources, shift: ShiftState, numerals: Numerals): String {
     val id = when (role) {
-        KeyRole.Character -> return label(shift)
+        KeyRole.Character -> return label(shift, numerals)
         KeyRole.Space -> R.string.aleakeys_space
         KeyRole.Newline -> R.string.aleakeys_newline
         KeyRole.Shift -> when (shift) {

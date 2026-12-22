@@ -26,6 +26,7 @@ class ApiDefaultsTest {
                 "haptics" to config.haptics,
                 "blockScreenCapture" to config.blockScreenCapture,
                 "reshuffleKeyPosition" to config.reshuffleKeyPosition,
+                "numerals" to config.numerals,
             )
             assertEquals(defaults("AleaConfig", profile), values.mapValues { (_, value) -> value.text })
         }

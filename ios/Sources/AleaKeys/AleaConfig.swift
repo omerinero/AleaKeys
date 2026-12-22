@@ -31,6 +31,8 @@ public struct AleaConfig: Sendable {
     public var theme: AleaTheme
     /// Where the reshuffle key is, if `showReshuffleKey` shows it. Default: `inline`.
     public var reshuffleKeyPosition: AleaReshuffleKeyPosition
+    /// How digits are drawn. The input is always ASCII. Default: `automatic`.
+    public var numerals: AleaNumerals
 
     /// Arguments left as `nil` take the value of `profile`.
     public init(
@@ -46,7 +48,8 @@ public struct AleaConfig: Sendable {
         haptics: AleaHaptics = .none,
         blockScreenCapture: Bool = true,
         theme: AleaTheme = AleaTheme(),
-        reshuffleKeyPosition: AleaReshuffleKeyPosition = .inline
+        reshuffleKeyPosition: AleaReshuffleKeyPosition = .inline,
+        numerals: AleaNumerals = .automatic
     ) {
         self.profile = profile
         self.layout = layout ?? (profile == .pin ? .numeric : .alphanumeric)
@@ -61,6 +64,7 @@ public struct AleaConfig: Sendable {
         self.blockScreenCapture = blockScreenCapture
         self.theme = theme
         self.reshuffleKeyPosition = reshuffleKeyPosition
+        self.numerals = numerals
     }
 }
 
@@ -112,4 +116,12 @@ public enum AleaReshuffleKeyPosition: Sendable {
     case inline
     /// An icon in a bar above the keys.
     case top
+}
+
+/// How digits are drawn. Only the labels change: the input is always ASCII.
+public enum AleaNumerals: Sendable {
+    /// The default digits of the locale, such as ٠١٢٣ in Egypt.
+    case automatic
+    /// Always 0 to 9.
+    case latin
 }

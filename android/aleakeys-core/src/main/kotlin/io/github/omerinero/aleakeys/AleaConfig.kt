@@ -23,6 +23,7 @@ package io.github.omerinero.aleakeys
  * @property blockScreenCapture Sets `FLAG_SECURE` on the window while the keyboard is visible.
  * @property theme Colors, typeface, and sizes.
  * @property reshuffleKeyPosition Where the reshuffle key is. [showReshuffleKey] decides whether there is one.
+ * @property numerals The digits drawn on the keys. The input always contains 0 to 9.
  */
 public data class AleaConfig(
     val profile: AleaProfile = AleaProfile.Pin,
@@ -38,6 +39,7 @@ public data class AleaConfig(
     val blockScreenCapture: Boolean = true,
     val theme: AleaTheme = AleaTheme(),
     val reshuffleKeyPosition: AleaReshuffleKeyPosition = AleaReshuffleKeyPosition.Inline,
+    val numerals: AleaNumerals = AleaNumerals.Automatic,
 )
 
 /** The set of keys. */
@@ -101,4 +103,13 @@ public enum class AleaReshuffleKeyPosition {
 
     /** An icon in a bar above the keys. */
     Top,
+}
+
+/** The digits drawn on the keys and read by screen readers. They never change the input. */
+public enum class AleaNumerals {
+    /** The default digits of the language and region of the app. */
+    Automatic,
+
+    /** Always 0 to 9. */
+    Latin,
 }

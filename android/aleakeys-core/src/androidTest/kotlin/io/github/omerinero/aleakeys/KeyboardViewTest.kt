@@ -1,6 +1,7 @@
 package io.github.omerinero.aleakeys
 
 import android.app.Activity
+import android.content.Context
 import android.content.Intent
 import android.graphics.Rect
 import android.os.SystemClock
@@ -27,12 +28,15 @@ abstract class KeyboardViewTest(config: AleaConfig, private val length: IntRange
     protected lateinit var activity: Activity
     protected lateinit var container: FrameLayout
 
+    /** The context of the views, which decides their language. */
+    protected open fun viewContext(activity: Activity): Context = activity
+
     @Before
     fun showKeyboard() {
         val intent = Intent(instrumentation.context, Activity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
         activity = instrumentation.startActivitySync(intent)
         onMain {
-            container = FrameLayout(activity)
+            container = FrameLayout(viewContext(activity))
             activity.setContentView(container)
             keyboard.onEvent = { events += it }
             keyboard.startSecureEntry(container, length) { buffer ->

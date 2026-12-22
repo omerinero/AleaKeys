@@ -9,11 +9,13 @@ final class KeyGridView: UIView {
     private let haptics: UIImpactFeedbackGenerator?
     private let touchGuard = TouchGuard()
     private var keyViews: [KeyView] = []
+    private var numerals: Numerals
 
     init(session: KeyboardSession, config: AleaConfig) {
         self.session = session
         self.config = config
         metrics = KeyboardMetrics(theme: config.theme)
+        numerals = Numerals(config.numerals, locale: .current)
         haptics = config.haptics == .uniform ? UIImpactFeedbackGenerator(style: .light) : nil
         super.init(frame: .zero)
 
@@ -34,7 +36,10 @@ final class KeyGridView: UIView {
 
     override func didMoveToWindow() {
         super.didMoveToWindow()
-        if window != nil { updateKeys() }
+        guard window != nil else { return }
+        // The region may have changed in Settings.
+        numerals = Numerals(config.numerals, locale: .current)
+        updateKeys()
     }
 
     override func layoutSubviews() {
@@ -82,6 +87,7 @@ final class KeyGridView: UIView {
             view.show(
                 key,
                 shift: session.state.shift,
+                numerals: numerals,
                 isInTopBar: index == 0 && session.state.hasTopBar,
                 isContentHidden: isHidden
             )

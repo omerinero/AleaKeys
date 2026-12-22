@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="aleakeys_delete">Suprimeix</string>
+    <string name="aleakeys_confirm">Confirma</string>
+    <string name="aleakeys_send">Envia</string>
+    <string name="aleakeys_reshuffle">Barreja les tecles</string>
+    <string name="aleakeys_space">Espai</string>
+    <string name="aleakeys_newline">Línia nova</string>
+    <string name="aleakeys_shift">Majúscules</string>
+    <string name="aleakeys_shift_on">Majúscules activades</string>
+    <string name="aleakeys_caps_lock_on">Bloqueig de majúscules activat</string>
+    <string name="aleakeys_letters">Lletres</string>
+    <string name="aleakeys_digits">Números</string>
+    <string name="aleakeys_symbols">Símbols</string>
+    <string name="aleakeys_pin_length">%1$d de %2$d caràcters introduïts</string>
+    <string name="aleakeys_pin_incorrect">Incorrecte. %1$s</string>
+</resources>

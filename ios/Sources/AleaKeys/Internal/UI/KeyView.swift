@@ -43,10 +43,10 @@ final class KeyView: UIControl {
         fatalError("init(coder:) is not supported")
     }
 
-    func show(_ key: Key, shift: ShiftState, isInTopBar: Bool, isContentHidden: Bool) {
+    func show(_ key: Key, shift: ShiftState, numerals: Numerals, isInTopBar: Bool, isContentHidden: Bool) {
         self.key = key
         backgroundColor = isInTopBar ? nil : theme.color(\.key)
-        label.text = key.label(shift: shift)
+        label.text = key.label(shift: shift, numerals: numerals)
         label.font = theme.font.withSize(theme.font.pointSize * key.labelScale)
         label.isHidden = isContentHidden
         icon.preferredSymbolConfiguration = UIImage.SymbolConfiguration(
@@ -54,7 +54,7 @@ final class KeyView: UIControl {
         )
         icon.image = key.symbolName(shift: shift).flatMap { UIImage(systemName: $0) }
         icon.isHidden = isContentHidden && key.canMove
-        accessibilityLabel = key.accessibilityLabel(shift: shift)
+        accessibilityLabel = key.accessibilityLabel(shift: shift, numerals: numerals)
     }
 
     func touchDown(pointer: Int) -> Bool {

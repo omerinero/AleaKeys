@@ -13,6 +13,7 @@ import io.github.omerinero.aleakeys.internal.engine.KeyboardEffect
 import io.github.omerinero.aleakeys.internal.engine.KeyboardEvent
 import io.github.omerinero.aleakeys.internal.engine.KeyboardState
 import io.github.omerinero.aleakeys.internal.engine.KeyboardStateMachine
+import io.github.omerinero.aleakeys.internal.engine.Numerals
 import io.github.omerinero.aleakeys.internal.engine.RandomSource
 import io.github.omerinero.aleakeys.internal.engine.Shuffler
 import io.github.omerinero.aleakeys.internal.engine.TouchGuard
@@ -27,6 +28,7 @@ import io.github.omerinero.aleakeys.strings
 import org.json.JSONObject
 import org.junit.Assert.assertEquals
 import org.junit.Test
+import java.util.Locale
 
 /** Runs every case of `test-resources/`, which both platforms must pass. */
 class ConformanceTest {
@@ -58,6 +60,13 @@ class ConformanceTest {
 
     @Test
     fun topBar() = runStateMachine("top-bar")
+
+    @Test
+    fun numerals() = forEachCase("numerals", name = "locale") { case ->
+        val numerals = Numerals(enumOf(case.getString("numerals")), Locale.forLanguageTag(case.getString("locale")))
+        assertEquals(case.getString("digits"), ('0'..'9').joinToString("") { numerals.localize(it.toString()) })
+        for (label in listOf("a", "+", "", "123")) assertEquals(label, numerals.localize(label))
+    }
 
     @Test
     fun secureBuffers() = forEachCase("secure-buffer", "buffers") { case ->
@@ -148,14 +157,14 @@ class ConformanceTest {
         assertEquals(expected.optBoolean("hasTopBar"), state.hasTopBar)
     }
 
-    private fun forEachCase(file: String, list: String = "cases", run: (JSONObject) -> Unit) {
+    private fun forEachCase(file: String, list: String = "cases", name: String = "name", run: (JSONObject) -> Unit) {
         val cases = readTestResource("$file.json").getJSONArray(list).objects()
         check(cases.isNotEmpty())
         for (case in cases) {
             try {
                 run(case)
             } catch (error: Throwable) {
-                throw AssertionError("$file.json, \"${case.getString("name")}\": ${error.message}", error)
+                throw AssertionError("$file.json, \"${case.getString(name)}\": ${error.message}", error)
             }
         }
     }

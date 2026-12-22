@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="aleakeys_delete">Verwijderen</string>
+    <string name="aleakeys_confirm">Bevestigen</string>
+    <string name="aleakeys_send">Verzenden</string>
+    <string name="aleakeys_reshuffle">Toetsen husselen</string>
+    <string name="aleakeys_space">Spatie</string>
+    <string name="aleakeys_newline">Nieuwe regel</string>
+    <string name="aleakeys_shift">Shift</string>
+    <string name="aleakeys_shift_on">Shift aan</string>
+    <string name="aleakeys_caps_lock_on">Caps Lock aan</string>
+    <string name="aleakeys_letters">Letters</string>
+    <string name="aleakeys_digits">Cijfers</string>
+    <string name="aleakeys_symbols">Symbolen</string>
+    <string name="aleakeys_pin_length">%1$d van %2$d tekens ingevoerd</string>
+    <string name="aleakeys_pin_incorrect">Onjuist. %1$s</string>
+</resources>

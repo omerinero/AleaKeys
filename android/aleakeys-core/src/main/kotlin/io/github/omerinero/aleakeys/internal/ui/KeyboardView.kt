@@ -15,6 +15,7 @@ import io.github.omerinero.aleakeys.AleaConfig
 import io.github.omerinero.aleakeys.AleaHaptics
 import io.github.omerinero.aleakeys.internal.attach.KeyboardSession
 import io.github.omerinero.aleakeys.internal.engine.DeleteRepeat
+import io.github.omerinero.aleakeys.internal.engine.Numerals
 import io.github.omerinero.aleakeys.internal.engine.TouchGuard
 import io.github.omerinero.aleakeys.internal.model.Key
 import io.github.omerinero.aleakeys.internal.model.KeyRow
@@ -65,6 +66,8 @@ internal class KeyboardView(
 
     override fun onConfigurationChanged(newConfig: Configuration) {
         super.onConfigurationChanged(newConfig)
+        // The language of the labels may have changed.
+        updateKeys()
         applyColors()
     }
 
@@ -136,7 +139,8 @@ internal class KeyboardView(
             buildRows(rows)
             applyColors()
         }
-        keyViews.zip(rows.flatMap { it.keys }).forEach { (view, key) -> view.show(key, session.state.shift) }
+        val numerals = Numerals(config.numerals, resources.configuration.locales[0])
+        keyViews.zip(rows.flatMap { it.keys }).forEach { (view, key) -> view.show(key, session.state.shift, numerals) }
     }
 
     private fun buildRows(rows: List<KeyRow>) {
