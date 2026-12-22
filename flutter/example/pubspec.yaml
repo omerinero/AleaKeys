@@ -1,0 +1,20 @@
+name: aleakeys_example
+description: Example app of the aleakeys package.
+publish_to: none
+version: 1.5.0
+
+environment:
+  sdk: ^3.11.0
+
+dependencies:
+  aleakeys:
+    path: ../
+  flutter:
+    sdk: flutter
+  material_ui: ^1.1.0
+
+dev_dependencies:
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true
