@@ -2,13 +2,17 @@ package io.github.omerinero.aleakeys
 
 import android.content.res.Configuration
 import android.graphics.Bitmap
+import androidx.compose.foundation.gestures.detectTapGestures
+import androidx.compose.foundation.layout.Box
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.asAndroidBitmap
+import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.semantics.Role
@@ -25,11 +29,11 @@ import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
+import java.util.Locale
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
-import java.util.Locale
 
 /** Holding delete, the top bar, the digits of other languages and screen readers. */
 class KeypadTest {
@@ -98,6 +102,25 @@ class KeypadTest {
         assertEquals(emptyList<Int>(), lengths)
         touch { up() }
         assertEquals(listOf(21), lengths)
+    }
+
+    @Test
+    fun slowPressesWorkInAScreenThatHandlesTaps() {
+        var screenTaps = 0
+        showWithDigits(Modifier.pointerInput(Unit) { detectTapGestures { screenTaps++ } })
+        val key = centerOf("1")
+        touch { down(key) }
+        compose.mainClock.advanceTimeBy(700)
+        touch { up() }
+        assertEquals(listOf(21), lengths)
+        events.clear()
+
+        val delete = centerOf("Delete")
+        touch { down(delete) }
+        compose.mainClock.advanceTimeBy(850)
+        touch { up() }
+        assertTrue("$lengths", lengths.size in 3..5)
+        assertEquals("taps on keys do not reach the screen", 0, screenTaps)
     }
 
     @Test
@@ -208,8 +231,12 @@ class KeypadTest {
     )
 
     /** The keys move after every press, so that a repetition could press another key by mistake. */
-    private fun showWithDigits(onEvent: (AleaEvent) -> Unit = {}) {
-        compose.setContent { if (isShown) Keyboard(AleaConfig(shuffle = AleaShuffle.OnEachKeystroke), onEvent) }
+    private fun showWithDigits(screen: Modifier = Modifier, onEvent: (AleaEvent) -> Unit = {}) {
+        compose.setContent {
+            Box(screen) {
+                if (isShown) Keyboard(AleaConfig(shuffle = AleaShuffle.OnEachKeystroke), onEvent)
+            }
+        }
         repeat(20) { tap("1") }
         events.clear()
         // The test decides how long a finger stays on a key.

@@ -225,14 +225,23 @@ private suspend fun PointerInputScope.detectPresses(
 /** Returns whether the finger was lifted inside the key. Calls [onHold] while it stays there. */
 private suspend fun AwaitPointerEventScope.awaitLift(id: PointerId, onHold: () -> Unit): Boolean {
     var time = DeleteRepeat.DELAY_MILLISECONDS
+    var lastEvent = currentEvent
     while (true) {
         val isLiftedInside = withTimeoutOrNull(time) {
             var result: Boolean? = null
-            while (result == null) result = isLiftedInside(id, awaitPointerEvent())
+            while (result == null) {
+                lastEvent = awaitPointerEvent()
+                result = isLiftedInside(id, lastEvent)
+            }
             result
         }
+        if (isLiftedInside != null) return isLiftedInside
         // An event that arrives just as the time ends is not received above, but it is the current one.
-        (isLiftedInside ?: isLiftedInside(id, currentEvent))?.let { return it }
+        // The others are not checked again: the views around the key may have consumed them since then.
+        if (currentEvent !== lastEvent) {
+            lastEvent = currentEvent
+            isLiftedInside(id, lastEvent)?.let { return it }
+        }
         onHold()
         time = DeleteRepeat.INTERVAL_MILLISECONDS
     }
