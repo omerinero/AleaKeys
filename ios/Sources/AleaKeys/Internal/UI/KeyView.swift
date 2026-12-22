@@ -34,6 +34,9 @@ final class KeyView: UIControl {
                 view.centerYAnchor.constraint(equalTo: centerYAnchor),
             ])
         }
+        // The space icon is wider than the other ones, and does not fit in a narrow key at full size.
+        icon.contentMode = .scaleAspectFit
+        icon.widthAnchor.constraint(lessThanOrEqualTo: widthAnchor, multiplier: 0.75).isActive = true
     }
 
     @available(*, unavailable)

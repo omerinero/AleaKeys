@@ -2,7 +2,7 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
 
-    <application>
+    <application android:supportsRtl="true">
         <!-- Hosts the views under test. -->
         <activity android:name="android.app.Activity" />
         <!-- An app that does not use back callbacks: the back button arrives as a key event. -->

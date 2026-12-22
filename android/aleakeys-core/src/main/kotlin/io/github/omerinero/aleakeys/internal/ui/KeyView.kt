@@ -28,6 +28,8 @@ internal class KeyView(
 
     init {
         gravity = Gravity.CENTER
+        // In a right-to-left text, a parenthesis would look like the opposite one.
+        textDirection = TEXT_DIRECTION_LTR
         maxLines = 1
         typeface = theme.typeface
         isSoundEffectsEnabled = false

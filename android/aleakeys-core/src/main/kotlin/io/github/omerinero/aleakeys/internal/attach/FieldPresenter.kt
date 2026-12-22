@@ -96,13 +96,14 @@ internal class FieldPresenter(
         // Apps that do not use back callbacks still get the back button as a key event, also on
         // Android 13 and later. Only one of the two receives it.
         backHandlers = buildList {
-            add(BackKey(::onBack))
-            if (Build.VERSION.SDK_INT >= 33) add(BackCallback(::onBack))
+            add(BackKey(::dismiss))
+            if (Build.VERSION.SDK_INT >= 33) add(BackCallback(::dismiss))
         }
         backHandlers.forEach { it.start(editText) }
     }
 
-    private fun onBack() {
+    /** Closes the keyboard, and leaves no field focused. */
+    fun dismiss() {
         val content = content
         // Losing the focus lets the next tap on the field show the keyboard again.
         if (Build.VERSION.SDK_INT >= 28 || content == null) {

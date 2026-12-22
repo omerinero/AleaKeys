@@ -3,7 +3,7 @@ package io.github.omerinero.aleakeys
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.TouchInjectionScope
-import androidx.compose.ui.test.junit4.v2.createComposeRule
+import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performSemanticsAction
@@ -71,7 +71,9 @@ class MultiTouchTest {
             down(1, second)
             up(0)
         }
-        val third = centerOf("3")
+        // A key that is now under the ignored finger does not react until that finger is lifted.
+        val label = listOf("3", "4").first { centerOf(it) != second }
+        val third = centerOf(label)
         touch {
             down(0, third)
             up(0)
@@ -79,7 +81,7 @@ class MultiTouchTest {
         touch { up(1) }
 
         tap("Confirm")
-        assertEquals(listOf("13"), submitted)
+        assertEquals(listOf("1$label"), submitted)
     }
 
     @Test

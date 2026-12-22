@@ -40,6 +40,7 @@ import androidx.compose.ui.semantics.onClick
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.text.style.TextDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import io.github.omerinero.aleakeys.AleaColors
@@ -165,6 +166,8 @@ private fun KeyCell(
                 color = Color(colors.label),
                 fontSize = (theme.labelSize * key.labelScale).sp,
                 fontFamily = theme.typeface?.let { FontFamily(it) },
+                // In a right-to-left text, a parenthesis would look like the opposite one.
+                textDirection = TextDirection.Ltr,
             ),
         )
     }

@@ -32,8 +32,9 @@ public class AleaKeyboard(public val config: AleaConfig = AleaConfig()) {
      * button, and clears it when hidden: do not set your own on that field.
      */
     public fun attachTo(editText: EditText) {
-        val session = start(FieldTarget(editText))
-        val presenter = FieldPresenter(editText, KeyboardView(editText.context, session, config))
+        lateinit var presenter: FieldPresenter
+        val session = start(FieldTarget(editText) { presenter.dismiss() })
+        presenter = FieldPresenter(editText, KeyboardView(editText.context, session, config))
         presenter.start()
         stop = presenter::stop
     }
