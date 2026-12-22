@@ -18,7 +18,7 @@ plugins {
 
 subprojects {
     group = "io.github.omerinero"
-    version = "1.3.0"
+    version = "1.4.0"
 }
 
 // Maven Central: `publishAllPublicationsToStagingRepository` writes the artifacts, their checksums, and,

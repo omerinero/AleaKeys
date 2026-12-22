@@ -29,6 +29,7 @@ different each time.
 - Shuffle policies: `never`, `onShow` (default), `onEachWord`, `onEachKeystroke`. Except with `never`, the
   keys also move after every accepted input.
 - Optional key that lets users shuffle the keys themselves, next to the other keys or as an icon above them.
+- PIN indicator: one dot per character, with an error state.
 - Screen capture protection by default: blocked on Android, labels hidden while recording on iOS.
 - UIKit and SwiftUI on iOS, Views and Compose on Android, with the same API names.
 - No dependencies beyond the platform, and Jetpack Compose for the Compose module.
@@ -44,7 +45,7 @@ different each time.
 **Swift Package Manager**
 
 ```swift
-.package(url: "https://github.com/omerinero/AleaKeys.git", from: "1.3.0")
+.package(url: "https://github.com/omerinero/AleaKeys.git", from: "1.4.0")
 ```
 
 Add the `AleaKeys` product, and `AleaKeysSwiftUI` for SwiftUI.
@@ -74,9 +75,9 @@ android {
 
 dependencies {
     // Views (EditText, ViewGroup):
-    implementation("io.github.omerinero:aleakeys-core:1.3.0")
+    implementation("io.github.omerinero:aleakeys-core:1.4.0")
     // Jetpack Compose. It includes aleakeys-core, so this line alone is enough:
-    implementation("io.github.omerinero:aleakeys-compose:1.3.0")
+    implementation("io.github.omerinero:aleakeys-compose:1.4.0")
 }
 ```
 
@@ -84,7 +85,7 @@ With a version catalog, in `gradle/libs.versions.toml`:
 
 ```toml
 [versions]
-aleakeys = "1.3.0"
+aleakeys = "1.4.0"
 
 [libraries]
 aleakeys-core = { module = "io.github.omerinero:aleakeys-core", version.ref = "aleakeys" }
@@ -146,21 +147,31 @@ AleaSecureKeyboard(state = rememberAleaKeyboardState(AleaConfig(AleaProfile.Pin)
 }
 ```
 
-An icon above the keys that shuffles them:
+A PIN indicator, and an icon above the keys that shuffles them:
 
 ```swift
+let indicator = AleaPinIndicatorView(capacity: 6)
 let keyboard = AleaKeyboard(config: AleaConfig(showReshuffleKey: true, reshuffleKeyPosition: .top))
+keyboard.onEvent = { event in
+    if case .inputChanged(let length) = event { indicator.length = length }
+}
+indicator.isError = true // after a wrong PIN; set it to false when the user types again
 ```
 
 ```kotlin
+val indicator = AleaPinIndicatorView(context, capacity = 6)
 val keyboard = AleaKeyboard(
     AleaConfig(showReshuffleKey = true, reshuffleKeyPosition = AleaReshuffleKeyPosition.Top),
 )
+keyboard.onEvent = { event ->
+    if (event is AleaEvent.InputChanged) indicator.length = event.length
+}
+indicator.isError = true // after a wrong PIN; set it to false when the user types again
 ```
 
 The example apps in `ios/Example` and `android/sample` show every mode.
 
-## API at a glance (1.3.0)
+## API at a glance (1.4.0)
 
 The same names on both platforms. `kb` is an `AleaKeyboard`, `pin` an `AleaSecureBuffer`.
 
@@ -193,6 +204,13 @@ The same names on both platforms. `kb` is an `AleaKeyboard`, `pin` an `AleaSecur
 | `content.aleaKeyboard(kb) { pin in … }` | `AleaSecureKeyboard(state = s) { pin -> … }` | The keyboard in secure mode. The closure gets an `AleaSecureBuffer`. |
 | — | `rememberAleaKeyboardState(config)`, `s.reshuffle()` | Keeps the keyboard across recompositions. Moves its keys. |
 
+**PIN indicator**
+
+| iOS | Android | Result |
+|-----|---------|--------|
+| `AleaPinIndicatorView(capacity: 6)` | `AleaPinIndicatorView(context, capacity = 6)` | Six empty dots. Set `length` to fill them and `isError` to show an error. It never receives the characters. |
+| `AleaPinIndicator(length: 3, capacity: 6, isError: false)` | `AleaPinIndicator(length = 3, capacity = 6, isError = false)` | The same for SwiftUI and Compose. |
+
 **Profiles**: `AleaConfig(profile:)` sets these defaults. Every value can be overridden.
 
 | Profile | Keys | Length in secure mode | Action key | Shift and page keys shuffled | Space and new line | Reshuffle key |
@@ -207,6 +225,8 @@ there is no vibration. Holding delete repeats it. `reshuffleKeyPosition` is `inl
 Screen capture is limited: Android blocks screenshots and recordings of the window while the keyboard is
 visible. iOS hides the key labels while the screen is recorded or mirrored, but cannot block screenshots. The
 documentation comments in the code describe every type and parameter.
+
+In landscape, the letter keyboard takes most of the height of a phone: put your content in a scroll view.
 
 ## License
 

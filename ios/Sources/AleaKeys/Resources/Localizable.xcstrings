@@ -1,6 +1,9 @@
 {
   "sourceLanguage" : "en",
   "strings" : {
+    "%lld of %lld characters entered" : {
+      "comment" : "Accessibility label of the dots that show the length of a PIN. The first number is the length, the second one the number of dots."
+    },
     "Caps lock on" : {
       "comment" : "Accessibility label of the shift key while every letter is uppercase."
     },
@@ -12,6 +15,9 @@
     },
     "Digits" : {
       "comment" : "Accessibility label of the key that opens the page of digits."
+    },
+    "Incorrect. %@" : {
+      "comment" : "Accessibility label of the dots after a wrong PIN. The argument is the label that they have without an error."
     },
     "Letters" : {
       "comment" : "Accessibility label of the key that opens the page of letters."

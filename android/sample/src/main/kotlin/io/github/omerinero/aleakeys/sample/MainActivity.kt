@@ -7,21 +7,16 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
-import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.systemBarsPadding
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicText
 import androidx.compose.foundation.text.BasicTextField
@@ -50,6 +45,7 @@ import io.github.omerinero.aleakeys.AleaConfig
 import io.github.omerinero.aleakeys.AleaEvent
 import io.github.omerinero.aleakeys.AleaFieldKeyboard
 import io.github.omerinero.aleakeys.AleaKeyboard
+import io.github.omerinero.aleakeys.AleaPinIndicator
 import io.github.omerinero.aleakeys.AleaProfile
 import io.github.omerinero.aleakeys.AleaReshuffleKeyPosition
 import io.github.omerinero.aleakeys.AleaSecureKeyboard
@@ -59,6 +55,9 @@ import io.github.omerinero.aleakeys.rememberAleaKeyboardState
 
 /** Applied to every keyboard of the sample. Change it to compare the policies. */
 private val shuffle = AleaShuffle.OnShow
+
+/** The PIN that the sample accepts, 1234. */
+private val demoPin = byteArrayOf(49, 50, 51, 52)
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -75,7 +74,7 @@ private fun SampleScreen() {
     val focusManager = LocalFocusManager.current
     val message = rememberTextFieldState()
     var isWritingMessage by remember { mutableStateOf(false) }
-    var status by remember { mutableStateOf("Enter a 4 to 6 digit PIN") }
+    var status by remember { mutableStateOf("Enter the PIN: 1234") }
 
     Column(
         modifier = Modifier.fillMaxSize().systemBarsPadding(),
@@ -133,7 +132,7 @@ private fun SampleScreen() {
                 },
             )
         } else {
-            PinPad(foreground, onStatusChange = { status = it })
+            PinPad(onStatusChange = { status = it })
         }
     }
 }
@@ -154,17 +153,10 @@ private fun AleaEditText(hint: String, inputType: Int, config: AleaConfig) {
 
 /** Secure mode: the PIN is delivered as wipeable bytes and never becomes a string. */
 @Composable
-private fun ColumnScope.PinPad(foreground: Color, onStatusChange: (String) -> Unit) {
+private fun ColumnScope.PinPad(onStatusChange: (String) -> Unit) {
     var pinLength by remember { mutableIntStateOf(0) }
-    Row(
-        modifier = Modifier.semantics { contentDescription = "$pinLength digits entered" },
-        horizontalArrangement = Arrangement.spacedBy(16.dp),
-    ) {
-        repeat(6) { index ->
-            val alpha = if (index < pinLength) 1f else 0.2f
-            Box(Modifier.size(14.dp).background(foreground.copy(alpha = alpha), CircleShape))
-        }
-    }
+    var isWrong by remember { mutableStateOf(false) }
+    AleaPinIndicator(length = pinLength, capacity = AleaProfile.Pin.defaultLength.last, isError = isWrong)
     Spacer(Modifier.weight(1f))
     AleaSecureKeyboard(
         state = rememberAleaKeyboardState(
@@ -175,11 +167,18 @@ private fun ColumnScope.PinPad(foreground: Color, onStatusChange: (String) -> Un
                 reshuffleKeyPosition = AleaReshuffleKeyPosition.Top,
             ),
         ),
-        onEvent = { if (it is AleaEvent.InputChanged) pinLength = it.length },
+        onEvent = {
+            if (it is AleaEvent.InputChanged) {
+                pinLength = it.length
+                // The error stays until the user starts again.
+                if (it.length > 0) isWrong = false
+            }
+        },
         onSubmit = { pin ->
-            // A real app would verify the bytes here.
-            onStatusChange("PIN received (${pin.size} digits)")
+            // A real app would verify the bytes somewhere else.
+            isWrong = !pin.withBytes { it.contentEquals(demoPin) }
             pin.wipe()
+            onStatusChange(if (isWrong) "Wrong PIN" else "Correct PIN")
         },
     )
 }

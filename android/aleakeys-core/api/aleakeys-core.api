@@ -129,6 +129,16 @@ public final class io/github/omerinero/aleakeys/AleaLayout : java/lang/Enum {
 	public static fun values ()[Lio/github/omerinero/aleakeys/AleaLayout;
 }
 
+public final class io/github/omerinero/aleakeys/AleaPinIndicatorView : android/view/View {
+	public fun <init> (Landroid/content/Context;ILio/github/omerinero/aleakeys/AleaTheme;)V
+	public synthetic fun <init> (Landroid/content/Context;ILio/github/omerinero/aleakeys/AleaTheme;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun getCapacity ()I
+	public final fun getLength ()I
+	public final fun isError ()Z
+	public final fun setError (Z)V
+	public final fun setLength (I)V
+}
+
 public final class io/github/omerinero/aleakeys/AleaProfile : java/lang/Enum {
 	public static final field Message Lio/github/omerinero/aleakeys/AleaProfile;
 	public static final field Password Lio/github/omerinero/aleakeys/AleaProfile;

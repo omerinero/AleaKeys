@@ -17,3 +17,7 @@ public final class io/github/omerinero/aleakeys/AleaKeyboardsKt {
 	public static final fun WithoutSystemKeyboard (Lkotlin/jvm/functions/Function2;Landroidx/compose/runtime/Composer;I)V
 }
 
+public final class io/github/omerinero/aleakeys/AleaPinIndicatorKt {
+	public static final fun AleaPinIndicator (IILandroidx/compose/ui/Modifier;ZLio/github/omerinero/aleakeys/AleaTheme;Landroidx/compose/runtime/Composer;II)V
+}
+
