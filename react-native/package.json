@@ -1,0 +1,72 @@
+{
+  "name": "aleakeys-react-native",
+  "version": "1.5.0",
+  "description": "In-app keyboard with randomized key positions for React Native. Protects PIN and password entry from video-based keystroke inference.",
+  "keywords": ["react-native", "ios", "android", "keyboard", "pin", "password", "security"],
+  "license": "Apache-2.0",
+  "author": "Oriol Merinero",
+  "homepage": "https://github.com/omerinero/AleaKeys/tree/main/react-native#readme",
+  "bugs": "https://github.com/omerinero/AleaKeys/issues",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/omerinero/AleaKeys.git",
+    "directory": "react-native"
+  },
+  "main": "src/index.ts",
+  "types": "lib/index.d.ts",
+  "files": [
+    "src",
+    "!src/__tests__",
+    "lib",
+    "ios",
+    "android/build.gradle",
+    "android/src",
+    "AleaKeysReactNative.podspec",
+    "Package.swift"
+  ],
+  "scripts": {
+    "test": "jest",
+    "typecheck": "tsc --noEmit -p . && tsc --noEmit -p example",
+    "types": "tsc -p tsconfig.build.json",
+    "prepack": "npm run types"
+  },
+  "peerDependencies": {
+    "react": "^19.3.0",
+    "react-native": ">=0.89.0"
+  },
+  "devDependencies": {
+    "@babel/core": "^7.29.0",
+    "@react-native/babel-preset": "0.89.1",
+    "@react-native/jest-preset": "0.89.1",
+    "@react-native/typescript-config": "0.89.1",
+    "@types/jest": "^29.5.14",
+    "@types/react": "^19.2.0",
+    "@types/react-test-renderer": "^19.1.0",
+    "jest": "^29.7.0",
+    "react": "19.3.0",
+    "react-native": "0.89.1",
+    "react-test-renderer": "19.3.0",
+    "typescript": "^7.1.2"
+  },
+  "workspaces": ["example"],
+  "codegenConfig": {
+    "name": "AleaKeysSpec",
+    "type": "components",
+    "jsSrcsDir": "src",
+    "android": {
+      "javaPackageName": "io.github.omerinero.aleakeys.reactnative"
+    },
+    "ios": {
+      "componentProvider": {
+        "AleaKeyboardView": "AleaKeyboardView"
+      }
+    }
+  },
+  "swiftpmConfig": {
+    "name": "AleaKeysReactNative"
+  },
+  "jest": {
+    "preset": "@react-native/jest-preset",
+    "modulePathIgnorePatterns": ["<rootDir>/example/", "<rootDir>/lib/"]
+  }
+}

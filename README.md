@@ -33,6 +33,7 @@ different each time.
 - 17 languages, and digits in the numerals of the user's language.
 - Screen capture protection by default: blocked on Android, labels hidden while recording on iOS.
 - UIKit and SwiftUI on iOS, Views and Compose on Android, with the same API names.
+- Wrapper for [React Native](react-native/README.md).
 - No dependencies beyond the platform, and Jetpack Compose for the Compose module.
 
 ## Requirements
