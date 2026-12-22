@@ -40,7 +40,45 @@ public data class AleaConfig(
     val theme: AleaTheme = AleaTheme(),
     val reshuffleKeyPosition: AleaReshuffleKeyPosition = AleaReshuffleKeyPosition.Inline,
     val numerals: AleaNumerals = AleaNumerals.Automatic,
-)
+) {
+    @Deprecated("Only for code compiled with version 1.0.0", level = DeprecationLevel.HIDDEN)
+    public constructor(
+        profile: AleaProfile = AleaProfile.Pin,
+        layout: AleaLayout = if (profile == AleaProfile.Pin) AleaLayout.Numeric else AleaLayout.Alphanumeric,
+        shuffle: AleaShuffle = AleaShuffle.OnShow,
+        shuffleModifierKeys: Boolean = profile == AleaProfile.Password,
+        showSpaceKey: Boolean = profile == AleaProfile.Message,
+        shuffleSpace: Boolean = false,
+        showNewlineKey: Boolean = profile == AleaProfile.Message,
+        showReshuffleKey: Boolean = profile != AleaProfile.Pin,
+        actionKey: AleaActionKey = if (profile == AleaProfile.Message) AleaActionKey.Send else AleaActionKey.Confirm,
+        haptics: AleaHaptics = AleaHaptics.None,
+        blockScreenCapture: Boolean = true,
+        theme: AleaTheme = AleaTheme(),
+    ) : this(
+        profile, layout, shuffle, shuffleModifierKeys, showSpaceKey, shuffleSpace, showNewlineKey, showReshuffleKey,
+        actionKey, haptics, blockScreenCapture, theme, AleaReshuffleKeyPosition.Inline, AleaNumerals.Automatic,
+    )
+
+    @Deprecated("Only for code compiled with version 1.0.0", level = DeprecationLevel.HIDDEN)
+    public fun copy(
+        profile: AleaProfile = this.profile,
+        layout: AleaLayout = this.layout,
+        shuffle: AleaShuffle = this.shuffle,
+        shuffleModifierKeys: Boolean = this.shuffleModifierKeys,
+        showSpaceKey: Boolean = this.showSpaceKey,
+        shuffleSpace: Boolean = this.shuffleSpace,
+        showNewlineKey: Boolean = this.showNewlineKey,
+        showReshuffleKey: Boolean = this.showReshuffleKey,
+        actionKey: AleaActionKey = this.actionKey,
+        haptics: AleaHaptics = this.haptics,
+        blockScreenCapture: Boolean = this.blockScreenCapture,
+        theme: AleaTheme = this.theme,
+    ): AleaConfig = AleaConfig(
+        profile, layout, shuffle, shuffleModifierKeys, showSpaceKey, shuffleSpace, showNewlineKey, showReshuffleKey,
+        actionKey, haptics, blockScreenCapture, theme, reshuffleKeyPosition, numerals,
+    )
+}
 
 /** The set of keys. */
 public enum class AleaLayout {

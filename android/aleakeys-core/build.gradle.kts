@@ -71,6 +71,10 @@ kotlin {
 }
 
 dependencies {
+    constraints {
+        // The Compose module uses the internals of this one: an app must have the same version of both.
+        api(project(":aleakeys-compose"))
+    }
     testImplementation(libs.junit)
     testImplementation(libs.json)
     androidTestImplementation(libs.junit)
