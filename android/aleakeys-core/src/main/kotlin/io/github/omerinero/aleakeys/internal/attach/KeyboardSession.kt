@@ -45,13 +45,20 @@ public class KeyboardSession(
         val previousLength = target.length
         val previousState = machine.state
         val events = mutableListOf<AleaEvent>()
-        val effects = machine.handle(event)
-        for (effect in effects) {
+        val effects = ArrayDeque(machine.handle(event))
+        // Accepting the input is another event of the machine, whose effects run in this same pass.
+        fun submit(dismiss: Boolean, accepted: AleaEvent) {
+            if (!target.submit(dismiss)) return
+            events += accepted
+            effects += machine.handle(KeyboardEvent.InputAccepted)
+        }
+        while (effects.isNotEmpty()) {
+            val effect = effects.removeFirst()
             when (effect) {
                 is KeyboardEffect.DeliverBytes -> target.deliver(effect.bytes)
                 KeyboardEffect.DeleteLast -> target.deleteLast()
-                KeyboardEffect.Submit -> if (target.submit(dismiss = true)) events += AleaEvent.Confirmed
-                KeyboardEffect.Send -> if (target.submit(dismiss = false)) events += AleaEvent.SendRequested
+                KeyboardEffect.Submit -> submit(dismiss = true, AleaEvent.Confirmed)
+                KeyboardEffect.Send -> submit(dismiss = false, AleaEvent.SendRequested)
                 // Reported first, when the UI already shows the new positions.
                 KeyboardEffect.Reshuffle -> events.add(0, AleaEvent.Reshuffled)
             }

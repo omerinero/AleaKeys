@@ -1,10 +1,13 @@
 [versions]
 agp = "9.5.3"
 kotlin = "2.5.0"
+# Language and standard library of the library modules, the oldest that the compiler supports. Apps need the
+# previous Kotlin (2.2) or a newer one.
+kotlin-library = "2.3.0"
 compose-bom = "2026.12.00"
 # Oldest Compose that aleakeys-compose supports. Apps may use newer versions.
 compose-library = "1.9.5"
-activity = "1.13.0"
+activity = "1.13.1"
 junit = "4.13.2"
 json = "20261213"
 androidx-test-runner = "1.7.0"

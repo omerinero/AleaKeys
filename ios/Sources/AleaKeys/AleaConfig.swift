@@ -29,6 +29,10 @@ public struct AleaConfig: Sendable {
     public var blockScreenCapture: Bool
     /// Colors, font, and sizes.
     public var theme: AleaTheme
+    /// Where the reshuffle key is, if `showReshuffleKey` shows it. Default: `inline`.
+    public var reshuffleKeyPosition: AleaReshuffleKeyPosition
+    /// How digits are drawn. The input is always ASCII. Default: `automatic`.
+    public var numerals: AleaNumerals
 
     /// Arguments left as `nil` take the value of `profile`.
     public init(
@@ -43,7 +47,9 @@ public struct AleaConfig: Sendable {
         actionKey: AleaActionKey? = nil,
         haptics: AleaHaptics = .none,
         blockScreenCapture: Bool = true,
-        theme: AleaTheme = AleaTheme()
+        theme: AleaTheme = AleaTheme(),
+        reshuffleKeyPosition: AleaReshuffleKeyPosition = .inline,
+        numerals: AleaNumerals = .automatic
     ) {
         self.profile = profile
         self.layout = layout ?? (profile == .pin ? .numeric : .alphanumeric)
@@ -57,6 +63,8 @@ public struct AleaConfig: Sendable {
         self.haptics = haptics
         self.blockScreenCapture = blockScreenCapture
         self.theme = theme
+        self.reshuffleKeyPosition = reshuffleKeyPosition
+        self.numerals = numerals
     }
 }
 
@@ -70,14 +78,15 @@ public enum AleaLayout: Sendable {
 
 /// When the keys move to new positions.
 ///
-/// Except with `never`, changing pages also shuffles the new page.
+/// Except with `never`, changing pages also shuffles the new page, and the keys move after every
+/// accepted input, so the next one does not use the same positions.
 public enum AleaShuffle: Sendable, CaseIterable {
     /// Fixed layout. **It does not protect against video-based keystroke inference**, because finger
     /// positions map directly to keys.
     case never
-    /// New positions every time the keyboard is shown. While it stays visible, a repeated character
-    /// is a repeated finger position, and later inputs use the same positions unless `reshuffle()` is
-    /// called. Long text can be recovered by letter frequency: use `onEachWord` for it.
+    /// New positions every time the keyboard is shown and after every accepted input. Within an input,
+    /// a repeated character is a repeated finger position. Long text can be recovered by letter
+    /// frequency: use `onEachWord` for it.
     case onShow
     /// Like `onShow`, and also after every space or new line.
     case onEachWord
@@ -99,4 +108,20 @@ public enum AleaHaptics: Sendable {
     case none
     /// The same vibration for every key.
     case uniform
+}
+
+/// Where the reshuffle key is.
+public enum AleaReshuffleKeyPosition: Sendable {
+    /// Among the keys that do not move.
+    case inline
+    /// An icon in a bar above the keys.
+    case top
+}
+
+/// How digits are drawn. Only the labels change: the input is always ASCII.
+public enum AleaNumerals: Sendable {
+    /// The default digits of the locale, such as ٠١٢٣ in Egypt.
+    case automatic
+    /// Always 0 to 9.
+    case latin
 }

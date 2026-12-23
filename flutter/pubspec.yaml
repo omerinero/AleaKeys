@@ -1,0 +1,33 @@
+name: aleakeys
+description: In-app keyboard with shuffled keys, so a video of the hands can't reveal a PIN or password.
+version: 1.5.0
+homepage: https://github.com/omerinero/AleaKeys
+repository: https://github.com/omerinero/AleaKeys/tree/main/flutter
+issue_tracker: https://github.com/omerinero/AleaKeys/issues
+topics:
+  - keyboard
+  - pin
+  - password
+  - security
+
+environment:
+  sdk: ^3.11.0
+  flutter: ">=3.44.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+dev_dependencies:
+  flutter_lints: ^6.0.0
+  flutter_test:
+    sdk: flutter
+
+flutter:
+  plugin:
+    platforms:
+      android:
+        package: io.github.omerinero.aleakeys.flutter
+        pluginClass: AleaKeysPlugin
+      ios:
+        pluginClass: AleaKeysPlugin

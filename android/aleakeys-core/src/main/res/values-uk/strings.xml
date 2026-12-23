@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="aleakeys_delete">Видалити</string>
+    <string name="aleakeys_confirm">Підтвердити</string>
+    <string name="aleakeys_send">Надіслати</string>
+    <string name="aleakeys_reshuffle">Перемішати клавіші</string>
+    <string name="aleakeys_space">Пробіл</string>
+    <string name="aleakeys_newline">Новий рядок</string>
+    <string name="aleakeys_shift">Shift</string>
+    <string name="aleakeys_shift_on">Shift увімкнено</string>
+    <string name="aleakeys_caps_lock_on">Caps Lock увімкнено</string>
+    <string name="aleakeys_letters">Літери</string>
+    <string name="aleakeys_digits">Цифри</string>
+    <string name="aleakeys_symbols">Символи</string>
+    <string name="aleakeys_pin_length">Введено символів: %1$d з %2$d</string>
+    <string name="aleakeys_pin_incorrect">Неправильно. %1$s</string>
+</resources>

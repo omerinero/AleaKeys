@@ -9,18 +9,17 @@ final class KeyGridView: UIView {
     private let haptics: UIImpactFeedbackGenerator?
     private let touchGuard = TouchGuard()
     private var keyViews: [KeyView] = []
+    private var numerals: Numerals
 
     init(session: KeyboardSession, config: AleaConfig) {
         self.session = session
         self.config = config
         metrics = KeyboardMetrics(theme: config.theme)
+        numerals = Numerals(config.numerals, locale: .current)
         haptics = config.haptics == .uniform ? UIImpactFeedbackGenerator(style: .light) : nil
         super.init(frame: .zero)
 
-        let (spacing, state) = (config.theme.keySpacing, session.state)
-        // The same for every page.
-        let totalHeight = state.rows.map { metrics.keyHeight(of: $0, in: state) + spacing }.reduce(-spacing, +)
-        let height = heightAnchor.constraint(equalToConstant: totalHeight)
+        let height = heightAnchor.constraint(equalToConstant: metrics.totalHeight(in: session.state))
         height.priority = .required - 1
         height.isActive = true
 
@@ -37,7 +36,10 @@ final class KeyGridView: UIView {
 
     override func didMoveToWindow() {
         super.didMoveToWindow()
-        if window != nil { updateKeys() }
+        guard window != nil else { return }
+        // The region may have changed in Settings.
+        numerals = Numerals(config.numerals, locale: .current)
+        updateKeys()
     }
 
     override func layoutSubviews() {
@@ -46,13 +48,19 @@ final class KeyGridView: UIView {
         let isRightToLeft = effectiveUserInterfaceLayoutDirection == .rightToLeft
         var views = keyViews.makeIterator()
         var y: CGFloat = 0
-        for row in state.rows {
+        for (index, row) in state.rows.enumerated() {
+            let height = metrics.rowHeight(at: index, in: state)
+            defer { y += height + spacing }
+            if index == 0, state.hasTopBar {
+                let left = isRightToLeft ? 0 : bounds.width - height
+                views.next()?.frame = CGRect(x: left, y: y, width: height, height: height)
+                continue
+            }
             let widths = row.keys.map { CGFloat(row.width(of: $0)) }
             let total = widths.reduce(0, +)
             let columns = row.hasFixedKeys ? total : CGFloat(state.columns)
             // Includes the gap after the key, so a wide key also takes those between the keys it replaces.
             let columnWidth = (bounds.width + spacing) / columns
-            let height = metrics.keyHeight(of: row, in: state)
             var x = (columns - total) / 2 * columnWidth
             for keyWidth in widths {
                 let width = max(0, keyWidth * columnWidth - spacing)
@@ -61,7 +69,6 @@ final class KeyGridView: UIView {
                 views.next()?.frame = CGRect(x: left, y: y, width: width, height: height)
                 x += keyWidth * columnWidth
             }
-            y += height + spacing
         }
     }
 
@@ -69,19 +76,27 @@ final class KeyGridView: UIView {
         let keys = session.state.rows.flatMap(\.keys)
         while keyViews.count > keys.count { keyViews.removeLast().removeFromSuperview() }
         while keyViews.count < keys.count {
-            let view = KeyView(theme: config.theme, touchGuard: touchGuard) { [weak self] in self?.press($0) }
+            let view = KeyView(theme: config.theme, touchGuard: touchGuard) { [weak self] key, isRepeated in
+                self?.press(key, isRepeated: isRepeated)
+            }
             addSubview(view)
             keyViews.append(view)
         }
         let isHidden = config.blockScreenCapture && traitCollection.sceneCaptureState == .active
-        for (view, key) in zip(keyViews, keys) {
-            view.show(key, shift: session.state.shift, isContentHidden: isHidden)
+        for (index, (view, key)) in zip(keyViews, keys).enumerated() {
+            view.show(
+                key,
+                shift: session.state.shift,
+                numerals: numerals,
+                isInTopBar: index == 0 && session.state.hasTopBar,
+                isContentHidden: isHidden
+            )
         }
         setNeedsLayout()
     }
 
-    private func press(_ key: Key) {
-        haptics?.impactOccurred()
+    private func press(_ key: Key, isRepeated: Bool) {
+        if !isRepeated { haptics?.impactOccurred() }
         session.press(key)
     }
 }

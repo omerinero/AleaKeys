@@ -1,0 +1,31 @@
+buildscript {
+    ext {
+        buildToolsVersion = "37.0.0"
+        minSdkVersion = 26
+        compileSdkVersion = 37
+        targetSdkVersion = 37
+        ndkVersion = "28.2.13676358"
+        kotlinVersion = "2.3.21"
+    }
+    repositories {
+        google()
+        mavenCentral()
+    }
+    dependencies {
+        classpath("com.android.tools.build:gradle")
+        classpath("com.facebook.react:react-native-gradle-plugin")
+        classpath("org.jetbrains.kotlin:kotlin-gradle-plugin")
+    }
+}
+
+apply plugin: "com.facebook.react.rootproject"
+
+// -PaleakeysMavenRepo=<folder>: a local Maven repository with the native library, to develop both together.
+def localRepo = providers.gradleProperty("aleakeysMavenRepo").orNull
+if (localRepo != null) {
+    allprojects {
+        repositories {
+            maven { url = uri(localRepo) }
+        }
+    }
+}

@@ -1,3 +1,5 @@
+import org.jetbrains.kotlin.gradle.dsl.KotlinVersion
+
 plugins {
     alias(libs.plugins.android.library)
     `maven-publish`
@@ -48,6 +50,7 @@ android {
     }
     // The tests run the shared test vectors.
     sourceSets["test"].resources.directories.add("../../test-resources")
+    sourceSets["androidTest"].resources.directories.add("../../test-resources")
     publishing {
         singleVariant("release") {
             withSourcesJar()
@@ -58,12 +61,20 @@ android {
 
 kotlin {
     explicitApi()
+    // An app cannot read classes, or a standard library, compiled for a much newer Kotlin than its own.
+    coreLibrariesVersion = libs.versions.kotlin.library.get()
     compilerOptions {
+        languageVersion = KotlinVersion.fromVersion(libs.versions.kotlin.library.get().substringBeforeLast("."))
+        apiVersion = languageVersion
         optIn.add("io.github.omerinero.aleakeys.internal.InternalAleaKeysApi")
     }
 }
 
 dependencies {
+    constraints {
+        // The Compose module uses the internals of this one: an app must have the same version of both.
+        api(project(":aleakeys-compose"))
+    }
     testImplementation(libs.junit)
     testImplementation(libs.json)
     androidTestImplementation(libs.junit)

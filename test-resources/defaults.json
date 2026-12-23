@@ -10,7 +10,9 @@
     "showReshuffleKey": {"pin": false, "password": true, "message": true},
     "actionKey": {"pin": "confirm", "password": "confirm", "message": "send"},
     "haptics": "none",
-    "blockScreenCapture": true
+    "blockScreenCapture": true,
+    "reshuffleKeyPosition": "inline",
+    "numerals": "automatic"
   },
   "AleaProfile": {
     "defaultLength": {"pin": "4...6", "password": "1...128", "message": "1...4096"}
@@ -20,5 +22,9 @@
     "keyHeight": 52,
     "keySpacing": 6,
     "cornerRadius": 8
+  },
+  "DeleteRepeat": {
+    "delayMilliseconds": 500,
+    "intervalMilliseconds": 100
   }
 }

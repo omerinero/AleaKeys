@@ -87,6 +87,51 @@
         {"action": "up", "pointer": 2, "key": "c", "expected": true}
       ]
     },
+    {
+      "name": "holding delete repeats it, and lifting the finger does not press it again",
+      "steps": [
+        {"action": "down", "pointer": 0, "key": "delete", "expected": true},
+        {"action": "hold", "pointer": 0, "key": "delete", "expected": true},
+        {"action": "hold", "pointer": 0, "key": "delete", "expected": true},
+        {"action": "up", "pointer": 0, "key": "delete", "expected": false},
+        {"action": "down", "pointer": 0, "key": "delete", "expected": true},
+        {"action": "up", "pointer": 0, "key": "delete", "expected": true}
+      ]
+    },
+    {
+      "name": "other keys do not repeat, and are pressed when the finger is lifted",
+      "steps": [
+        {"action": "down", "pointer": 0, "key": "a", "expected": true},
+        {"action": "hold", "pointer": 0, "key": "a", "expected": false},
+        {"action": "up", "pointer": 0, "key": "a", "expected": true}
+      ]
+    },
+    {
+      "name": "holding delete after moving away from it",
+      "steps": [
+        {"action": "down", "pointer": 0, "key": "delete", "expected": true},
+        {"action": "hold", "pointer": 0, "key": null, "expected": false},
+        {"action": "up", "pointer": 0, "key": "delete", "expected": true}
+      ]
+    },
+    {
+      "name": "holding delete after it was cancelled",
+      "steps": [
+        {"action": "down", "pointer": 0, "key": "delete", "expected": true},
+        {"action": "hold", "pointer": 0, "key": "delete", "expected": true},
+        {"action": "cancel", "pointer": 0},
+        {"action": "hold", "pointer": 0, "key": "delete", "expected": false}
+      ]
+    },
+    {
+      "name": "an ignored finger does not repeat delete",
+      "steps": [
+        {"action": "down", "pointer": 0, "key": "a", "expected": true},
+        {"action": "down", "pointer": 1, "key": "delete", "expected": false},
+        {"action": "hold", "pointer": 1, "key": "delete", "expected": false},
+        {"action": "up", "pointer": 0, "key": "a", "expected": true}
+      ]
+    },
     {"name": "up without down", "steps": [{"action": "up", "pointer": 0, "key": "a", "expected": false}]}
   ]
 }

@@ -3,6 +3,7 @@ package io.github.omerinero.aleakeys
 import android.app.Activity
 import android.content.Intent
 import android.view.KeyEvent
+import android.view.View
 import android.widget.EditText
 import android.widget.FrameLayout
 import android.widget.LinearLayout
@@ -16,7 +17,7 @@ import org.junit.Test
 /** Hosts a field in an app that does not use back callbacks. */
 class BackKeyActivity : Activity()
 
-/** Back closes the keyboard of a field and leaves the screen open. */
+/** Back and Confirm close the keyboard of a field and leave the screen open. */
 class BackTest {
     private val instrumentation = InstrumentationRegistry.getInstrumentation()
     private lateinit var activity: Activity
@@ -32,11 +33,23 @@ class BackTest {
     @Test
     fun backClosesTheKeyboardWithoutBackCallbacks() = checkBack(BackKeyActivity::class.java)
 
-    private fun checkBack(activityClass: Class<out Activity>) {
+    @Test
+    fun confirmClosesTheKeyboard() = check(Activity::class.java) {
+        instrumentation.runOnMainSync {
+            val views = arrayListOf<View>()
+            content.findViewsWithText(views, "Confirm", View.FIND_VIEWS_WITH_CONTENT_DESCRIPTION)
+            views.single().performClick()
+        }
+    }
+
+    private fun checkBack(activityClass: Class<out Activity>) =
+        check(activityClass) { instrumentation.sendKeyDownUpSync(KeyEvent.KEYCODE_BACK) }
+
+    private fun check(activityClass: Class<out Activity>, close: () -> Unit) {
         open(activityClass)
         assertEquals("keyboard shown", 2, content.childCount)
 
-        instrumentation.sendKeyDownUpSync(KeyEvent.KEYCODE_BACK)
+        close()
         instrumentation.waitForIdleSync()
 
         assertEquals("keyboard hidden", 1, content.childCount)

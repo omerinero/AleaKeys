@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="aleakeys_delete">删除</string>
+    <string name="aleakeys_confirm">确认</string>
+    <string name="aleakeys_send">发送</string>
+    <string name="aleakeys_reshuffle">打乱按键</string>
+    <string name="aleakeys_space">空格</string>
+    <string name="aleakeys_newline">换行</string>
+    <string name="aleakeys_shift">Shift</string>
+    <string name="aleakeys_shift_on">Shift 已开启</string>
+    <string name="aleakeys_caps_lock_on">大写锁定已开启</string>
+    <string name="aleakeys_letters">字母</string>
+    <string name="aleakeys_digits">数字</string>
+    <string name="aleakeys_symbols">符号</string>
+    <string name="aleakeys_pin_length">已输入 %1$d 个字符，共 %2$d 个</string>
+    <string name="aleakeys_pin_incorrect">错误。%1$s</string>
+</resources>

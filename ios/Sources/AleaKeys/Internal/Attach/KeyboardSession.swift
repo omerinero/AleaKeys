@@ -41,21 +41,33 @@ final class KeyboardSession {
     private func handle(_ event: KeyboardEvent) {
         let previousLength = target.length
         let previousState = machine.state
+        let events = run(machine.handle(event))
+        if machine.state != previousState { onStateChanged?() }
+        events.forEach { onEvent?($0) }
+        reportLength(previousLength: previousLength)
+    }
+
+    /// Returns what to report to the app, in order.
+    private func run(_ effects: [KeyboardEffect]) -> [AleaEvent] {
+        var effects = effects
         var events: [AleaEvent] = []
-        let effects = machine.handle(event)
-        for effect in effects {
-            switch effect {
+        while !effects.isEmpty {
+            switch effects.removeFirst() {
             case .deliverBytes(let bytes): target.deliver(bytes)
             case .deleteLast: target.deleteLast()
-            case .submit: if target.submit(dismiss: true) { events.append(.confirmed) }
-            case .send: if target.submit(dismiss: false) { events.append(.sendRequested) }
+            case .submit:
+                guard target.submit(dismiss: true) else { continue }
+                events.append(.confirmed)
+                effects += machine.handle(.inputAccepted)
+            case .send:
+                guard target.submit(dismiss: false) else { continue }
+                events.append(.sendRequested)
+                effects += machine.handle(.inputAccepted)
             // Reported first, when the UI already shows the new positions.
             case .reshuffle: events.insert(.reshuffled, at: 0)
             }
         }
-        if machine.state != previousState { onStateChanged?() }
-        events.forEach { onEvent?($0) }
-        reportLength(previousLength: previousLength)
+        return events
     }
 
     private func reportLength(previousLength: Int) {

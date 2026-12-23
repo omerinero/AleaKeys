@@ -56,10 +56,10 @@
         "profile": "pin"
       },
       "length": [4, 6],
-      "randomBytes": "947d64e81cfde2e420",
+      "randomBytes": "947d64e81cfde2e420bf9606d4e5e0784a73",
       "presses": ["1", "2", "3", "4", "confirm"],
       "submissions": ["31323334"],
-      "events": ["inputChanged:1", "inputChanged:2", "inputChanged:3", "inputChanged:4", "confirmed", "inputChanged:0"]
+      "events": ["inputChanged:1", "inputChanged:2", "inputChanged:3", "inputChanged:4", "reshuffled", "confirmed", "inputChanged:0"]
     },
     {
       "name": "a PIN that is too short is not submitted",
@@ -75,10 +75,10 @@
         "profile": "pin"
       },
       "length": [4, 6],
-      "randomBytes": "9c1a79993acf992b49",
+      "randomBytes": "9c1a79993acf992b49a21b4419ec5a7a027c",
       "presses": ["1", "2", "3", "confirm", "4", "confirm"],
       "submissions": ["31323334"],
-      "events": ["inputChanged:1", "inputChanged:2", "inputChanged:3", "inputChanged:4", "confirmed", "inputChanged:0"]
+      "events": ["inputChanged:1", "inputChanged:2", "inputChanged:3", "inputChanged:4", "reshuffled", "confirmed", "inputChanged:0"]
     },
     {
       "name": "digits over the maximum are ignored",
@@ -94,7 +94,7 @@
         "profile": "pin"
       },
       "length": [4, 6],
-      "randomBytes": "081cd92a22d5ce28c3",
+      "randomBytes": "081cd92a22d5ce28c3896e0e33ad64e9f23a",
       "presses": ["1", "2", "3", "4", "5", "6", "7", "8", "confirm"],
       "submissions": ["313233343536"],
       "events": [
@@ -104,7 +104,7 @@
         "inputChanged:4",
         "inputChanged:5",
         "inputChanged:6",
-        "confirmed",
+        "reshuffled", "confirmed",
         "inputChanged:0"
       ]
     },
@@ -122,10 +122,10 @@
         "profile": "pin"
       },
       "length": [1, 4],
-      "randomBytes": "c6df1145d922bb46e7",
+      "randomBytes": "c6df1145d922bb46e77b33d8e4657d8e46ae",
       "presses": ["delete", "1", "2", "delete", "3", "confirm"],
       "submissions": ["3133"],
-      "events": ["inputChanged:1", "inputChanged:2", "inputChanged:1", "inputChanged:2", "confirmed", "inputChanged:0"]
+      "events": ["inputChanged:1", "inputChanged:2", "inputChanged:1", "inputChanged:2", "reshuffled", "confirmed", "inputChanged:0"]
     },
     {
       "name": "two PINs",
@@ -194,7 +194,7 @@
         "profile": "password"
       },
       "length": [1, 128],
-      "randomBytes": "6dfe998fe38d675911081ddcc99aed85c7a3e9e18a40df050c52fb7840a083ad641ba14ad7da6456bec4072c11c8f98d5efd75d314607e99d4c5edad5a01a0a17ea7e06a8ca37f9f9105",
+      "randomBytes": "6dfe998fe38d675911081ddcc99aed85c7a3e9e18a40df050c52fb7840a083ad641ba14ad7da6456bec4072c11c8f98d5efd75d314607e99d4c5edad5a01a0a17ea7e06a8ca37f9f910526d37ee26ddb68888ac6f60794e73e9106ab32d7dd5af94c0b38c92fc80ebe1cab5965",
       "presses": ["a", "shift", "b", "page:digits", "3", "page:symbols", "$", "~", "confirm"],
       "submissions": ["614233247e"],
       "events": [
@@ -205,7 +205,7 @@
         "reshuffled",
         "inputChanged:4",
         "inputChanged:5",
-        "confirmed",
+        "reshuffled", "confirmed",
         "inputChanged:0"
       ]
     },
@@ -223,7 +223,7 @@
         "profile": "password"
       },
       "length": [1, 128],
-      "randomBytes": "be19365c44b2206f9ca0669d8fe126ea3cb64b624e88d6ff1d49e3b2d85b0f7b39f33761e3ed5e53d60987e901d862eb77c39a0ea54906023a874bdc603bcc91533bb6929c999e017f18520364bf47d231872f619b56049f9544fb3a7bb83a02cec94f4155941270d0ec83ffcf71be751a856c6f4882b7e0798b2d46f1bb0a89b3380482c70a85d4ea326474d6bd71743606b9ce549e40f20a82cdfd495313ba8ffbe998ae5f34ebbfdbc1e4728113d9e5288aa61e855f9db4a30eff4fa5c240713d0193795a7d153bd88e34513207a1628beb89dc6a522e91c731a50282f1a815ebbd050da2db",
+      "randomBytes": "be19365c44b2206f9ca0669d8fe126ea3cb64b624e88d6ff1d49e3b2d85b0f7b39f33761e3ed5e53d60987e901d862eb77c39a0ea54906023a874bdc603bcc91533bb6929c999e017f18520364bf47d231872f619b56049f9544fb3a7bb83a02cec94f4155941270d0ec83ffcf71be751a856c6f4882b7e0798b2d46f1bb0a89b3380482c70a85d4ea326474d6bd71743606b9ce549e40f20a82cdfd495313ba8ffbe998ae5f34ebbfdbc1e4728113d9e5288aa61e855f9db4a30eff4fa5c240713d0193795a7d153bd88e34513207a1628beb89dc6a522e91c731a50282f1a815ebbd050da2db73f341e34cb82afb8cb59904f3304ef18c9d438c9ae63193eac374b2dc14615b039df4",
       "presses": [
         "page:symbols",
         "!",
@@ -459,7 +459,7 @@
         "inputChanged:92",
         "inputChanged:93",
         "inputChanged:94",
-        "confirmed",
+        "reshuffled", "confirmed",
         "inputChanged:0"
       ]
     },
@@ -477,7 +477,7 @@
         "profile": "message"
       },
       "length": [1, 4096],
-      "randomBytes": "b98eba50f98d2bf4d694d9ca19cfc8719426c010a9b30cb73d8ae9bac856f923b9dc06ca3bff852a924c2e12c0af012d6cdd556413aa79085cb274b7a1717b6442d552de2ee001a4f888fd28c9016ac6c4b94ab1e46174fb43d692a02711d864a3963f6996eaabd3b9cbb6",
+      "randomBytes": "b98eba50f98d2bf4d694d9ca19cfc8719426c010a9b30cb73d8ae9bac856f923b9dc06ca3bff852a924c2e12c0af012d6cdd556413aa79085cb274b7a1717b6442d552de2ee001a4f888fd28c9016ac6c4b94ab1e46174fb43d692a02711d864a3963f6996eaabd3b9cbb60abfe166c07860d2f49723768d541dda39b6fb96b9753719bf70",
       "presses": ["shift", "h", "i", "space", "y", "o", "newline", "reshuffle", "delete", "send"],
       "submissions": ["486920796f"],
       "events": [
@@ -491,7 +491,7 @@
         "inputChanged:6",
         "reshuffled",
         "inputChanged:5",
-        "sendRequested",
+        "reshuffled", "sendRequested",
         "inputChanged:0"
       ]
     }

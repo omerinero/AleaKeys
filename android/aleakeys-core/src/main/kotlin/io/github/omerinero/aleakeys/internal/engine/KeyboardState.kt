@@ -9,6 +9,7 @@ import io.github.omerinero.aleakeys.internal.model.PageId
  *
  * @property rows Rows of the visible page.
  * @property maximumRowCount Number of rows of the tallest page.
+ * @property hasTopBar Whether the first row is the bar above the keys.
  */
 @InternalAleaKeysApi
 public data class KeyboardState(
@@ -16,6 +17,7 @@ public data class KeyboardState(
     val shift: ShiftState,
     val rows: List<KeyRow>,
     val maximumRowCount: Int,
+    val hasTopBar: Boolean,
 ) {
     /** Number of keys in the longest row of characters. */
     public val columns: Int get() = rows.filterNot { it.hasFixedKeys }.maxOfOrNull { it.keys.size } ?: 1

@@ -20,7 +20,7 @@ struct ConformanceTests {
         }
     }
 
-    @Test(arguments: ["policies", "pages", "shift", "modifiers-space", "delete"])
+    @Test(arguments: ["policies", "pages", "shift", "modifiers-space", "delete", "accepted-input", "top-bar"])
     func stateMachine(file: String) throws {
         for vector: MachineCase in try readCases(file) {
             let source = ReplaySource(vector.randomBytes)
@@ -104,6 +104,7 @@ struct ConformanceTests {
                 let result: Bool?
                 switch step.action {
                 case "down": result = guardian.touchDown(pointer: step.pointer, key: try #require(key))
+                case "hold": result = guardian.touchHeld(pointer: step.pointer, key: key)
                 case "up": result = guardian.touchUp(pointer: step.pointer, key: key)
                 default:
                     try #require(step.action == "cancel")
@@ -112,6 +113,23 @@ struct ConformanceTests {
                 }
                 #expect(result == step.expected, "\(vector.name), step \(index)")
             }
+        }
+    }
+
+    @Test func numerals() throws {
+        struct Case: Decodable {
+            let locale: String
+            let numerals: String
+            let digits: String
+        }
+        for vector: Case in try readCases("numerals") {
+            let setting = try find(vector.numerals, in: [AleaNumerals.automatic, .latin])
+            // `Locale(identifier:)` does not read the numbering system of these identifiers.
+            let locale = Locale(components: Locale.Components(identifier: vector.locale))
+            let numerals = Numerals(setting, locale: locale)
+            let digits = (0...9).map { numerals.localize("\($0)") }.joined()
+            #expect(digits == vector.digits, "\(vector.locale)")
+            for text in ["a", "$", "123"] { #expect(numerals.localize(text) == text, "\(vector.locale)") }
         }
     }
 
@@ -151,7 +169,7 @@ struct ConformanceTests {
     private func makeKey(_ text: String) -> Key {
         let value = Array(text.utf8)
         return Key(
-            role: .character, value: value, shiftedValue: value, display: text, shiftedDisplay: text,
+            role: text == "delete" ? .delete : .character, value: value, shiftedValue: value, display: text, shiftedDisplay: text,
             page: nil, width: 1, isShufflable: true
         )
     }
@@ -229,6 +247,7 @@ private struct SecureBufferFile: Decodable {
 private struct ConfigVector: Decodable {
     let profile, layout, shuffle, actionKey: String
     let shuffleModifierKeys, showSpaceKey, shuffleSpace, showNewlineKey, showReshuffleKey: Bool
+    let reshuffleKeyPosition: String?
 
     var config: AleaConfig {
         get throws {
@@ -241,7 +260,10 @@ private struct ConfigVector: Decodable {
                 shuffleSpace: shuffleSpace,
                 showNewlineKey: showNewlineKey,
                 showReshuffleKey: showReshuffleKey,
-                actionKey: try find(actionKey, in: [AleaActionKey.confirm, .send])
+                actionKey: try find(actionKey, in: [AleaActionKey.confirm, .send]),
+                reshuffleKeyPosition: try find(
+                    reshuffleKeyPosition ?? "inline", in: [AleaReshuffleKeyPosition.inline, .top]
+                )
             )
         }
     }
@@ -257,6 +279,7 @@ private struct StateVector: Decodable, Equatable {
     let rows: [[String]]
     let fixedRows: [Int]
     let maximumRowCount: Int
+    let hasTopBar: Bool?
 
     init(_ state: KeyboardState) {
         page = state.page.rawValue
@@ -264,6 +287,8 @@ private struct StateVector: Decodable, Equatable {
         rows = state.rows.map { $0.keys.map(\.id) }
         fixedRows = state.rows.indices.filter { state.rows[$0].hasFixedKeys }
         maximumRowCount = state.maximumRowCount
+        // The vectors leave it out when it is false.
+        hasTopBar = state.hasTopBar ? true : nil
     }
 }
 
@@ -280,6 +305,7 @@ private struct EventVector: Decodable {
         case "pageSwitch": return .pageSwitch(try #require(page.flatMap(PageId.init)))
         case "delete": return .delete
         case "confirm": return .confirm
+        case "inputAccepted": return .inputAccepted
         default: return try #require(type == "reshuffleRequested" ? .reshuffleRequested : nil)
         }
     }

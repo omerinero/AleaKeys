@@ -14,6 +14,8 @@ import android.widget.LinearLayout
 import io.github.omerinero.aleakeys.AleaConfig
 import io.github.omerinero.aleakeys.AleaHaptics
 import io.github.omerinero.aleakeys.internal.attach.KeyboardSession
+import io.github.omerinero.aleakeys.internal.engine.DeleteRepeat
+import io.github.omerinero.aleakeys.internal.engine.Numerals
 import io.github.omerinero.aleakeys.internal.engine.TouchGuard
 import io.github.omerinero.aleakeys.internal.model.Key
 import io.github.omerinero.aleakeys.internal.model.KeyRow
@@ -33,17 +35,22 @@ internal class KeyboardView(
     private var shape: List<Pair<Boolean, List<Int>>>? = null
     private var touchedView: KeyView? = null
     private var touchedPointer = -1
+    private val hold = Runnable(::onHold)
     private var protectedRoot: View? = null
 
     init {
         orientation = VERTICAL
         isSoundEffectsEnabled = false
         importantForAccessibility = IMPORTANT_FOR_ACCESSIBILITY_NO
-        setPadding(0)
+        setInsets(Rect())
         updateKeys()
     }
 
-    fun setBottomInset(inset: Int) = setPadding(inset)
+    /** Keeps the keys out of [insets]. The background still fills them. */
+    fun setInsets(insets: Rect) {
+        val padding = dp(config.theme.keySpacing / 2)
+        setPadding(padding + insets.left, padding, padding + insets.right, padding + insets.bottom)
+    }
 
     override fun onAttachedToWindow() {
         super.onAttachedToWindow()
@@ -56,12 +63,15 @@ internal class KeyboardView(
         protectedRoot?.let(ScreenCaptureBlocker::release)
         protectedRoot = null
         session.onStateChanged = null
+        cancelTouch()
         session.wipe()
         super.onDetachedFromWindow()
     }
 
     override fun onConfigurationChanged(newConfig: Configuration) {
         super.onConfigurationChanged(newConfig)
+        // The language of the labels may have changed.
+        updateKeys()
         applyColors()
     }
 
@@ -77,6 +87,7 @@ internal class KeyboardView(
                 if (view != null && touchGuard.touchDown(pointer, view.key)) {
                     touchedView = view
                     touchedPointer = pointer
+                    postDelayed(hold, DeleteRepeat.DELAY_MILLISECONDS)
                 }
             }
             MotionEvent.ACTION_MOVE -> {
@@ -85,7 +96,7 @@ internal class KeyboardView(
             }
             MotionEvent.ACTION_UP, MotionEvent.ACTION_POINTER_UP -> {
                 val view = touchedView
-                if (pointer == touchedPointer) touchedView = null
+                if (pointer == touchedPointer) stopFollowing()
                 if (touchGuard.touchUp(pointer, view?.key) && view != null) press(view.key)
             }
             MotionEvent.ACTION_CANCEL -> cancelTouch()
@@ -95,7 +106,20 @@ internal class KeyboardView(
 
     private fun cancelTouch() {
         touchGuard.touchCancelled(touchedPointer)
+        stopFollowing()
+    }
+
+    private fun stopFollowing() {
         touchedView = null
+        removeCallbacks(hold)
+    }
+
+    /** Repetitions do not vibrate. */
+    private fun onHold() {
+        val key = touchedView?.key
+        if (touchGuard.touchHeld(touchedPointer, key) && key != null) session.press(key)
+        // The app may have removed the keyboard when it was told about the press.
+        if (touchedView != null) postDelayed(hold, DeleteRepeat.INTERVAL_MILLISECONDS)
     }
 
     private fun KeyView.contains(event: MotionEvent, index: Int, margin: Int): Boolean {
@@ -119,7 +143,8 @@ internal class KeyboardView(
             buildRows(rows)
             applyColors()
         }
-        keyViews.zip(rows.flatMap { it.keys }).forEach { (view, key) -> view.show(key, session.state.shift) }
+        val numerals = Numerals(config.numerals, resources.configuration.locales[0])
+        keyViews.zip(rows.flatMap { it.keys }).forEach { (view, key) -> view.show(key, session.state.shift, numerals) }
     }
 
     private fun buildRows(rows: List<KeyRow>) {
@@ -127,10 +152,12 @@ internal class KeyboardView(
         removeAllViews()
         keyViews.clear()
         val margin = dp(config.theme.keySpacing / 2)
-        rows.forEach { row ->
+        rows.forEachIndexed { index, row ->
+            val isTopBar = session.state.hasTopBar && index == 0
             val rowView = LinearLayout(context)
             // Labels have different sizes, and aligning their baselines would misalign the keys.
             rowView.isBaselineAligned = false
+            if (isTopBar) rowView.gravity = Gravity.END
             if (!row.hasFixedKeys) {
                 rowView.gravity = Gravity.CENTER_HORIZONTAL
                 rowView.weightSum = session.state.columns.toFloat()
@@ -141,9 +168,10 @@ internal class KeyboardView(
                 val view = KeyView(context, config.theme, key, ::press)
                 val width = row.width(key)
                 // A wide key also takes the gaps between the keys that it replaces.
-                val params = LayoutParams(
-                    2 * margin * (width - 1), dp(metrics.keyHeight(row, session.state)), width.toFloat(),
-                )
+                val height = dp(metrics.keyHeight(row, session.state))
+                val params =
+                    if (isTopBar) LayoutParams(dp(metrics.topBarHeight), height)
+                    else LayoutParams(2 * margin * (width - 1), height, width.toFloat())
                 params.setMargins(margin, margin, margin, margin)
                 rowView.addView(view, params)
                 keyViews += view
@@ -156,18 +184,15 @@ internal class KeyboardView(
         val isNight = (resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK) == Configuration.UI_MODE_NIGHT_YES
         val colors = if (isNight) config.theme.darkColors else config.theme.lightColors
         setBackgroundColor(colors.background)
-        keyViews.forEach { view ->
+        keyViews.forEachIndexed { index, view ->
             view.setTextColor(colors.label)
+            // The key of the top bar is only an icon.
+            if (session.state.hasTopBar && index == 0) return@forEachIndexed
             view.background = GradientDrawable().apply {
                 setColor(colors.key)
                 cornerRadius = dp(config.theme.cornerRadius).toFloat()
             }
         }
-    }
-
-    private fun setPadding(bottomInset: Int) {
-        val padding = dp(config.theme.keySpacing / 2)
-        setPadding(padding, padding, padding, padding + bottomInset)
     }
 
     private fun dp(value: Float) = (value * resources.displayMetrics.density).roundToInt()

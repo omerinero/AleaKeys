@@ -1,4 +1,5 @@
 import Testing
+import UIKit
 @testable import AleaKeys
 
 /// Behavior with the random source of the system. `ConformanceTests` covers the exact results.
@@ -61,20 +62,30 @@ struct KeyboardSessionTests {
         #expect(events == [.inputChanged(length: 0)])
     }
 
-    @Test(arguments: [AleaProfile.password, .message])
-    func everyPageHasTheSameHeight(profile: AleaProfile) throws {
-        let config = AleaConfig(profile: profile, shuffleModifierKeys: false)
+    @Test(arguments: [AleaProfile.password, .message], [AleaReshuffleKeyPosition.inline, .top])
+    func everyPageHasTheSameHeight(profile: AleaProfile, position: AleaReshuffleKeyPosition) throws {
+        let config = AleaConfig(profile: profile, shuffleModifierKeys: false, reshuffleKeyPosition: position)
         let metrics = KeyboardMetrics(theme: config.theme)
         let session = makeSession(config)
-        func height() -> Double {
-            session.state.rows
-                .map { metrics.keyHeight(of: $0, in: session.state) + config.theme.keySpacing }
-                .reduce(0, +)
-        }
+        func height() -> Double { metrics.totalHeight(in: session.state) }
         let expected = height()
         for page in ["digits", "symbols", "letters"] {
             try press("page:\(page)", in: session)
             #expect(abs(height() - expected) < 0.01)
         }
+    }
+
+    @Test func anAcceptedInputInAFieldMovesTheKeysBeforeItIsReported() throws {
+        var events: [AleaEvent] = []
+        let config = AleaConfig(profile: .message)
+        let session = KeyboardSession(config: config, target: FieldTarget(field: UITextField()))
+        try press("a", in: session)
+        let previous = session.state
+        session.onEvent = { events.append($0) }
+
+        try press("send", in: session)
+
+        #expect(session.state != previous)
+        #expect(events == [.reshuffled, .sendRequested])
     }
 }

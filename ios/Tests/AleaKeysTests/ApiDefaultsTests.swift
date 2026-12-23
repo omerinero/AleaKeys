@@ -54,6 +54,8 @@ struct ApiDefaultsTests {
             "actionKey": "\(config.actionKey)",
             "haptics": "\(config.haptics)",
             "blockScreenCapture": "\(config.blockScreenCapture)",
+            "reshuffleKeyPosition": "\(config.reshuffleKeyPosition)",
+            "numerals": "\(config.numerals)",
         ]
         #expect(try defaults(of: "AleaConfig", for: profile) == values)
     }
@@ -72,6 +74,14 @@ struct ApiDefaultsTests {
             "cornerRadius": theme.cornerRadius,
         ]
         #expect(try defaults(of: "AleaTheme") == values.mapValues { "\(Int($0))" })
+    }
+
+    @Test func deleteRepeatMatchesTheSpec() throws {
+        let values = [
+            "delayMilliseconds": "\(DeleteRepeat.delayMilliseconds)",
+            "intervalMilliseconds": "\(DeleteRepeat.intervalMilliseconds)",
+        ]
+        #expect(try defaults(of: "DeleteRepeat") == values)
     }
 
     private func defaults(of type: String, for profile: AleaProfile = .pin) throws -> [String: String] {

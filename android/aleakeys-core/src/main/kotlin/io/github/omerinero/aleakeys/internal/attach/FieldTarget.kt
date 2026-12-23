@@ -4,8 +4,8 @@ import android.widget.EditText
 import io.github.omerinero.aleakeys.internal.InternalAleaKeysApi
 import java.text.BreakIterator
 
-/** Writes into a text field. */
-internal class FieldTarget(private val editText: EditText) : InputTarget {
+/** Writes into a text field. [onDismiss] ends the editing. */
+internal class FieldTarget(private val editText: EditText, private val onDismiss: () -> Unit) : InputTarget {
     override val length: Int get() = editText.length()
 
     override fun deliver(bytes: List<Byte>) {
@@ -19,7 +19,7 @@ internal class FieldTarget(private val editText: EditText) : InputTarget {
     }
 
     override fun submit(dismiss: Boolean): Boolean {
-        if (dismiss) editText.clearFocus()
+        if (dismiss) onDismiss()
         return true
     }
 

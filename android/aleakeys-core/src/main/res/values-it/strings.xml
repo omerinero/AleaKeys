@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="aleakeys_delete">Elimina</string>
+    <string name="aleakeys_confirm">Conferma</string>
+    <string name="aleakeys_send">Invia</string>
+    <string name="aleakeys_reshuffle">Mescola i tasti</string>
+    <string name="aleakeys_space">Spazio</string>
+    <string name="aleakeys_newline">Nuova riga</string>
+    <string name="aleakeys_shift">Maiuscole</string>
+    <string name="aleakeys_shift_on">Maiuscole attivate</string>
+    <string name="aleakeys_caps_lock_on">Blocco maiuscole attivato</string>
+    <string name="aleakeys_letters">Lettere</string>
+    <string name="aleakeys_digits">Numeri</string>
+    <string name="aleakeys_symbols">Simboli</string>
+    <string name="aleakeys_pin_length">%1$d caratteri inseriti su %2$d</string>
+    <string name="aleakeys_pin_incorrect">Non corretto. %1$s</string>
+</resources>

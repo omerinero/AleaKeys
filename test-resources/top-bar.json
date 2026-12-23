@@ -1,0 +1,362 @@
+{
+  "cases": [
+    {
+      "name": "a PIN",
+      "config": {
+        "layout": "numeric",
+        "shuffle": "onShow",
+        "shuffleModifierKeys": false,
+        "showSpaceKey": false,
+        "shuffleSpace": false,
+        "showNewlineKey": false,
+        "showReshuffleKey": true,
+        "actionKey": "confirm",
+        "profile": "pin",
+        "reshuffleKeyPosition": "top"
+      },
+      "randomBytes": "e268688f5e99aad7fdedefcc78c37d00f12b6df8c779d09fe72d142c00",
+      "initialState": {
+        "page": "digits",
+        "shift": "off",
+        "rows": [["reshuffle"], ["8", "2", "9"], ["3", "0", "5"], ["4", "1", "6"], ["delete", "7", "confirm"]],
+        "fixedRows": [0, 4],
+        "maximumRowCount": 5,
+        "hasTopBar": true
+      },
+      "steps": [
+        {
+          "event": {"type": "show"},
+          "effects": [{"type": "reshuffle"}],
+          "state": {
+            "page": "digits",
+            "shift": "off",
+            "rows": [["reshuffle"], ["9", "3", "7"], ["0", "1", "4"], ["2", "5", "6"], ["delete", "8", "confirm"]],
+            "fixedRows": [0, 4],
+            "maximumRowCount": 5,
+            "hasTopBar": true
+          }
+        },
+        {
+          "event": {"type": "keyPressed", "key": "1"},
+          "effects": [{"type": "deliverBytes", "bytes": "31"}],
+          "state": {
+            "page": "digits",
+            "shift": "off",
+            "rows": [["reshuffle"], ["9", "3", "7"], ["0", "1", "4"], ["2", "5", "6"], ["delete", "8", "confirm"]],
+            "fixedRows": [0, 4],
+            "maximumRowCount": 5,
+            "hasTopBar": true
+          }
+        },
+        {
+          "event": {"type": "reshuffleRequested"},
+          "effects": [{"type": "reshuffle"}],
+          "state": {
+            "page": "digits",
+            "shift": "off",
+            "rows": [["reshuffle"], ["2", "7", "1"], ["4", "9", "5"], ["3", "8", "6"], ["delete", "0", "confirm"]],
+            "fixedRows": [0, 4],
+            "maximumRowCount": 5,
+            "hasTopBar": true
+          }
+        }
+      ],
+      "unusedBytes": 2
+    },
+    {
+      "name": "a password",
+      "config": {
+        "layout": "alphanumeric",
+        "shuffle": "onShow",
+        "shuffleModifierKeys": true,
+        "showSpaceKey": false,
+        "shuffleSpace": false,
+        "showNewlineKey": false,
+        "showReshuffleKey": true,
+        "actionKey": "confirm",
+        "profile": "password",
+        "reshuffleKeyPosition": "top"
+      },
+      "randomBytes": "c7fab92f30cf98f27a925f9a80f59ee9ecee7023f24c2a3dd0257571ee480af488583c878912915492d158e146fc0dced33e141501ebfdef35e1763bb4906b512669dd297fb525949a193c081e62550e0c98065b65a79728d2c54ba4a3a83f3b24da7f0deede45e1690072bc51c88509a4f3793e9a74698a9c577bc10117b5be20670466504bac",
+      "initialState": {
+        "page": "letters",
+        "shift": "off",
+        "rows": [
+          ["reshuffle"],
+          ["r", "q", "u", "w", "j", "z", "y", "p", "s", "a"],
+          ["k", "f", "t", "page:symbols", "o", "v", "i", "l", "e"],
+          ["n", "x", "d", "g", "h", "page:digits", "c", "b", "shift", "m"],
+          ["delete", "confirm"]
+        ],
+        "fixedRows": [0, 4],
+        "maximumRowCount": 6,
+        "hasTopBar": true
+      },
+      "steps": [
+        {
+          "event": {"type": "reshuffleRequested"},
+          "effects": [{"type": "reshuffle"}],
+          "state": {
+            "page": "letters",
+            "shift": "off",
+            "rows": [
+              ["reshuffle"],
+              ["p", "e", "u", "page:symbols", "o", "y", "x", "b", "j", "q"],
+              ["d", "i", "k", "c", "n", "shift", "r", "s", "f"],
+              ["t", "z", "l", "v", "h", "m", "page:digits", "w", "a", "g"],
+              ["delete", "confirm"]
+            ],
+            "fixedRows": [0, 4],
+            "maximumRowCount": 6,
+            "hasTopBar": true
+          }
+        },
+        {
+          "event": {"type": "pageSwitch", "page": "digits"},
+          "effects": [{"type": "reshuffle"}],
+          "state": {
+            "page": "digits",
+            "shift": "off",
+            "rows": [
+              ["reshuffle"],
+              ["0", "3", "5"],
+              ["4", "page:letters", "6"],
+              ["9", "7", "page:symbols"],
+              ["8", "2", "1"],
+              ["delete", "confirm"]
+            ],
+            "fixedRows": [0, 5],
+            "maximumRowCount": 6,
+            "hasTopBar": true
+          }
+        },
+        {
+          "event": {"type": "pageSwitch", "page": "symbols"},
+          "effects": [{"type": "reshuffle"}],
+          "state": {
+            "page": "symbols",
+            "shift": "off",
+            "rows": [
+              ["reshuffle"],
+              ["=", "%", "/", "]", ">", "$", "{", "?"],
+              ["@", "(", "\\", "~", "<", ")", ".", "\""],
+              ["page:letters", "_", "+", ":", "*", "!", "-", "}"],
+              ["page:digits", "`", "'", "#", ",", ";", "|", "^", "[", "&"],
+              ["delete", "confirm"]
+            ],
+            "fixedRows": [0, 5],
+            "maximumRowCount": 6,
+            "hasTopBar": true
+          }
+        },
+        {
+          "event": {"type": "pageSwitch", "page": "letters"},
+          "effects": [{"type": "reshuffle"}],
+          "state": {
+            "page": "letters",
+            "shift": "off",
+            "rows": [
+              ["reshuffle"],
+              ["x", "i", "t", "page:digits", "s", "f", "d", "b", "v", "z"],
+              ["n", "j", "h", "e", "r", "c", "g", "a", "y"],
+              ["w", "k", "p", "page:symbols", "o", "m", "shift", "u", "q", "l"],
+              ["delete", "confirm"]
+            ],
+            "fixedRows": [0, 4],
+            "maximumRowCount": 6,
+            "hasTopBar": true
+          }
+        }
+      ],
+      "unusedBytes": 2
+    },
+    {
+      "name": "a message",
+      "config": {
+        "layout": "alphanumeric",
+        "shuffle": "onEachWord",
+        "shuffleModifierKeys": false,
+        "showSpaceKey": true,
+        "shuffleSpace": false,
+        "showNewlineKey": true,
+        "showReshuffleKey": true,
+        "actionKey": "send",
+        "profile": "message",
+        "reshuffleKeyPosition": "top"
+      },
+      "randomBytes": "c6300f276ccd4c5f6056a8c354eea511e9800e424c9767aa52611cb828f523f40f595a64209e8a36b18310bc6e3e4f70decabfcb4b38fbe0110b2e85f0953119d31a23207ee016a6f6a237e1a449ebd6f010ae70927e29791ffd70d6",
+      "initialState": {
+        "page": "letters",
+        "shift": "off",
+        "rows": [
+          ["reshuffle"],
+          ["x", "t", "d", "c", "m", "l", "u", "a", "s", "o"],
+          ["e", "y", "k", "q", "newline", "r", "z", "g", "w"],
+          ["b", "f", "i", "j", "n", "h", "v", "p"],
+          ["shift", "page:digits", "page:symbols", "space", "delete", "send"]
+        ],
+        "fixedRows": [0, 4],
+        "maximumRowCount": 6,
+        "hasTopBar": true
+      },
+      "steps": [
+        {
+          "event": {"type": "keyPressed", "key": "space"},
+          "effects": [{"type": "deliverBytes", "bytes": "20"}, {"type": "reshuffle"}],
+          "state": {
+            "page": "letters",
+            "shift": "off",
+            "rows": [
+              ["reshuffle"],
+              ["j", "c", "b", "r", "m", "u", "f", "i", "o", "q"],
+              ["d", "t", "newline", "k", "p", "z", "l", "v", "x"],
+              ["a", "y", "n", "g", "s", "h", "e", "w"],
+              ["shift", "page:digits", "page:symbols", "space", "delete", "send"]
+            ],
+            "fixedRows": [0, 4],
+            "maximumRowCount": 6,
+            "hasTopBar": true
+          }
+        },
+        {
+          "event": {"type": "reshuffleRequested"},
+          "effects": [{"type": "reshuffle"}],
+          "state": {
+            "page": "letters",
+            "shift": "off",
+            "rows": [
+              ["reshuffle"],
+              ["m", "h", "g", "c", "f", "l", "d", "newline", "r", "u"],
+              ["v", "o", "z", "t", "y", "a", "n", "i", "b"],
+              ["x", "p", "w", "q", "s", "k", "j", "e"],
+              ["shift", "page:digits", "page:symbols", "space", "delete", "send"]
+            ],
+            "fixedRows": [0, 4],
+            "maximumRowCount": 6,
+            "hasTopBar": true
+          }
+        },
+        {
+          "event": {"type": "pageSwitch", "page": "digits"},
+          "effects": [{"type": "reshuffle"}],
+          "state": {
+            "page": "digits",
+            "shift": "off",
+            "rows": [
+              ["reshuffle"],
+              ["6", "3", "9"],
+              ["5", "2", "8"],
+              ["newline", "1", "4"],
+              ["7", "0"],
+              ["page:letters", "page:symbols", "space", "delete", "send"]
+            ],
+            "fixedRows": [0, 5],
+            "maximumRowCount": 6,
+            "hasTopBar": true
+          }
+        }
+      ],
+      "unusedBytes": 2
+    },
+    {
+      "name": "no bar when the reshuffle key is hidden",
+      "config": {
+        "layout": "numeric",
+        "shuffle": "onShow",
+        "shuffleModifierKeys": false,
+        "showSpaceKey": false,
+        "shuffleSpace": false,
+        "showNewlineKey": false,
+        "showReshuffleKey": false,
+        "actionKey": "confirm",
+        "profile": "pin",
+        "reshuffleKeyPosition": "top"
+      },
+      "randomBytes": "e01f149d86da00735a473c304e9209c4a332ab4f",
+      "initialState": {
+        "page": "digits",
+        "shift": "off",
+        "rows": [["6", "8", "2"], ["1", "7", "3"], ["4", "9", "0"], ["delete", "5", "confirm"]],
+        "fixedRows": [3],
+        "maximumRowCount": 4
+      },
+      "steps": [
+        {
+          "event": {"type": "show"},
+          "effects": [{"type": "reshuffle"}],
+          "state": {
+            "page": "digits",
+            "shift": "off",
+            "rows": [["6", "4", "9"], ["8", "5", "3"], ["0", "1", "7"], ["delete", "2", "confirm"]],
+            "fixedRows": [3],
+            "maximumRowCount": 4
+          }
+        }
+      ],
+      "unusedBytes": 2
+    },
+    {
+      "name": "no bar with never",
+      "config": {
+        "layout": "alphanumeric",
+        "shuffle": "never",
+        "shuffleModifierKeys": true,
+        "showSpaceKey": false,
+        "shuffleSpace": false,
+        "showNewlineKey": false,
+        "showReshuffleKey": true,
+        "actionKey": "confirm",
+        "profile": "password",
+        "reshuffleKeyPosition": "top"
+      },
+      "randomBytes": "ec84",
+      "initialState": {
+        "page": "letters",
+        "shift": "off",
+        "rows": [
+          ["q", "w", "e", "r", "t", "y", "u", "i", "o", "p"],
+          ["a", "s", "d", "f", "g", "h", "j", "k", "l"],
+          ["z", "x", "c", "v", "b", "n", "m"],
+          ["shift", "page:digits", "page:symbols", "delete", "confirm"]
+        ],
+        "fixedRows": [3],
+        "maximumRowCount": 5
+      },
+      "steps": [
+        {
+          "event": {"type": "show"},
+          "effects": [],
+          "state": {
+            "page": "letters",
+            "shift": "off",
+            "rows": [
+              ["q", "w", "e", "r", "t", "y", "u", "i", "o", "p"],
+              ["a", "s", "d", "f", "g", "h", "j", "k", "l"],
+              ["z", "x", "c", "v", "b", "n", "m"],
+              ["shift", "page:digits", "page:symbols", "delete", "confirm"]
+            ],
+            "fixedRows": [3],
+            "maximumRowCount": 5
+          }
+        },
+        {
+          "event": {"type": "reshuffleRequested"},
+          "effects": [],
+          "state": {
+            "page": "letters",
+            "shift": "off",
+            "rows": [
+              ["q", "w", "e", "r", "t", "y", "u", "i", "o", "p"],
+              ["a", "s", "d", "f", "g", "h", "j", "k", "l"],
+              ["z", "x", "c", "v", "b", "n", "m"],
+              ["shift", "page:digits", "page:symbols", "delete", "confirm"]
+            ],
+            "fixedRows": [3],
+            "maximumRowCount": 5
+          }
+        }
+      ],
+      "unusedBytes": 2
+    }
+  ]
+}

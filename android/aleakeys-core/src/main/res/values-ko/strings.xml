@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="aleakeys_delete">삭제</string>
+    <string name="aleakeys_confirm">확인</string>
+    <string name="aleakeys_send">전송</string>
+    <string name="aleakeys_reshuffle">키 섞기</string>
+    <string name="aleakeys_space">스페이스</string>
+    <string name="aleakeys_newline">줄바꿈</string>
+    <string name="aleakeys_shift">Shift</string>
+    <string name="aleakeys_shift_on">Shift 켜짐</string>
+    <string name="aleakeys_caps_lock_on">Caps Lock 켜짐</string>
+    <string name="aleakeys_letters">문자</string>
+    <string name="aleakeys_digits">숫자</string>
+    <string name="aleakeys_symbols">기호</string>
+    <string name="aleakeys_pin_length">%2$d자 중 %1$d자 입력됨</string>
+    <string name="aleakeys_pin_incorrect">틀렸습니다. %1$s</string>
+</resources>

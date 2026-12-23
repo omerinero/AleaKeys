@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="aleakeys_delete">Sil</string>
+    <string name="aleakeys_confirm">Onayla</string>
+    <string name="aleakeys_send">Gönder</string>
+    <string name="aleakeys_reshuffle">Tuşları karıştır</string>
+    <string name="aleakeys_space">Boşluk</string>
+    <string name="aleakeys_newline">Yeni satır</string>
+    <string name="aleakeys_shift">Shift</string>
+    <string name="aleakeys_shift_on">Shift açık</string>
+    <string name="aleakeys_caps_lock_on">Caps Lock açık</string>
+    <string name="aleakeys_letters">Harfler</string>
+    <string name="aleakeys_digits">Rakamlar</string>
+    <string name="aleakeys_symbols">Semboller</string>
+    <string name="aleakeys_pin_length">%2$d karakterden %1$d tanesi girildi</string>
+    <string name="aleakeys_pin_incorrect">Yanlış. %1$s</string>
+</resources>

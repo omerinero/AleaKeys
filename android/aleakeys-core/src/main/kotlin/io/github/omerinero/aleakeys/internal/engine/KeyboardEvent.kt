@@ -16,6 +16,9 @@ internal sealed interface KeyboardEvent {
 
     /** The key that finishes the input was pressed, whichever it is. */
     data object Confirm : KeyboardEvent
+
+    /** The input was accepted after [Confirm]. */
+    data object InputAccepted : KeyboardEvent
     data object ReshuffleRequested : KeyboardEvent
 
     companion object {

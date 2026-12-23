@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="aleakeys_delete">Löschen</string>
+    <string name="aleakeys_confirm">Bestätigen</string>
+    <string name="aleakeys_send">Senden</string>
+    <string name="aleakeys_reshuffle">Tasten mischen</string>
+    <string name="aleakeys_space">Leerzeichen</string>
+    <string name="aleakeys_newline">Neue Zeile</string>
+    <string name="aleakeys_shift">Umschalttaste</string>
+    <string name="aleakeys_shift_on">Umschalttaste aktiviert</string>
+    <string name="aleakeys_caps_lock_on">Feststelltaste aktiviert</string>
+    <string name="aleakeys_letters">Buchstaben</string>
+    <string name="aleakeys_digits">Ziffern</string>
+    <string name="aleakeys_symbols">Symbole</string>
+    <string name="aleakeys_pin_length">%1$d von %2$d Zeichen eingegeben</string>
+    <string name="aleakeys_pin_incorrect">Falsch. %1$s</string>
+</resources>

@@ -1,3 +1,5 @@
+import org.jetbrains.kotlin.gradle.dsl.KotlinVersion
+
 plugins {
     alias(libs.plugins.android.library)
     alias(libs.plugins.kotlin.compose)
@@ -35,7 +37,11 @@ android {
 
 kotlin {
     explicitApi()
+    // An app cannot read classes, or a standard library, compiled for a much newer Kotlin than its own.
+    coreLibrariesVersion = libs.versions.kotlin.library.get()
     compilerOptions {
+        languageVersion = KotlinVersion.fromVersion(libs.versions.kotlin.library.get().substringBeforeLast("."))
+        apiVersion = languageVersion
         optIn.add("io.github.omerinero.aleakeys.internal.InternalAleaKeysApi")
     }
 }

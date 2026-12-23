@@ -22,7 +22,8 @@ struct KeyboardStateMachine {
             page: firstPage,
             shift: .off,
             rows: [],
-            maximumRowCount: pages.values.map(\.count).max() ?? 0
+            maximumRowCount: pages.values.map(\.count).max() ?? 0,
+            hasTopBar: arranger.hasTopBar
         )
         state.rows = placeKeys(of: firstPage)
     }
@@ -61,6 +62,9 @@ struct KeyboardStateMachine {
             case .confirm: effects.append(.submit)
             case .send: effects.append(.send)
             }
+        case .inputAccepted:
+            // `onEachKeystroke` already moved them when the key was pressed.
+            movesKeys = config.shuffle != .onEachKeystroke
         case .reshuffleRequested:
             movesKeys = true
         }

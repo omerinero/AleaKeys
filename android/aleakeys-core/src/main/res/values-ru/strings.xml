@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="aleakeys_delete">Удалить</string>
+    <string name="aleakeys_confirm">Подтвердить</string>
+    <string name="aleakeys_send">Отправить</string>
+    <string name="aleakeys_reshuffle">Перемешать клавиши</string>
+    <string name="aleakeys_space">Пробел</string>
+    <string name="aleakeys_newline">Новая строка</string>
+    <string name="aleakeys_shift">Shift</string>
+    <string name="aleakeys_shift_on">Shift включен</string>
+    <string name="aleakeys_caps_lock_on">Caps Lock включен</string>
+    <string name="aleakeys_letters">Буквы</string>
+    <string name="aleakeys_digits">Цифры</string>
+    <string name="aleakeys_symbols">Символы</string>
+    <string name="aleakeys_pin_length">Введено символов: %1$d из %2$d</string>
+    <string name="aleakeys_pin_incorrect">Неверно. %1$s</string>
+</resources>

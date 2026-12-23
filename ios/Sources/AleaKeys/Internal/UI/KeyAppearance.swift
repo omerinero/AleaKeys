@@ -2,9 +2,10 @@ import UIKit
 
 extension Key {
     /// Text drawn on the key, or `nil` if it has an icon.
-    func label(shift: ShiftState) -> String? {
+    func label(shift: ShiftState, numerals: Numerals) -> String? {
         switch role {
-        case .character, .pageSwitch: shift == .off ? display : shiftedDisplay
+        case .character: numerals.localize(shift == .off ? display : shiftedDisplay)
+        case .pageSwitch: shift == .off ? display : shiftedDisplay
         default: nil
         }
     }
@@ -29,9 +30,9 @@ extension Key {
     ///
     /// Screen reader announcements reveal the keys audibly. This is an accepted trade-off: without
     /// labels the keyboard would be unusable with VoiceOver.
-    func accessibilityLabel(shift: ShiftState) -> String? {
+    func accessibilityLabel(shift: ShiftState, numerals: Numerals) -> String? {
         switch role {
-        case .character: label(shift: shift)
+        case .character: label(shift: shift, numerals: numerals)
         case .space: String(localized: "Space", bundle: .module)
         case .newline: String(localized: "New line", bundle: .module)
         case .shift:
