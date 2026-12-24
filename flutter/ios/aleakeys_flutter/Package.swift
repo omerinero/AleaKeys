@@ -10,10 +10,11 @@ let aleaKeys: Package.Dependency = localPath.map { .package(path: $0) }
 let aleaKeysPackage = localPath?.split(separator: "/").last.map(String.init) ?? "AleaKeys"
 
 let package = Package(
-    name: "aleakeys",
+    name: "aleakeys_flutter",
     platforms: [.iOS("17.0")],
     products: [
-        .library(name: "aleakeys", targets: ["AleaKeysFlutter", "AleaKeysRegistrant"]),
+        // Flutter expects the name of the plugin with hyphens.
+        .library(name: "aleakeys-flutter", targets: ["aleakeys_flutter"]),
     ],
     dependencies: [
         .package(name: "FlutterFramework", path: "../FlutterFramework"),
@@ -21,19 +22,10 @@ let package = Package(
     ],
     targets: [
         .target(
-            name: "AleaKeysFlutter",
+            name: "aleakeys_flutter",
             dependencies: [
                 .product(name: "FlutterFramework", package: "FlutterFramework"),
                 .product(name: "AleaKeys", package: aleaKeysPackage),
-            ]
-        ),
-        // Flutter imports a header or a module with the name of the plugin. A module `aleakeys` would
-        // collide with `AleaKeys` on file systems that ignore case, so this target provides the header.
-        .target(
-            name: "AleaKeysRegistrant",
-            dependencies: [
-                "AleaKeysFlutter",
-                .product(name: "FlutterFramework", package: "FlutterFramework"),
             ]
         ),
     ]

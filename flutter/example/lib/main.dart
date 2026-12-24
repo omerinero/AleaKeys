@@ -1,6 +1,6 @@
 import 'dart:typed_data';
 
-import 'package:aleakeys/aleakeys.dart';
+import 'package:aleakeys_flutter/aleakeys_flutter.dart';
 import 'package:material_ui/material_ui.dart';
 
 void main() => runApp(

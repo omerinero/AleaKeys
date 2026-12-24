@@ -14,7 +14,7 @@ reveal your PIN or password. This package shows the native keyboards of
 ## Installation
 
 ```sh
-flutter pub add aleakeys
+flutter pub add aleakeys_flutter
 ```
 
 In Xcode, set the minimum deployment of the `Runner` target to iOS 17.
@@ -71,8 +71,6 @@ the event with length 0 arrives after `onSubmit`: clear `isError` when the lengt
   list with zeros after using it, but copies made by the Flutter engine or the garbage collector may remain.
 - There is only secure entry. The keyboard does not type into a `TextField`, whose content is a string.
 - iOS shows the texts for screen readers in the languages listed in `CFBundleLocalizations` of your `Info.plist`.
-- On iOS, use the package from pub.dev. As a Git or path dependency, Swift Package Manager confuses it with the native
-  library, which has the same name.
 
 ## License
 

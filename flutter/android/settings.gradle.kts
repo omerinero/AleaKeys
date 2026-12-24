@@ -1,1 +1,1 @@
-rootProject.name = "aleakeys"
+rootProject.name = "aleakeys_flutter"

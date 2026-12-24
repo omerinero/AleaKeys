@@ -6,10 +6,8 @@ It uses the native libraries of this repository instead of the published ones. F
 repository:
 
 ```sh
-# iOS. The link needs a name other than AleaKeys: Swift packages are identified by the name of their
-# folder, and the one of the plugin is already called aleakeys.
-ln -s "$PWD" /tmp/aleakeys-native
-export ALEAKEYS_PATH=/tmp/aleakeys-native
+# iOS
+export ALEAKEYS_PATH="$PWD"
 
 # Android
 (cd android && ./gradlew publishAllPublicationsToStagingRepository)
