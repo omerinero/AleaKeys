@@ -181,7 +181,9 @@ class _AleaSecureKeyboardState extends State<AleaSecureKeyboard> {
       }
     } catch (error, stack) {
       // The channel would send the errors of the app to the native side, where nobody sees them.
-      FlutterError.reportError(FlutterErrorDetails(exception: error, stack: stack, library: 'aleakeys'));
+      FlutterError.reportError(
+        FlutterErrorDetails(exception: error, stack: stack, library: 'aleakeys_flutter'),
+      );
     }
   }
 

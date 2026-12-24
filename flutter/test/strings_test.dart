@@ -2,7 +2,7 @@ import 'dart:convert';
 import 'dart:io';
 import 'dart:ui';
 
-import 'package:aleakeys/src/strings.dart';
+import 'package:aleakeys_flutter/src/strings.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {

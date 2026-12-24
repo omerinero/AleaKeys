@@ -1,6 +1,6 @@
 import 'dart:async';
 
-import 'package:aleakeys/aleakeys.dart';
+import 'package:aleakeys_flutter/aleakeys_flutter.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
